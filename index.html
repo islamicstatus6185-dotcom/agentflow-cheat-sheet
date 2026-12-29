@@ -110,6 +110,8 @@ h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--brand);font-size
 }
 .upsell-banner strong{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:15px;display:block;margin-bottom:2px;}
 .upsell-banner span{font-size:12.5px;color:#CBD5E1;}
+.upsell-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.btn.outline-light{background:rgba(255,255,255,.12);color:#F8FAFC;border:1px solid rgba(255,255,255,.38);}
 .privacy{background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:10px;padding:11px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px;}
 
 /* Search + Favorites + Recent */
@@ -293,7 +295,13 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
         <strong>Want Module 0 + 10 workflows (11 total) + Full Scanner?</strong>
         <span>Upgrade to The 20-Minute AI Admin System ($19 one-time) with Voice DNA, Inspection Triage &amp; 2026 AI Photo Disclosures.</span>
       </div>
-      <a class="btn" href="https://agentflowaihq.gumroad.com/l/ai-admin-system" target="_blank" rel="noopener noreferrer">Get Full System ($19) →</a>
+      <div class="upsell-actions">
+        <a class="btn outline-light" href="https://agentflow-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Try Free Preview →</a>
+        <div class="upsell-actions">
+          <a class="btn secondary" href="https://agentflow-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Try Free Preview →</a>
+          <a class="btn" href="https://agentflowaihq.gumroad.com/l/ai-admin-system" target="_blank" rel="noopener noreferrer">Get Full System ($19) →</a>
+        </div>
+      </div>
     </div>
 
     <div class="privacy" id="privacy-banner"></div>
@@ -322,6 +330,7 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
       <p class="sub" id="scanner-sub">Paste any draft below for instant character counts, AI-cliché highlights, and compliance flags with 1-tap neutral swaps. Educational drafting aid only — not legal advice.</p>
       <div class="row">
         <button class="btn secondary" id="demo-btn">Load Flawed Demo</button>
+        <button class="btn" id="scan-fixall-top">Fix All &amp; Copy</button>
         <button class="btn secondary" id="scan-clear-btn">Clear</button>
         <select id="preset" style="max-width:250px;" aria-label="Portal Character Cap"></select>
       </div>
@@ -1054,7 +1063,7 @@ function runScan(){
     '<span style="font-size:12.5px;color:var(--secondary);">'+flags+' compliance flag(s) • '+cliches+' AI cliché(s)</span>'+
     '<div class="score-bar"><div style="width:'+score+'%;background:'+sColor+';"></div></div></div></div></div>'+
     '<div class="section-label">Highlighted Preview</div><div class="hl-preview">'+hl+'</div>'+
-    (cards||'<div class="ok">✓ Clean scan — zero flags found. Educational aid only — confirm with your '+esc(MKT[market].broker)+' before publishing.</div>');
+    (cards?(cards+'<div class="row" style="margin-top:10px;"><button class="btn" id="scan-fixall-bottom">'+SVG_CHECK+'<span>Fix All ('+(flags+cliches)+' issues) &amp; Copy Clean Draft</span></button></div>'):'<div class="ok">✓ Clean scan — zero flags found. Educational aid only — confirm with your '+esc(MKT[market].broker)+' before publishing.</div>');
   document.querySelectorAll('[data-swap]').forEach(b=>b.addEventListener('click',()=>{
     const [term,swap,isCl]=activeSwaps[Number(b.dataset.swap)];
     const ta=document.getElementById('scan-text');
@@ -1063,6 +1072,8 @@ function runScan(){
     else ta.value=ta.value.replace(new RegExp(escapeRe(term),'ig'),swap);
     runScan();showToast('Swapped "'+term+'"!');
   }));
+  const fb=document.getElementById('scan-fixall-bottom');
+  if(fb)fb.addEventListener('click',e=>fixAllDraft(fb,e));
 }
 function renderSafeChecklist(){
   const L=MKT[market];
@@ -1088,6 +1099,25 @@ function renderSafeChecklist(){
 document.getElementById('scan-text').addEventListener('input',runScan);
 document.getElementById('preset').addEventListener('change',runScan);
 document.getElementById('scan-clear-btn').addEventListener('click',()=>{document.getElementById('scan-text').value='';runScan();});
+function fixAllDraft(btn,evt){
+  const ta=document.getElementById('scan-text');
+  if(!ta.value.trim()){showToast('Paste a draft or tap Load Flawed Demo first.',true);return;}
+  if(btn)fireRipple(btn,evt);
+  let v=ta.value;
+  (MKT[market].flags||MKT.US.flags).forEach(([term,swap])=>{
+    v=v.replace(new RegExp(escapeRe(term),'ig'),swap);
+  });
+  ['nestled','boasts','stunning','breathtaking','must see','dream home'].forEach(c=>{
+    v=v.replace(new RegExp('\\b'+escapeRe(c)+'\\b\\s*','ig'),'');
+  });
+  v=v.replace(/!{2,}/g,'.').replace(/  +/g,' ').trim();
+  ta.value=v;
+  copySync(v);
+  runScan();
+  if(btn&&document.body.contains(btn))animateCopied(btn,'Fixed & Copied!');
+  showToast('All issues fixed & clean draft copied!');
+}
+document.getElementById('scan-fixall-top').addEventListener('click',e=>fixAllDraft(e.currentTarget,e));
 document.getElementById('demo-btn').addEventListener('click',()=>{
   document.getElementById('scan-text').value=MKT[market].p4Draft;
   runScan();showToast('Flawed '+market+' demo loaded — try 1-Tap Swap!');
