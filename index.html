@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
-<title>The 5-Prompt Compliance-Safe AI Cheat Sheet — AgentFlow AI</title>
+<title>5-Prompt Compliance-Safe AI Cheat Sheet — AgentFlow AI</title>
 <style>
 
 :root{
@@ -43,125 +43,138 @@ input,textarea,select{
   background:var(--card);border:1px solid var(--input-border);border-radius:10px;
   padding:10px 12px;min-height:44px;width:100%;transition:border-color .18s,box-shadow .18s;
 }
+input[type="search"]::-webkit-search-cancel-button{display:none;}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(30,58,138,.16);}
 html[data-theme="dark"] input:focus,html[data-theme="dark"] textarea:focus,html[data-theme="dark"] select:focus{box-shadow:0 0 0 3px rgba(96,165,250,.22);}
 [hidden]{display:none!important;}
 button{font-family:Inter,system-ui,sans-serif;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;}
 
-/* Header — clean non-crowded responsive wrap at 360px */
+/* Header */
 header.top{
-  position:sticky;top:0;z-index:55;min-height:56px;background:var(--canvas);
-  border-bottom:1px solid var(--hairline);padding:8px 12px;
-  display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;
-  backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:55;height:56px;background:var(--canvas);
+  border-bottom:1px solid var(--hairline);padding:6px 10px;
+  display:flex;gap:6px;align-items:center;justify-content:space-between;backdrop-filter:blur(10px);
 }
-.brandrow{display:flex;align-items:center;gap:8px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;color:var(--brand);flex-shrink:0;}
-.brandrow img{height:34px;width:34px;object-fit:contain;background:#FFFFFF;border-radius:9px;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,.15);flex-shrink:0;}
-.brand-name{font-size:15px;letter-spacing:-.01em;}
-.v2{background:var(--cta);color:var(--cta-text);font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.4px;flex-shrink:0;}
-.header-controls{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.brandrow{display:flex;align-items:center;gap:6px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;color:var(--brand);flex-shrink:0;}
+.brandrow img{height:32px;width:32px;object-fit:contain;background:#FFFFFF;border-radius:8px;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,.15);flex-shrink:0;}
+.brand-name{font-size:14px;white-space:nowrap;}
+.v2{background:var(--cta);color:var(--cta-text);font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;letter-spacing:.3px;flex-shrink:0;white-space:nowrap;}
 .seg{
   display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--elev);
-  border:1px solid var(--input-border);border-radius:999px;padding:2px;width:196px;flex-shrink:0;
+  border:1px solid var(--input-border);border-radius:999px;padding:2px;width:168px;flex-shrink:0;
 }
-.seg button{
-  background:transparent;color:var(--text);border:0;border-radius:999px;
-  padding:4px 0;font-weight:700;font-size:12px;min-height:36px;letter-spacing:.3px;
-  transition:background .18s,color .18s;
-}
+.seg button{background:transparent;color:var(--text);border:0;border-radius:999px;padding:4px 0;font-weight:700;font-size:11.5px;min-height:34px;}
 .seg button.active{background:var(--brand);color:#fff;}
 html[data-theme="dark"] .seg button.active{color:#0B0F17;}
 .theme-btn{
   background:var(--card);border:1px solid var(--input-border);color:var(--text);
-  border-radius:999px;padding:0 12px;font-weight:700;font-size:12.5px;min-height:40px;
-  display:inline-flex;align-items:center;gap:5px;flex-shrink:0;
+  border-radius:999px;padding:0 10px;font-weight:700;font-size:12px;min-height:38px;
+  display:inline-flex;align-items:center;gap:4px;flex-shrink:0;white-space:nowrap;
 }
-.theme-btn svg{width:15px;height:15px;flex-shrink:0;}
+.theme-btn svg{width:14px;height:14px;flex-shrink:0;}
 
-/* Single Primary Navigation (Bottom bar on mobile, Sidebar on desktop) */
+/* Primary Navigation — 5 tabs clean on 360px & desktop sidebar */
 nav.tabs{
   position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);
   border-top:1px solid var(--hairline);display:flex;padding-bottom:env(safe-area-inset-bottom);
   box-shadow:0 -4px 16px rgba(15,23,42,.06);
 }
 nav.tabs button{
-  flex:1;background:none;border:0;color:var(--secondary);font-weight:700;font-size:10.5px;
+  flex:1;background:none;border:0;color:var(--secondary);font-weight:700;font-size:10px;
   white-space:nowrap;padding:8px 2px;min-height:58px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:3px;overflow:hidden;
 }
 nav.tabs button svg{width:19px;height:19px;flex-shrink:0;}
 nav.tabs button.active{color:var(--brand);box-shadow:inset 0 3px 0 var(--cta);}
 @media(min-width:1024px){
-  body{padding-left:208px;padding-bottom:32px;}
-  nav.tabs{top:56px;right:auto;width:208px;flex-direction:column;border-top:0;border-right:1px solid var(--hairline);padding-top:18px;box-shadow:none;}
+  body{padding-left:212px;padding-bottom:32px;}
+  nav.tabs{top:56px;right:auto;width:212px;flex-direction:column;border-top:0;border-right:1px solid var(--hairline);padding-top:18px;box-shadow:none;}
   nav.tabs button{flex:none;flex-direction:row;justify-content:flex-start;text-align:left;padding:13px 20px;font-size:14px;gap:10px;min-height:48px;}
   nav.tabs button.active{box-shadow:inset 3px 0 0 var(--cta);background:var(--elev);}
 }
 
-.wrap{max-width:880px;margin:0 auto;padding:18px 14px 32px;}
-h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--brand);font-size:24px;line-height:1.18;margin-bottom:6px;letter-spacing:-.02em;}
-.slim-title{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--brand);font-size:20px;line-height:1.2;margin-bottom:12px;}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px 36px;}
+.hero-badge-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;}
+h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--brand);font-size:23px;line-height:1.18;margin-bottom:6px;letter-spacing:-.02em;}
 .sub{color:var(--secondary);margin-bottom:14px;font-size:14px;}
-.upsell-banner{
-  background:linear-gradient(135deg,#1E3A8A 0%,#0F172A 100%);color:#F8FAFC;
-  border-radius:14px;padding:15px 16px;margin-bottom:14px;
-  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
-  border:1px solid rgba(0,210,138,.4);box-shadow:0 8px 24px rgba(15,23,42,.15);
-}
-.upsell-banner strong{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:15px;display:block;margin-bottom:2px;}
-.upsell-banner span{font-size:12.5px;color:#CBD5E1;}
-.upsell-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
-.btn.outline-light{background:rgba(255,255,255,.12);color:#F8FAFC;border:1px solid rgba(255,255,255,.38);}
-.privacy{background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:10px;padding:11px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px;}
+.privacy{background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px;}
 
-/* Search + Favorites + Recent */
+.tab-intro{
+  background:var(--card);border:1px solid var(--hairline);border-radius:16px;
+  padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow);
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+}
+.tab-intro h2{margin:0 0 4px;font-size:19px;}
+.tab-intro p{margin:0;font-size:13.5px;color:var(--secondary);}
+
+/* Upsell Cards */
+.upsell-card{
+  background:linear-gradient(135deg,#1E3A8A 0%,#0F172A 100%);color:#F8FAFC;
+  border-radius:16px;padding:18px;margin:16px 0 14px;
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  border:1px solid rgba(0,210,138,.45);box-shadow:0 10px 26px rgba(15,23,42,.16);
+}
+.upsell-card .u-kicker{
+  display:inline-block;background:rgba(0,210,138,.18);color:#00D28A;
+  font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;margin-bottom:6px;
+}
+.upsell-card strong{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:16.5px;display:block;margin-bottom:4px;color:#FFFFFF;}
+.upsell-card p{font-size:13px;color:#CBD5E1;margin:0;max-width:520px;line-height:1.48;}
+.u-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.btn.outline-light{background:rgba(255,255,255,.1);color:#FFFFFF;border:1px solid rgba(255,255,255,.28);}
+
+/* Search & Chips */
 .controls-bar{margin-bottom:14px;}
 .search-wrap{position:relative;margin-bottom:8px;}
 .search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;width:18px;height:18px;}
 .search{border-radius:999px;padding-left:40px;padding-right:42px;}
 .search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);min-width:36px;min-height:36px;font-size:18px;border-radius:999px;}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px;align-items:center;}
+.cat-wrap,.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center;}
 .chip{
   background:var(--elev);border:1px solid var(--hairline);color:var(--text);border-radius:999px;
-  padding:7px 13px;font-weight:700;font-size:12.5px;min-height:38px;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:5px;transition:transform .12s,background .18s,color .18s;
+  padding:6px 11px;font-weight:700;font-size:12px;min-height:36px;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;transition:transform .12s,background .18s,color .18s;
 }
 .chip:active{transform:scale(.96);}
 .chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
 html[data-theme="dark"] .chip.active{color:#0B0F17;}
-.recent-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--secondary);font-weight:700;margin-top:4px;}
-.recent-pill{background:var(--card);border:1px solid var(--hairline);color:var(--brand);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;min-height:34px;}
 
 .panel{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);}
 .panel h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--brand);font-size:17px;margin-bottom:8px;}
-.card{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:76px;}
-.pills{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;}
-.badge{background:var(--cta);color:var(--cta-text);font-weight:800;font-size:10.5px;letter-spacing:1.1px;padding:4px 10px;border-radius:999px;}
-.cat-pill{background:var(--elev);color:var(--brand);font-weight:700;font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--hairline);}
-.star{
-  margin-left:auto;background:var(--elev);border:1px solid var(--hairline);border-radius:999px;
-  color:var(--muted);min-width:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;
-}
+.card{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);scroll-margin-top:72px;}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;cursor:pointer;}
+.card-head-left{flex:1;min-width:0;}
+.card-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.chev-btn{background:var(--elev);border:1px solid var(--hairline);color:var(--brand);border-radius:999px;min-width:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;}
+.chev-btn svg{width:18px;height:18px;transition:transform .2s;}
+.card.is-open .chev-btn svg{transform:rotate(180deg);}
+.card-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline);}
+.pills{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.badge{background:var(--cta);color:var(--cta-text);font-weight:800;font-size:10.5px;letter-spacing:1px;padding:4px 9px;border-radius:999px;}
+.badge.free-tag{background:var(--success-bg);color:var(--success);border:1px solid rgba(4,120,87,.25);}
+.cat-pill{background:var(--elev);color:var(--brand);font-weight:700;font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--hairline);}
+.star{background:var(--elev);border:1px solid var(--hairline);border-radius:999px;color:var(--muted);min-width:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;}
 .star.on{color:#D97706;background:#FFFBEB;border-color:#F59E0B;}
 html[data-theme="dark"] .star.on{color:#FCD34D;background:#291D0A;border-color:#F59E0B;}
 .star.on svg{fill:currentColor;}
-h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--brand);font-size:19.5px;line-height:1.25;margin-bottom:8px;}
-.meta{color:var(--secondary);margin-bottom:12px;font-size:13.5px;}
+h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--brand);font-size:18px;line-height:1.25;margin-bottom:5px;}
+.meta{color:var(--secondary);font-size:13.5px;margin-bottom:0;}
 .meta-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
 .meta-tile{background:var(--elev);border:1px solid var(--hairline);border-radius:10px;padding:8px 10px;}
-.meta-tile span{display:block;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:2px;}
+.meta-tile span{display:block;font-size:10px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase;margin-bottom:2px;}
 .meta-tile strong{font-size:12.5px;color:var(--text);display:block;}
 
 .box{border:1px solid var(--hairline);border-left:4px solid var(--brand);border-radius:11px;padding:13px 15px;margin-bottom:12px;background:var(--elev);}
 .box.bad{border-left-color:var(--danger);background:var(--danger-bg);}
 .box.sample{border-left-color:var(--secondary);background:var(--card);}
-.box-label{font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.box-label{font-size:10.5px;font-weight:800;letter-spacing:1.3px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
 .box.bad .box-label{color:var(--danger);}
 .len-badge{letter-spacing:0;text-transform:none;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;}
 .len-badge.ok-len{background:var(--success-bg);color:var(--success);}
-.len-badge.over-len{background:var(--danger-bg);color:var(--danger);border:1px solid rgba(185,28,28,.3);}
+.len-badge.over-len{background:var(--danger-bg);color:var(--danger);border:1px solid rgba(185,28,28,.35);}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.58;white-space:pre-wrap;word-break:break-word;}
-.fill{font-weight:700;color:var(--warn);background:var(--warn-bg);padding:1px 5px;border-radius:4px;}
+.fill{font-weight:700;color:var(--warn);background:var(--warn-bg);padding:1px 4px;border-radius:4px;}
 .fill.done{color:var(--success);background:var(--success-bg);}
 .builder{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
 .builder .full-row{grid-column:1/-1;}
@@ -171,90 +184,124 @@ h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--brand);font-size
 .section-label{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase;margin:6px 0 6px;}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px;align-items:center;}
 .ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px;}
-.ai-grid .btn{width:100%;padding:9px 8px;font-size:12.5px;}
+.ai-grid .btn{width:100%;padding:9px 6px;font-size:12px;}
 .helper-note{font-size:12px;color:var(--muted);margin:0 0 12px;display:flex;align-items:center;gap:6px;}
 .helper-note svg{width:15px;height:15px;flex-shrink:0;color:var(--success);}
 
 .btn{
   position:relative;overflow:hidden;background:var(--cta);color:var(--cta-text);border:0;border-radius:10px;
-  padding:10px 15px;font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  text-decoration:none;min-height:44px;transition:transform .14s,background .2s,color .2s,box-shadow .2s;
+  padding:10px 14px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;min-height:44px;transition:transform .14s,background .2s,color .2s;
 }
 .btn svg{width:16px;height:16px;flex-shrink:0;}
 .btn:active{transform:scale(.95);}
 .btn.secondary{background:var(--elev);color:var(--brand);border:1px solid var(--hairline);}
 .btn.ghost-ai{background:var(--card);color:var(--text);border:1px solid var(--input-border);}
 .btn.is-copied{background:#00D28A!important;color:#0B0F17!important;border-color:#00D28A!important;box-shadow:0 0 0 4px rgba(0,210,138,.28)!important;}
-.btn .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.55);pointer-events:none;animation:af-ripple .55s ease-out forwards;}
-@keyframes af-ripple{to{transform:scale(3.6);opacity:0;}}
 
-.ba{display:flex;border:1px solid var(--input-border);border-radius:999px;overflow:hidden;width:100%;max-width:340px;margin:8px 0 12px;}
-.ba button{flex:1;background:var(--card);color:var(--text);border:0;font-weight:700;font-size:12.5px;padding:8px 6px;min-height:40px;white-space:nowrap;}
+.ba{display:flex;border:1px solid var(--input-border);border-radius:999px;overflow:hidden;width:100%;max-width:360px;margin:8px 0 12px;}
+.ba button{flex:1;background:var(--card);color:var(--text);border:0;font-weight:700;font-size:12px;padding:8px 6px;min-height:40px;white-space:nowrap;}
 .ba button.active{background:var(--brand);color:#fff;}
 html[data-theme="dark"] .ba button.active{color:#0B0F17;}
 .protip{background:var(--pro-bg);color:var(--text);border-left:4px solid var(--pro);border-radius:10px;padding:12px 14px;font-size:13.5px;}
 .protip .box-label{color:var(--pro);margin-bottom:4px;}
 
-/* Safe Check Scanner + Checklist */
+/* Tone & Compliance Studio */
 textarea.big{width:100%;min-height:130px;resize:vertical;}
-.counter{font-family:"JetBrains Mono",monospace;font-size:13px;margin:10px 0 6px;font-weight:700;}
-.char-bar{height:9px;background:var(--elev);border:1px solid var(--hairline);border-radius:99px;overflow:hidden;margin-bottom:12px;}
-.char-bar div{height:100%;transition:width .25s,background .25s;}
-.score-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-.score{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:36px;font-weight:800;line-height:1;min-width:64px;}
-.score-bar{height:10px;background:var(--elev);border:1px solid var(--hairline);border-radius:99px;overflow:hidden;margin-top:6px;min-width:160px;flex:1;}
-.score-bar div{height:100%;transition:width .3s,background .25s;}
+.tone-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;}
+.tone-presets span{font-size:11.5px;font-weight:700;color:var(--muted);}
+.counter-line{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;margin:8px 0 6px;color:var(--muted);}
+.tone-dashboard{
+  display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;
+  background:var(--elev);border:1px solid var(--hairline);border-radius:14px;padding:16px;margin-bottom:14px;
+}
+.ring-wrap{position:relative;width:88px;height:88px;flex-shrink:0;}
+.ring-wrap svg{transform:rotate(-90deg);width:88px;height:88px;}
+.ring-bg{fill:none;stroke:var(--hairline);stroke-width:8;}
+.ring-fg{fill:none;stroke:var(--cta);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .4s ease,stroke .25s;}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-score{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:24px;font-weight:800;line-height:1;}
+.ring-lbl{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-top:2px;}
+.tone-status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.tone-status-pill{font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--hairline);color:var(--secondary);}
+.tone-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.t-metric{background:var(--card);border:1px solid var(--hairline);border-radius:10px;padding:8px 10px;}
+.t-metric span{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+.t-metric strong{font-size:13.5px;color:var(--text);}
 .hl-preview{background:var(--elev);border:1px solid var(--hairline);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6;margin-bottom:12px;white-space:pre-wrap;}
 mark.fh{background:var(--danger-bg);color:var(--danger);font-weight:700;padding:1px 4px;border-radius:4px;}
 mark.cl{background:var(--warn-bg);color:var(--warn);font-weight:700;padding:1px 4px;border-radius:4px;}
 .flag{background:var(--danger-bg);color:var(--danger);border-left:4px solid var(--danger);border-radius:9px;padding:10px 12px;margin-bottom:8px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
 .flag.warn-flag{background:var(--warn-bg);color:var(--warn);border-left-color:var(--warn);}
 .flag .swap-btn{background:var(--card);color:var(--text);border:1px solid var(--input-border);border-radius:7px;padding:5px 11px;font-size:12px;font-weight:800;min-height:36px;white-space:nowrap;flex-shrink:0;}
-.progress{height:12px;background:#CBD5E1;border:1px solid var(--input-border);border-radius:99px;overflow:hidden;margin:8px 0 12px;}
+.ok{background:var(--success-bg);color:var(--success);border-left:4px solid var(--success);border-radius:9px;padding:11px 14px;margin-bottom:10px;font-weight:700;font-size:13.5px;}
+
+/* 60-Second Checklist Workspace */
+.prep-hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.timer-card{background:var(--elev);border:1px solid var(--hairline);border-radius:14px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;}
+.timer-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.timer-presets{display:flex;gap:4px;}
+.t-pre{background:var(--card);border:1px solid var(--hairline);color:var(--secondary);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;min-height:30px;}
+.t-pre.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+html[data-theme="dark"] .t-pre.active{color:#0B0F17;}
+.timer-readout{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:800;color:var(--brand);line-height:1;}
+.timer-track{height:6px;background:var(--hairline);border-radius:99px;overflow:hidden;}
+.timer-track div{height:100%;background:var(--brand);width:100%;transition:width .4s linear;}
+.progress{height:12px;background:#CBD5E1;border:1px solid var(--input-border);border-radius:99px;overflow:hidden;margin:0 0 10px;}
 html[data-theme="dark"] .progress{background:#1F2937;}
 .progress div{height:100%;background:var(--cta);width:0;transition:width .3s;}
-.ok{background:var(--success-bg);color:var(--success);border-left:4px solid var(--success);border-radius:9px;padding:11px 14px;margin-bottom:10px;font-weight:700;font-size:13.5px;}
-label.check{display:flex;gap:10px;align-items:center;padding:8px 0;font-weight:600;font-size:13.5px;min-height:44px;cursor:pointer;}
+label.check{display:flex;gap:10px;align-items:center;padding:10px 0;font-weight:600;font-size:13.5px;min-height:44px;cursor:pointer;border-bottom:1px solid var(--hairline);}
+label.check:last-child{border-bottom:0;}
 label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
 
-/* Profile & Full System */
-.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+/* Upgrade Comparison Cards */
+.tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;}
+.tier-card{
+  background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:18px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:var(--shadow);
+}
+.tier-card.featured{border:2px solid var(--brand);}
+.tier-price{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:28px;font-weight:800;color:var(--brand);line-height:1.1;margin:6px 0;}
+.tier-price span{font-size:13px;font-weight:600;color:var(--muted);}
+.tier-list{list-style:none;padding:0;margin:8px 0 4px;display:grid;gap:7px;font-size:13px;color:var(--secondary);}
+.tier-list li{display:flex;gap:7px;align-items:flex-start;}
+.tier-list li svg{width:15px;height:15px;color:var(--success);flex-shrink:0;margin-top:2px;}
+
+/* Profile Studio */
+.profile-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px;}
 .profile-grid label{font-size:12px;font-weight:700;color:var(--secondary);display:block;margin-bottom:4px;}
-.dna-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px;flex-wrap:wrap;}
-.dna-count{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--brand);}
-.price-box{background:var(--elev);border:1px solid var(--hairline);border-radius:14px;padding:16px;margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-.price-tag{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:28px;font-weight:800;color:var(--brand);line-height:1;}
-.guarantee-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;}
-.guarantee-pills span{background:var(--success-bg);color:var(--success);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;}
 .empty-state{text-align:center;padding:30px 18px;background:var(--card);border:1px solid var(--hairline);border-radius:14px;}
 
-/* Toast at top below header so it NEVER overlaps sample output or bottom nav */
+/* Toast */
 .toast{
-  position:fixed;left:50%;top:66px;transform:translate(-50%,-18px) scale(.94);opacity:0;
+  position:fixed;left:50%;top:64px;transform:translate(-50%,-18px) scale(.94);opacity:0;
   background:#0B0F17;color:#F8FAFC;border:1px solid #00D28A;box-shadow:0 12px 28px rgba(0,0,0,.38);
-  font-weight:700;max-width:calc(100% - 28px);padding:10px 16px;font-size:13px;border-radius:999px;
-  display:inline-flex;align-items:center;gap:8px;pointer-events:none;z-index:95;
-  transition:transform .26s,opacity .22s;
+  font-weight:700;max-width:calc(100% - 24px);padding:9px 15px;font-size:12.5px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:7px;pointer-events:none;z-index:95;
+  transition:transform .25s,opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.toast svg{width:17px;height:17px;color:#00D28A;flex-shrink:0;}
+.toast svg{width:16px;height:16px;color:#00D28A;flex-shrink:0;}
 .toast.show{opacity:1;transform:translate(-50%,0) scale(1);}
 .footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:18px;padding:0 8px 8px;}
 
-@media(hover:hover){.btn:hover,.chip:hover,.recent-pill:hover{filter:brightness(1.05);}}
+@media(hover:hover){.btn:hover,.chip:hover{filter:brightness(1.04);}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
-@media(max-width:640px){
-  .builder,.profile-grid{grid-template-columns:1fr;}
+@media(max-width:700px){
+  .builder,.profile-grid,.prep-hero,.tier-grid{grid-template-columns:1fr;}
   .meta-strip{grid-template-columns:1fr 1fr;}
   .meta-strip .meta-tile:last-child{grid-column:1/-1;}
-  h1{font-size:21px;}
-  .card{padding:15px;}
-  .ai-grid .btn{font-size:11.5px;padding:8px 4px;gap:4px;}
-  .ai-grid .btn svg{width:14px;height:14px;}
-}
-@media(max-width:480px){
-  header.top{padding:8px 10px;}
-  .header-controls{width:100%;justify-content:space-between;}
-  .seg{flex:1;width:auto;max-width:220px;}
+  .brand-name{display:none;}
+  .seg{width:150px;}
+  .seg button{font-size:11px;}
+  h1{font-size:20px;}
+  .card{padding:14px;}
+  .ai-grid .btn{font-size:11px;padding:8px 3px;gap:3px;}
+  .ai-grid .btn svg{width:13px;height:13px;}
+  .tone-dashboard{grid-template-columns:1fr;text-align:center;}
+  .ring-wrap{margin:0 auto;}
+  .tone-status-row{justify-content:center;}
+  .tone-metrics{grid-template-columns:1fr 1fr;}
 }
 
 </style>
@@ -265,464 +312,308 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
   <div class="brandrow">
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAABkmUlEQVR42u19d3xUZfb+c9733mnpIQm9CUi1IFhBA2JBLNgmVuyCva1b3FUno66ua68INgRrRuwdFaJYUFCQpoh0CJCe6XPv+57fHzOTBgju11X25zyfT8S0ycydc8/7nPYcIIMMMsgggwwyyCCDDDLIIIMMMsgggwwyyCCDDDLIIIMMMsgggwwyyCCDDDLIIIMMMsgggwwyyCCDDDLIIIMMMsgggwwyyCCDDDLIIIMMMsgggwwyyCCDDDLIIIMMMvgdQJlL8GvBJ4Blv/B6BhgAw+cj+P06cw0z2E3ABAAi5SEo9f9iO/9Prf7flIDTbH1DZPB/hZG5BP83eL0VMhAgNX7iGyd+vnDzxGi0QUkhJcAtPyQFJEkoZoAVCAQmiRy3cJkOj6tnkfvFysCZD57qrZCBQJnKXNUM5fh9SIbPJ/x+YPZsb8lZN81dtqk6UQChADBA1PbyNvtwBjj9oQEFFBZ49JXeoXv5/3zQMp+Phd9PGfqR8dC/PebMgZDCb195R9f7NlVHC4jjCdaQLQadtmRu6z/SxkwEIYWuq4+YFR8sfZKZRxAFKElhiDNX+JdDZi7Bf0413nnnCnX6lW+c8uXyhluseMSGgAmQAJEASLTQZxIgkfo6C1DqayDBgAQrOxiXPebPXx9d8a3309JSGGvXVma89H+A/w8DESaU+oyWGMwn4K34VW9cn88nAoGlvPH7jUWfLdz4SCQY0iQgQO1JHG2H1aW+1vrLkmQ82qg+W7zZd+e/5/eprPTbPh9ngsQ/vIdmJviJsbZSGzJ56kuqZL00wL9uvDBKbljnVx+vHfTwD+ujIwkJxSRkC83YUbjCOwpfiAQ4EodjQ13DkOD6t6d/pLRExkv/kT00E4h44/yNnv2On35D0YGTP3Xv8/C8HqVT3x17zitnGxK/ilF7vRWystJvn3HNW2NXbIyfzyqqIISx80fmn7V1Bklw3F5TnTh83PkvT0Kl3y5NnjQZ/PGyHExAOVVUePOvu2/OW5sa9MHatgGHA0jE4PJkYWD3rMe/eXPCJBpcbqIYO/d8leWqfWCWzGosI66pyOp16uOL125s7E5SM//HjqGtkRORZpvRsTi/4aFrxu1dVtajyudjZLIef7gsR0BI8qs7n+1x76Z6fbApY+jfN++TkqLs739cVzd6bVWw3/L1fPG4C2e+j2X+mbv2mH60zzbMmQNBCNgHnD/tlg1b4z2IbJuZUt6Ztm+wvCPX0Zpfc4oxsSCp1db6eOE/p82+Xwp4/XPKDQAZg/6jeGhmJiLiuXPXdjn1TzNXbK5JuIcN7vji97MuPisStaGZc7uMfPSLqq3xAcXFrhW5HnotHgmTECZDCAiRuqe1BkCstYbbnW099vfx940eXdDgTRU70v9e/Y+3Dnv6nZ/mNAXDmgwhmEE7vIq8sytP2/8FxbbHk22MH9nt1BceOWmmN1Nw+eN46LKygACgZs75oUfEElnSKZGTbT4ajtpG3j73ZRNRw7DjH5tV1UCDqmsbB1TXOv6WNCiVcnw22rhRZkgzhAvKK46e/eq3Y0efNDRl1EuZmc2+Y6Y81hSKE0kCM1OKALcyyP/UR7RYPwkSkXCIP1m06cGaFTyraM/yEHw+ken3+AMY9KBBSxkAhu7ZpcYpl9hBG7KpicdI4LPGRdc2uByEmpAYhrilc7M0dyw0w5pMYmZmbSeNmowkhQVYa5ZrtgazVm+kA8+9d8F7r766euxJJ01rEuTXo0/fw792a2Ig0Jpq7MQdU6sMB++qabMgyfamGqvL0dfOuEeS/+KRc3xGZYZ6/FGCQp9gLue9jp7y4ZJVTYfnemRsQO+Oj3bp7Plu2Y9bx/+0KXgiCSeNGlpYPmvKWY9v3BSVBQ63iiACAPB4PIhEIojFIaQRlydc/9Z9C7+vPsm2GJ2LC756/uLDS7+Kbuz576e/XVJbFySSEAyi7fPin/kS7yLl4NQtoGyVk5MvTz6sz+hnHjhmToZ6/I97aJ+PxZw55aKkZDBXVHg10fbLwT4fQES4wTf78rrIsspNWyMlX/1QfZ251gErHIEwDHQsMN+dNeOs24nI2gVe7h014eXAlws3nlS1tfaAs6e+OSs722nUNsQNktC7bMw749E/l8ZjgAxJwVCYKxetmcLM+xCVWZmy+M9D7KaWLADA7yddWem3A4EylTTm7Vf8/H6/Zmbc4R/9/VlHDR45oHfxzOJc1LkQC3Uuydp4QP/CRzZ+eslJRGT5fCyYmdp/+Hw+wcxUUVEhiUjPmXGqd/jgTi8YUmJjbXTkD+uDBwGxdik6/o+MdcfeuVXmI5mbFiClNtQk9jzwxGf/QQio0tLyTLvC/xTlSAU/TpNw7jXvD29stPZ0Ooz6W/981Jc9e1J9sm94B8FR6ncNAqa/9lPHRd9sdf/5yoPqSoqoKfkLu+bdUpkTkgQ94OgnJ3+/PnSxsmIKpB3bj/u204C0XTdN2ymN/7xLJ4BZsc7PzeWLjxty4F3+0m8y1ON/xqCTxjrpzx/0+3Dh5serq2tL44ogpUBhtrlpSM/sm95/bsJTh5XONkaNmrONUZeXl3NZICACjywlVPrt5m8Mm2L6jpuoysvB5eXltK2HL+f2hl5aOtv4bO7hdv/DJz+/fGP8DFZRxeBUvbGdN/3ZDEerhyXahUvO23xKYMVsyj065cz7qXLiIVQWIATK9H9IaDIG/ZuAmUDAXY9+Xnz3jG/nb6mxukMqeBxs25qNRNRCTn4HjNm35LzXnjz5mf/O308adWmpz6is9NvHXVhx5kcLqp+LhhsVBMkWu21v0IxtezW2c6lp1z1zq+eV/Fdr2+HMNkqHFv1l1oyz7ko/x4wJ764GXeozqNJvDzl22h1LVjf9zU0Ra0i/zrcNHdj15arNWwd9+X3dvVtrIt26dfRUff7Y2aUxFYyxy82pREUSHgCRCAAP3J7kl6IRAK1/yONp/tTlYqasIureHVuIyPZ6K2SgwqtB5VRRMabDFfcu/m5rXaQkmbNm8TO9RbvAqanVjYBduAFaGzQnH1yxLsjPiV02fr99/nnTyFWZWcTdOctR6VeGJNTUh0YxS73nnp3e+/aNc2/56jUAwLIxZ7/onBvZ+mxVXbTToZc/t4gA1eIXkw31BIJO5iBArTrfmFsVLYiS5qE1wEqDpcjLzf1h5rvLTjjlmEFVfY95wLmK/PHbnul+b3VDohNg22A2dp0qpA2V0Vx0IWYwFACZaqL6GY+8w8ckEkB9YyIrMGf5I4bAWHvZ4EyL6W6dtiNGQmkHSIiiHEeVpQEU+7JR7Q+VdPCskqaJeDTMa6siHqRL1tgen91BvNY8MaIBVknvp2xga2z4lbfM/vBfj3xx6t8uP3j5sROeGzd7cd3ZrGI2KH2NdjHoa22RyRtJQ0OQ6TTYigNCaLAW/8kBySQkOGGv3Ro9+sizK855d3rZ9EyAuNsGhV4pxcuqz+ipr6xYFzqxY4HY/KdzR4696eph38Uszho+/qmZC5bXHZGdJfQenXMfiSV0BMQEVs2ZNJ3+j9hxllIk6SiYtTCl0AltDFq7qfFEFUuge7f8rWccM+S8Z9745qEt9XYfElpzs/FhB5mKHRg3A2Btg0wjN8doGNCj+LEVa2subwjpHCBhg8jY+VvA23xOEJoVo2NxbsND1x45oKxsz5oM9dgdDdpbIREoU0ef9+qhny7a+EkkGEGHDu5Q56KseU0R1WNDVX0/kAtD+3meXfTmRRPsXym+dxrAoWcGHvniu6rLwo1B5HfIQVM4Cq1UaopKp1UKdnC1uC2HTj8vrW0yPUbHAue3Yw/sde70+45dPOn6d/Z+48u1T1fVWftpK2SnAk36pYZN0Irhkf27Zb/w05yLz7RH+gxkAsTdMG3n8wny+/Vhpz3zt29/Ct7eFFKUHMkDHJLRu2vuxzMfP9E7pMdfgoO8nWnZ1v9bb8OwUBdasOBD7XG9qvYe9/Sfv/2x7qZ4NOyBFCn5jF9y13C6ZK1ZMxxOj9ije36g8pnzLujYkULodo8bG/4U3bKEs0de/cSj66pjE+KxMIOYkX6Ru+ilAQFoZXs8ucaYvXsc/+aM8W9lqMfuaNApoxZ+vz7j2g8OWrpy83nrNlQXeLJz4oN753/23jPex4lIb69A4vP5hH/OL6x8VgIY1oWw4Hl2GpV2/gEP/bilJtqXSGvGL5npS3tmVmCSHrcTg/t2umHh62f9y1JJltOKXQtDQO938oxrlq6svSscSRggpQCSzd6+TdKEt82kEIGYNWuikg456754+Ix9+gx/IMhczjtqD8gY9O9r1QLw6+329bTKF+PnvvYLIADsNe6pW5asC92kEqEW49rejGA6Y9L+yTFskDQKct1bhg0sOfejGae/z3jACVwdv/XBL3u/Xbn5bwcOzL//gdtGLUffB5xYeXX82AtfGDVvacO0moZ4T+ioTQSjtUEzt/PQ7Z8Psy2NbGNgN8+jS9+/8PLDMrnp3bfbLtWDTMAyBrwoLV1KlZV+1f4MTh+1dz/0yZ5zloSvsRJR1jpBggQ0621DQgI0A9A2QIKk6YSViDm/XLT+7HCMTQhmaKadGnRraLaF6TY6Fbu+Gj+63xmT/UeuAq50CjwUP+2qN8dVzt80bXNdorik0FF/6L5dL3nl0eMqFHwOwJ/w3flBl2nvrJ6+oTo6RlkRJQQJBgjp9CLzdmh2q8yOUsrjctPxI/qOeumx4z/9j6kHJ+cXS+eMQsmoaq6AN+lQ/sc8/v90+2hyxs+vlyxZV3jCVR/MXbMlMVBr1fLSWLcyiLRnTakXaZUaC5dJF22FWn6OeQfZjG16mjU0w3Rmi56dXNN+/HDiZUQUBSCcJukDTnnuxu9W1N3a2BQGhGUBppnt8WDvXrl3f/bqOX9N0qfk6NXexz1934/rQ1fFoiGQgAIJyT+bKky/JK3BhuhUkLW46svLhhGVaaBC/2odeT4IlHsJGESlc4BRo8p1ObDbUpv/YYNODsYylzt6Hz71rTUbw2OI4igpzK7WqQyeaO1NNaBTnk0IgJgJUHZjxCqIxmGSYMncZvzkZ42ZwIq1kFlZLgzonX/DojfO/5etSw2g0p49e37RFf9e/OSPG6MnJKJBTYKT84Ii2WhkOrJljyLXR9efvv9Fl146dA3gc0jyJw46dcYFS1bVPdwYjLtBtgKlyu3blNhb82sCWCtp5si9e+bduuidc24+ZRe9tI99wk9+fVn1q2MWiKZzsizHD73c+es7kHtN35ySlRMxsM5JFFcAtvtg7JXAIPJiMA/CUvbDz6Dft7/kf9WgCfBJh3GL3WfMky//sLbhFEkaA3rkTP3uxYl//WL5etHZnZPkG/mp32ho+eVwNCjcHbPVq2+t7vvPZz//pL6hyU1SgNMcg7eXYWhl0KxtwDAK87Lqhg0pPu+jaae/qfte6aSVD8Uv+MuHB7z7+epnq2oi/ViFbRLC4Ob8daqCqNkGOY1OBVmbD9q7x7lvTB33gYbPQfAnTrv8teGzF1bN2FIbHQAVtSGFBLfiHO2nZJhARMxK6RyPC8cf2H/o81OPXQwfC+xsWpxBgI+mbz7EfZtaeV9VV+fFqiECt0WQlgo5IWtMFuuLHJ7NLpLfZytjeb7Tvfx0OXBDWe6QGgv2tobOXlk6ZxCNGlWu/fTbT6v/vgbt8wnMgUCSGwOlPolR0DsvEkw0BaZaw054+pFvVjZexgB6dMp+YfPcS86MJXYtJjIlofigB9/fVGMfRUgkO+loR1yZW77GsMnwGF2LHEvPOrLPWXfePHYR4DMk+e1DTn32kiWr6x+sb0qYIGUD2khr2IFkygBVitkIBRYyO8uNIT073Prt22fdHLeYAPB3n64tOOuOWc/+sC48LhGPJj18OrVHO0oXasVKyq5FuV9s+OLSQ6ksAPwCLi0AjKx55uZvjAZ/qDFkSTZMFgwyJSAlDEPAYIKIJuBkqvdAbvQYrh/cQi7r4PAsHOrutvjfztJVBpFSbQ4yH4F+u6LP72jQLX3NTjP5NOIWtxj6Do3aZxD89kFlz9+4YHnNrYl4DL265s1d/fHEMURk+3wMf/l2QzcQgGGTphoLpk6yDvU+fflXP4QfjsfCyU46Vm0zCc2PkDYYZtasDWe27N0td+YXz51/QVERNaU4sHvIsc88sHJD6OJ4uJEhiFNadqnH0cleDiGSunbNiRLWrBRMZ57oXpLz5nWnDJ94xRVDNgMQLofUw06cccPCFVv/GQ7HCIIVSMiWPhHR6vlppKJd2+HKNfbtm3ftV69OuD9drNopeWMmmlMujdF+e9SWaX/9Qtb/Kx6M28LSxILSeSQwMzFYwiEAKSGcJoQUMBkwQ8rOMuSqXOH4pkh6Kg9x9fzs/pzRi+O/MQOh380z+/36Gt+sPd77cvNl4WjTCJImOQ3XFyMHFz709P3HrdquUac68g4YP/28JeuCT4fDEfTo1mH54389bNTRR/fdulMp2uRjsu/OuZ3vfenbxcFgNA9Ci+ZSYHO/sm5FLzhpeBrCk5WNft1zbl323oU3W/apEgioq258s9/rlRue21Br7a+skCIhBWvVKksiNBhCmk4oOwEI0mAWzTeQEMmUH0yjU4F7Q+nQXhdWTB73AWOiSZhqjb/4hWO+WtrwzKbaeDE4alNKd4HbTao3k2pb65wcd/Ty8SP3+Zf/gNW/qCw+22dgtN8+ZN1TFy12ND0ejEa1qQnMWjRPnaUkRIiIUySMGUyKIOEQEC4DDimRFdHKk5Xz9V6JDk+9VXzSE4Ty38RT0+9lzIee9NR+S9eH3q8LclGqPQ6AjXy3qD2of9GJ771w1lxgognUJy/CoEESy/yJ4y547sS53259taExik5diqq8Y/od8JB/9IZdSld5K6T56mmq+4hHX1+9NXECOKpYp6lG+jjnlpgzmfGwwcLIz8uO7jOg5IK5z5W9qHiiKWmqdeSEGSd9taxxal0wXgSO2wCMNk38yrJBTiM3R24d0qfowZUbg5dsrbW6QUdsEtLgNrSBbbBh5Ga7eED3gr8uevecu+IWCwD6walf9n7gxWXT124JjbQTEVsYQjJr4hSHbrkJOUk9yCN7d8r5YP2nFx9tn7JrXjqNYTzF/IYmWSdsfO6izxy1j9fGIjDimsFEyUOBmil9m0ky1gxNzMQaEmRrTe4uheLQxvxJH3Q6Y6qXK2SA/vuVzN/aoAlgfP75etcJ17z2bU1NtH9BLuKdOxcEwKw3bG46qSmocnp1y6tdPeeSnqagcOtfPu+GDw6a+dHKD+ur67IKCz2RE0YOPHTa/cd8syvN7mmDH3nSc96vV9ZWxGMhm6QweJt2zVbHubZtSLfRtdiz7riDe3un/HvsV+mU3F7jpt36/ZqGG0PhEEiSYpIymSbUIBLMGlqaHtmrs2ve2ccMPMd//WErnqlY0uPu6V898/3a8CgrHtEkUt4POqm4y6xZ2eRw5lLP4uzAQ5cdeMnYsiF1KVrgGj7+mXu+Xxe+LBxuAknSDBKtvHMLZdKsDDNL7tMr69wFb1/4yzvy2GcQ+e0Rm58Ys4QbXwgmrA7CSkaf7c2m5aRoaZclaK2yTeppZS3a1P3KoXHfjb+ZpshvatDpC3vEhOfGVS6qeduAUqcd3W/ijLuPfwoMHHXuyyfOXrixwrJtc3Dvws9dDrnF0kSsLBBbvHZr/JC6xljHHI+pRgwpOeG9GWe9g9JdacxJpvhuf2hcwZ1Pf7mkMRhPNu1T6x4KbpU1YGbNSpoeo0eX7I99Zw8/57zzhm4EgCef/KT4judXPrF2S+QEK96kiCAYTMkxbQkCFNu2zMrNR/8+xQ8vePm064jIwrApJhZMspiZDj375Vu++37rjU2NYUBqBYJMKjcBJJJmTcJjdMxzrDx4725nvvr4CV8DpYYhKu2x58+86PPvNjxU1xB3QejkqYC2gwNEYLYVF+RlN/7tvCOH/PXKgVW/iHqwzwD57UfXfrXHHeaCDzfYjb0MK9nqh5S2TkvSZ1uOrJVSjsIcOVIXnfZhyZkV4AoJ+m36TH5Tg0570oNPfOrqeSuj92a5rdXRb67pa3fzuWAWMv94VaLzIQ9Vba6JFANCQDiSIjCsAbYAlYA7NwcHDyi4+OMXznpi2LAp5oIFk6yd/2GfYXzqt3uOfOj5VVvtM6BjigHZZoIkVUxJhlY23Dm5YuAeeY8teOXcK4hIEYCzrnz1kFlfb5y2tVH1YxVJ9kqnWp6TQZmyQQ6jpENOaP8hHS9//6lTptu6pQCU+pcJ4DOvfOeo2d+snr5pa7QjEG9J71HqdGBlQxtGbpYntvceJdfNe61ssqUhAaiL//bG/rPmbZm+dnN4AFthmwwpuSWaTfN+xcIj+3V0vbHm00vHWye/tHPq4fMJDF5GVBZQJ1W/fOJcu2p6NcdyRNhmEpTyz9QqZuZt5m4EoBNOST2Ue/XaHpcPJMD6LauNv4uHHnHKtLJ5P4ZeMoUVPnlEn8Oee+SEbwDg9Kve2fvN2d/Pi0Sjrt49Cjc7TW4AGQQSzNrWYGF2LHA//+lLE8p1yuPt6t8c6Z0+9uvlte/GYyFF0kxV4biFKyfnXRRrkgX5Wdi7f/FVn7905kOWDTIl+JAzXr500dKNDzYEowZI2RDCQMubyqyVlma27NMte9FF3uHn/WXi0IWAzwC2VTFNnypPPPtZz7unL3tyVVV8TCIa1GQIYmZK56uJoVmzcDqz0btzwYy5j0y4omjPZGaloaGhYPQ5rz29fE1wfCwS1GQYydQep3e8GIBSttPhMg4aWFJW+fJZgZ/LeqQ5rgOEoTVP3bRcNd3SFI3AsFizIEFpz0xoaafdTicga1aO4jw5IlZ06YedTnusdLbPqBz92/WX/LYcOtlEhNsfmld45/SvVjTWhwqLClxr+/Xocq9EVC5bW395XX2iT0mhab9wX9mQw0d0/TFFaJuPSkGk+eekDLahGmVixow/ZV31wJff1TcleoBU65xXywIfwAYMo1MHz9axh/U/55l/H/U+p7jrkHFPPbJqU/SCaLiJSTBz2o0ygwiabQhPThYG7dHhsa9fOfs6IorujNenbzRmFqPPeeW2hcs339DQEAJJlTw9GKmxMs2sWQkzx+iU71p23CE9Lpp69zFfpFN7h57+3A1fL6v5Z0NTjIBEu+oiayigQ75n6+S/jBlcVhZoAJdzG4+ZLK5IkN+esnV+5/v0/CfXOOPHWHVhTTaIZathNmrxztRm4Ld5qEErp6Aidq9ZgPGDe3TvHkv93m/moX/bmTQihrdC/P3KA2uH9+94bV5BLmpq4j2/WL71gbnLG+6tq4/38eS40aNz4cQxI7v9QERMRDYR6fRHG2Nm/vkbsrRcCgoo/9ML7m4IcU8inYy+mFvxTQKYbZJOo2eX3G8mle178LSUMf/5xnf7dz/08Y+XrwlfEA032iQpVeDQ6RvBZiVESXFedMzBfc5b+PqES4komhZF/7mnFgiUKZ+PBRHhkxmn/P2UMb1P6NYxq5bZIaHZpuaipSAS0tAqYm+qrh9U8fHK2aVnvH6pQ0LHEoo+nH76HSeP6je2a8fsTYBDgmEnV7loAFqQZK4L6U43TZn3L0l+jbIy0br0nXQSfrus9sVx5erzr1YakWPs2ogtmAQkJZN16SxU6uZvsc+2hIPB2sxyUx8zd3KPHj2ipSiXv3Vz0++WhzZu8+tTLn3d++3SDX+rbgj1ARlcXJC7Zu89S25/efL4QMsE9jbaF9z6iNyZBzz+wplHfjR/0weRcJOCNGTrAdakiIutHc5s2bd71sylM048n4qLgwLAkWc+O37+ivpptU2JfOiIDSGbZwuJmVkpJQ2X0btb/uKzjhtwnv+60m9aUYwdNINs7xsMoFwCfvup577od9eMxVN/2hAblYiHdbKPigULkfq7WrMWwu3JQ88S54y5j4y/omjPoiYAeOSpyu73v7Di6dWbYmPseFCRhOD0Da9sy5VdaO4/uMeJnz4//vXktV1KIL/NzMZ+NU/fvEoHb2pKxGDEtGJBsm1fVJtcd6uCJbVhG7YJdIC7flreiX2Py+vZkMrF/wEMulWl0OMycdvtX3RGlgfXThy4mYgYXq9EIKB2SFtSSfpZdT/lzS3YI7htz0CSaqyeXWEOv/6BRbVNiX4QaarBAGQy+FNK5OTmYK++BbcuePXcm+OWgtMUGHTEVP+K9cGbw7EYkk1CQqYJZPL3bOHJzsWg3jnTvn71/CuJKJTmxUSAKdpasGbA1oAhUnWUVi3Vtk5+vzUFKT274rZF32+9obEhCDKgIKQEMxgMAjHbthKG2+hanLvsuBH9zpv8r1Ffp1J78tDTZtyz6MeGq4PBMEgoleygNWROXjaG7lly4xUn4V9lS5cS/H77gqqZQ2aLzVM3OtXBVk1YGyBwKtvcXuxpWwUHbm/QNhd6jMFh973fdb/4T/wbZjZ2m16O7eZHfyZwSXeHEYAzN8+c1MdVZAzJ2/LYUixlf6sqVGmpz/ik0m8POOLRe3/YkLhW60jSKFmnsghkQ8PoUJgdHTG86wVvPXrii5qBpyvmdfrnY4sfW7s5ON5KRDQJIgZTqpoHsFbQUhbmuaMHDO1xzUdPnzTVUsnXkaYRx5//ytlLV4euTMQaFEgKlia5Hbx21ceTynod8fS9Whkj7FiDBmsWRrbcZ0Dh628+cdLtQIX0+Zay3++HAPSZ17x6/Oz5Wx7fWBvrCB23BWlDp+9VVgCRDTaNwmxnfHj/TtfOriibbCmQIcAnXfL6GZ8urHp0c00o32Ea6NE5d+Go/Tr/7el7j3lf2YCLJIZtfOb65aj111PCI0KWTW2GdlvaZ4m4OQhMegRKfdq8dQBgQBFzgSM7cXH2XgPuzB+91gcf+cn/B2tOSj2HtG5Gijdu94hKR8u8gp3Dcx5/Po/cjX03RCZNHbZJoVXbYvomOeuKNw99/bM1laFQUJMQqeNXJ41ZuIzOha5VJ40ZcOajtx4+DwDOveb1EbO+rnq2qjbai1WKYrBuOXK1rYV0il5dCr4ff2j3c+/zj/0K8ErmCk1EXFo626isHG0PP/HZG+b/FL0dsXpAECCckBRZ7V594x6FIx79ft36eH8gluS4Rh72G5g1/duZE85l+AwgxbubsyALet77/JInf1zfOMaKNSkhDanTaUISIFaalRJudyEG98yb9vWbZ19BlCxG3T513p7Pzfx+crYbH3/56jl3E1EcAG6oen/ITHPDg+tFZHSsPgzJOjWhk64ColXhlFun6ViDmQWaNyQ1T9QwbJ3vNPpFs15Y2X3SmYq9EhT4XeYbdwddDibaSWzHPqOS/PbtP83as3/hE29lxcX6TzpNOOXjdP8y+Zvr1YFAAMzs6VX62OOhYIRIMLFWRMTMSivDlWv07pIz+7qz9ptw6XlDN5oSKD2j4tI3Ktc8WB+KGyA7mZJDukdegMAK0i37dMv7YMWsi7xE1NRCMZLPvRJzkiahrITBMaUk20mKkxBkx0JEDAepBOm4IoM1MzR01IAlotu84NQGrIvOHraWmY867PRn757/g7g2GgkrIpWcaEnGZ4Kk5Gi0UX/7k31ez1FPDzxhQuDSTu7eS/4+cfgKh4ExCQUQnQuezcYh/Z+55nFe7q9T2kP1MVuCZLusCFrYcasSt2ZtGxA5bje5Y0rVckLK9PICJmhokWsbGOHp/NAPALzwIoDA72JMu7/yTsqYL9z05rh7Cn5aoCMq+k3HC4+w2Sd85b42s4RJqdkyNeKU6TdvrEv0h7BthhBJ3gu43DnGkD65D6344IKjLz1v6EZmzhl83PQnP1u89dH6YEiSsHSzsExqGJuEYFYCRQWu6D8uLL2MiJqGTZxitq9OlmJU8oKaBjOIWWtmrZg1MUu3ZhA0mYohmDUnvwdiYbi2eyIll2/6BBHh84oJ1/XtmneN0+WRrJRuqdOlcntCsEo08qa6xIEb66P3T5kyzBz7zjvOhA0IBi7Y/MbBew5+/JNvXU131cYiHhGMKyIy2m6H4RYfTcmSNiVvGtvOdYgO7pzEUVbniXs7OzwgC91ggp06XhVnO0RhzJz7ZOHxX4J9IkC/3/T57m3Qs5N9xuO3vHBehWP1W6bF4RnyyKOICD6Uw9+qlJtOlV1108fDlqwLXmfHI4qENADNzELk5ubQgUM6X7v4zQuuIiLLd/usPfsd+dRHi1c2XhCNNCqSAszUUgpPp82UUqbbLQf3yvrneWfs+dOwYVPMBVO3V9BJeWjobOnIMYTpcUlntkO6cg1hGiWCAEPKYmF6DGk4HdLwuKQj1xCk83f08pOvj1mxz1jy9oQH+nd2XO1yZ0so0sSak/MvgDA8RlFhQcPIIXk33nrvQcdTWVn8vXHj4usa1hUO3/L0Pa9aq+auVE0HWzVBJRUlo+LttbC0bsvQ0IpYi6Isow9yF5wl+x4ys/tpj+dq16euBGCzIjBDMcNtONDLVXAPEXHp72xTxu7smQX57WO3vnLdHEfVPYgq+8REd+/BPfts8XKF9BOp1qwlRTWMfkc88WRTU9wkAcXJNx0dCj0rxpcOPOupu46aTwBOmvjWsZPfWDlta12kCIjbENLg9EAttyjrJmVsSXYvMZfOfv68f9ML78gFCybawKRtnu6oUdCVlUBJft47XQpqookYa9uSCoYmp8Ndt3mZRn6O/HuXDnZHrUglEkIJERHZ7twlaX3RHYUYAGweNtFc/P6kB/c74WksWxt9IBqsZhgemZdlqp7dCp6YcNqwO/48YfDaOS8ALggcvaViwsjo27ducVo9E01hSCYNIeR2s4bN0VQyANSsbe0xjDzpxJ7xnPu+ajznBtqT4uAKeXH4gHmf180MNxnIgsVKu6XIC/MPH/U47W3i06mSft+p891yBKuUfcZc8ttjN7/4p0q55e4oASNDhTdX9ppw67D5U8wFw9t6yHQgeMjJT//l6x/Dd1qxpmQnnVJcVJhrjdqv65219U3zSTpyY9H4kCU/Nf21KRwDSa2Y096K2x69JMC2rfIKcuX544eMuf+mMR//bNdaSkrh6afndZq30MprbKzXpSMLezgcbhEMRWuuvmzEt8ef/mHHvCyZM2CQs7BDcXaeYQMS4TUXXHDwj+n1dD97YYZNNGnBVGuvcU9etXZT+J6SDu5Zo0f2vfmJ20bP1yrpdv9cPWv/t3ndbWtk5KhQKAKZ0DYBBrfu9WxJ56cSPwwiAWjWFhSMDjmiU9y57GAUXzmz8ykf63TeH2XaQYJ7bbr3ixUiepAMqoQsynUcEC28bm6Xs+9LxzoZg25jzLONShptj6+umPSps+axumCQ+9mF36zocdFBNKccGFWuWvPmVFM/++76ZOBDLy1cUNcQNpv3B0JDEFgaThLSAJFAwrKh4+FUvVAQtnv2EohYgZxy/8EFL33z6oWn24f+fFdfOstx+Bkv/2P+quhtiWgdXE4TIAcM3bCpYcH1XT37Pzbb0s5RBscgpQDIhb160/NzXzznrDZZjl3I35919Uf9KyYf8YOVSF6KGTVfdnuUVv7lp3jt5dXCEiIUV4IFNeeV033arQokzdmlpHUrnWUauSTRQ+Tc/2podHmfPn0aMdtnNF/zVBfeoWun3P2lp+lPVtjSJY6s+umeMXuOzR9Sz8z4vafBdysO7eUKWUmj7ZOrXjx+jt70aF1tvV1kZKsT8vpdSkS2t3owt6s8kd8fIKcpuOKjHx+vC2sXGQRGusEH0ExkWXEdj4bsWLjR1lZEQQpmErStaGnzOKtmxdS52Fl/11VjrrU1hG/UrsmOBeN2LBQN6lgsZDU01FsNjQ12XVjVut0GigrMwmiwnoPBBquhvjrW0FBvBxMc/GVXya+HTZliPvfAmB+sBIPns+fI2oo//82a/+0Cqr2yJhoWRjChiITktBBJSmo4HfCh1Wg2gZQSIFGQZXRH9ncnGnuMWdLxomv79OnT6OUKidF+O33NvRjMANAru8MsFzMoxym66rznjskfUofZPrk7SBvsNgbtS0XHN9TOHvKZqH6uMRrVMstjDIznvnBf/qivS2f7jEBZ2+O+tNQngTI18tRnLvtpY+QQ6ITNJGVbUXEAoOTKWCGMVJqKtuGPhOaeBWbNTk+uGD6w+99LS3tVeb0V5N9pL/GcVBAZIcGKICRICkGGkEIk/54UJMAagliQMCQJLSVs8UtueDBowaRJFvtYnNb4xoQ+3R+bPxdV/94YDxXp2rCSIKBV6Zqo1Ytlbs4xC01aayid45IFnuzofnZh+Zr4pAOnFY//WHOFBDO1z1ZUwKsBYHrhKfNctmhwJ7Q62rHHI8ygXb3h/xgGzUx+LCNm9rwQWfZitY7lEBM6WEbwsqx9/6GZaVS7C+bz+URlpV9NmTK/x+LVTf9KxKOaiJPVwDbGvD3ZfW5PmVv8FZECOWTvzs6vXp8yfgqwa9Mela3ibK1BUCyYSbBSpO2EYDBsKwFoJs0sWCvBEKRttVPa562okOl0mJskT6p/89RBV0z97B17zfTVdnBgoj5sm7ZmCCHbKB60lmNgblaHZ8227RTCXZgje9tZb59LAw6c1+lsP/WmGCq8yZL1drwtJWmHcJJoyFPODSXKVXlXyWErEPCK36MquBt76ICQFFDDq556YEOuPRjBREzkuI0+nP/imR32Wo855bL9BfPPgTAk+P7A149urU/kJNs628wG7SBMoOay7nZ00pltjcI8pzrt6AGXEhF7vbvI/VN5aKfpYJdpaIdDKochlUOSdppOFQzbwm2CHJK1y+FUDoepnAa002non/XIPohAWZlykl9fEHxjTO+tj8x6Sa0J/GA3HhSpDyojpjQRGcnqVHqGpJVejmYwc7rtW9nQRAVuo9hwrT0EHc9Z323Scfd1OnJxulVWnj5TtWp43s7rhEiAsZej00d7Ozo9ppjJu6sX6Q8RFKaaWI7d9OK4SseWt6NNYVszRIErh650DjvI3+Hgr72BgGhNN5qX+pxbMeHDb7ZOj8WabAgy2oz2Y3uLfbjtZGezTJhOJ8iUMLPlIXsV3jv3xbP/9AvFDwkAn3v17PzvNjUVIdaY+rILwoXE/Arv+hMvebHnutUhw5mXh3gsBrhcGNwjr+nZe47eipbtGuRFhQhQcsuVE0BZw2tHLEjUXL9JhY9uogQ4FFcGJDWL9aG9sCO10RUhhtZgRp5L5trS6iI8995q733Xyd0OrAUAhwM450/vln0+v/bWTvm44+PA2dN2lNFJZ2M+54bCg5EX3JVFpn8cg051zs3H8a7j1n+ydIuwexpRW1lZpjFAZS9e3u2SfailqaCZavj9frzyyrKCS+78ePnW2kgHkoxdlr+l7clpMYhIsw3q2S1vw5rZlw4iKo9s0wz/X78WAZHuUPNAYmzwpSOWhGuv34rY0U2wwI1xbQjidHsnNU/Lt6VRaZFHYrAGlHIZhtvpRAmbb4+hnjdNKxn3rUay8+/uB+cNnvb20lvXVIVPamqIoHPH3K3P/+OEwaNPmFrn8wH+/7HNAL9zYSUgQH41YW3nv9bmil6yVtlaAKbLiaJYztuUThW1SmfNSVIN2//klw9VN+liEkpxc3PNzm7b5hmidlkNAls2Z+XmisP26/ZnIgp5vRUy8B9JWTHB124Xoj+ZnUhKOADwtaIVgwdTwAsgWShSzGyeXPvK+B90/Z8+jKw/KAQFhOIsWWgWQrJoTYfRVkouTZ81mBnKNshw5GUZHRPi+wGqg39u5zNefCr18ytW1ORecOOH19/xzILrqxsibuiYJqehNjdZJVdPfud+Sf6z58zxGTsq+OxS3vwP5aHZJwA//6PuvW6PRJcubbQTWcJi0tA6uzBfnmL3OWVax2NeKZ0926gcPdpuXUA58fzAMbMWbn0nHAqmqAZj1w26VZDU7LS1Yjjk0D0LZi17f9JR8RNf+EVaFv9pijKApYxUO+waXltwUc0XZ6zSDZduFrEhEdsGNcVZSKEhIFubVUtHHG2j+EsMZRNLkedBQUzU9TYK7n677uiHiwcWB9OGePSEV85cvKrGV92Q6GfHg4AUqQ1dADTbbrfHOHzfjmPfnnH6+/9rmwF+Tw8tiGAH1q+9Opxj5IjquE2CDGYIV5x5kLvTKgAYNWqUrkwdyQEqw5YlW7L3vvDFyeFgjElC8C5JTbWbemmjigRmRVRU4oqcXzZ80lVvKfIN8rL/v8IqkpJbGO23A1SmTAB/j37ed1Z4xYUjtrx5To1pd4nFEqCorWVS6ldApOYLm5WYuM3IbdpbE6BtZiDXLXNttrpw9uMXi0F3Xdvx4DXFAEwTmHD9h6P7HDHtpk014dGxaBQgbZMhJAMyHUuQhIhGo7zwx7opvIWHUMey6P9VUP7/f4NOXiD7kYZPC24Kzj9PNSVYEElisDAMsi0dRq65OXVaJ7e7jiqXnyBgH/3XY26pDqInyLYZwvhlh0xrz5yKwbRWpivb2LtPgf+qc/ZdXVrqM/x+sn/N1+pFQAQQSKYEAZuZ6Zzwe0d9F9008ZHaL49tcktnIh6FCNrKgCQW1CzMSEypPYyi1c3YakpVQyswI9shc6SJrpbnrZEo8T1RdMI31yYz8Liq/IOBH3xR9Y+XZ/1wVlPYAlRUkRDEgMHcdq8igwWEsjcHdc+hFzx7CyFw3WGjyo1K4H9iM8DvQzlSJdT91z998eLs0FS7NqRAkMSARYwiZ5Z1Y86hg6/J2+9HMJO3LCACgTJ10TVvHvrSJ6srg00hTTKldL89D9z+ZbVedNmaaiSFbUW/PQqWrvhg0tBfUyzcxyz8c8oFUiP8EsDk8KJu0+ILT9poBc+tZzUsJGxwMA6hYRMhpa2RnndM7ktKq8e1HlJN7lghrVgzZzlklsOJbpb7s33MDr7Xik/+KJ7K5kx/eWXJ3U/P+9O6qporGsLsgYoyBGkQ5LZvfYvQe1Kel3VuTo4oG9O/9Im7jvj0f4V6/F6UQxsgVHP0jISVYNGyDzbZTO4wzGWJum5gXumbM0f6A0s1M5u9R01+OBiMJoeaWwuroP3K4W285HbfPNbgnPxcfdQhfa4gIiv5pv3nxuzj1OKi0X6VmnPUzOw8tenVw5fFa8tuqv/k5Ea3zo3bcSCS0ALEBBIQMNpqrXNqLRK1XUmR/BnNxGy7pPS4slGcMOcN1YX/fvXqU1+nQLIDcQtz9tgTn7n8qjveuSqYMLuoWBQgrVLddrLtvvJt/RsziASjKRim97/48VFm3i95s2+7rClj0Em6oW9pnNXhrsaF+yGqUivUkkYtiHTUocUP0c2jQDR72tNPG4A/dujpe9y4vk7sDZWIwzRNImq18ph3zpvbpotBrBUMt+zT1T31Uf+Rc/4jD8RMPoBSnlilij/aCYGLw+8c8EWkanz3jY94G027X1QytIqD6rSSTMRSJGW1+GeGwVtNWYOhtVKss0zp9rjQNer4YW+7410z3zpxOk0ii5Ic3X34ea9N2PvQJ6+ta4wPsGJhgGBDCAkW2/ZA046pWVJZyrKr6q0hh5W9fCMh4DustNyorNy9qcdvbtBJPgn1dbR6hO1x5KExkmykSb1xAiQSwQjWGfJcZv4XzSm3fMziy3Oen9WtgxyzhQoPi8VjgBVjCFIQqVifQGAibtOpTu3G8NN1NNKsBXUpdtRM+cfYvx/4hk8MGrSUd82GmcoQEIE5SwlEdorjaycI3uB7Q76PbDl+sxUa/1zD8gPDbkKC4xBNSgsiloBgkU4xpqQJRKsZ6uanSc1mRUxas2LtNKTHmYOO7Fjanzrc+26XU58noljKkI2h458/qdMhk//eEMa+8Xg4uWVAQAJkbF8tGzvYVND6RhLStiJq8eotN1z4l48qnvj3mKW7O/X4zQ06gKUEAOus4KC4AxAgbttiwULGlKrqYPc8dPNzd4jR/mv886tMzJj6hcshSo85/81zlvy46eKGkBzZEGHDslTSUysFsEqKjTdXS9Aq75wSX2ENBpTDk+3cu3/Haw88sFut11sh/f4d9zl70wY8x69Ti35UUp6AzTMjbw39vqn62C06fPQbdUv3j2UbwmYbCMUgImSbgkTSG6faNdOpNt22wNw8ydfS4akUMyFLiiyHB0UxsXSg3fG+d7t4nyWiOAH48xOv5Xz9cWJc1xGPXlfTqA5IWBagYwqCCCSNlq0B7dRJd3rrNlMcImI0NMXMWV/+OJWZk5sBtlU2+AMHhSmp1j3WPTx5jce+hBpjzSP0LVPEyfPVk5clh8uSf3xedNbtCQCYMtHEpKmWxylw+4OfjXx77poDahvjIxqCiUHReKxnPGG748qAZoJmhmZOWXWzUAuYLQjhxh6dzI9WfjTpCLu1iCEz+VBOyzCY0gYMf0sG2AHgydCazs8mFuy/0W48qkGFjmhiu3/MJWFFLVDMgmCyKTmSnUwptjYgailWNicXWrILyWfJUDZrgSwnZUsTXdmzcF9R8vCLxSc8m57cHjZ/irlg2ER75nvLO133r082rN0QFhBxG5QcgmwJhH+GY/B2qBi189DNGtnaNs1sY+SgoutmB868r3Q33of42xt0hVcaZQHVf8Njby93R8fJxkSLllurII9AUFDaXZAjeuusF09x7/HnW7JGb+CW81oDgGkACYvl3AWbulZ+uqHwx9VbOgSjiXy3Cz3rwzHRGEzAsgFoDWeWgJSSs3NyxIhhxTNvWPfhukGDIZYVQ2MUdHuFeQeAZ3ld4bT6z4fUqsSYait8aFgn9gs5RF5cMnQsDkQtCBJ2kv6ntMXSWQlK6oCngzCm5jbtlK2kDhGdDFEVsRS5HuQqge7ImbuvWXLf9A7HvpZe/5aeGgGBm5WhLq644oN5Wx6KR1JFJqKWFN+OyDJvP7ZoHWa3ThEmxSihC/PzIjdMOGSfP1+17xqfj8nvJ50x6JRB91n3yJsrsuLHGY2J5tI1tSsggFNp1nyX7BAz6jsL95P7ZJfMeCnnpO8SqSVtv9ZFkAAsZud1sTndV0S2DN1sBQ+oR2J4mBODw4TihClh2xYQs0G2VgRiYghu1SCUNE5u6a0GtwyIUIvDo/RxlMxYaCXIMHLdyI9C9XUVvT/c6HzPEwVHfhxLHQ6tDbnt0/YKh/mK6j7yoU9/2hgZSaQUU+sB2O3sOWTskC1QaqqFm2lKqzEAQDEcsn/3nA9XV046MnHii//1aur/DOUA+e3O6+95dGuOuJRqEzYIxvaeSFrBFVorJSCNPDc8EaWzhflVHjk/70pZC7o68pYeZw6sOjm7T5ObjJiCarNqLC01akIiClus+bYh953iDTmr8+oLfkzUdt6aaOgflTywUVt7JJS1Z0RZXRMew0yQglIKnLBAMcWCpEqtGRGMlBduPtrTBs1tU2+tVVuQbONMejvWmhjsltLl9qAwLmp6ibwXxzr3eOq2ghHfJlKOMdV1t0OjSe+UufFfc/Z6eObSrxvqgwaZUjBraltAah/s0Q7SmTspSmllO935xsH9i8+bEzjtmd0xQPzdDLrfxoduWJNt/1PXxBWBDLQLkIjS4qKpBiJmZoJSYANuA8KUcLCAGbFhKjQ6paxzO5z1CTtRE7bsJoMESSmhwExaO3KFu2uQE6YhZMeEtrNsQnbcJWBLQAlA2wo6ZoEsDWithJCcVLOFYNpOfzBvh6dyaswpbcytKnrE0EprrUkblOtCDhwosc2lezoKp13jOej5o7N6bkr9ivAGKqj9dM6OkOazI8uevWXe96GbrHhTcp3cNrn57ewM5x1kN9q/GelNYARmJbgwx9PgP/+Qva688o3N8AHYjTryfnODTquGHr7hqeO/dDa+EWuKKUnJHCm3usjUXnU0/Z5oZk7yZ2Zi0sySpQBMmdRGJwESKT6YDsg0Q9saQhC0bQMWg5QGSGgC6WSU1jytlFR0ozZ5tFZet7ma1q5ws+02e0pzYwDsENLMcqEgjER3V+57Q91dpz2ec9Q76UAPXCF98PIvX1aZbDtl9hq9Rk9dsHZjcDAJSzdrWLfn0dRmn8QOjJm3Eyim3ga2FcgtB/TIf2XFRxeeon7hUqL/Nn7ziZVAai5tXO7eX8iI3QiTJDhVJmzOSmzHezRXZolAJEFkCCZpkISDic04axlSWgQtRU0JG00JGw1xmxrjNgUTyogqLcK2NuNgQ4MFCQgikVorYQCQnBQaouaRf8aOFx42bwBIPz/dwjsZmjVsy2Cyc0yZnZste4m8VSPs4jv+0nHkPos7XjD+idyjXyWiOGb7jKRqf5n6zzavJqdqiCh+6D5dL8zJNpl18qzYeZGp/YuiHRi5aKFNJCXrhL1qc+Tkw7wvnIxAmUqLVf4xKQcAsFcSBVSvDY88vz7LOp3q4gpgYztxd5sjD83Kl0jz0VaeMs1Z04aYcrnU7o1tO6jVymDbHsnbHL6tUoqcziWnHy6ZydAa0JqVgSwHXE438qI61NXI+XiI7PDcM8UnvJlabA+wT3gxmALw6l+ri6201Gd8+onfHnLM1IeWrIlfwXZYMbHc6VtMO8p8tG6TabtrnJg1a6aiguwtL/zzigFHHlke/E2HIXY3g07TjkkN7x0QSKyYVx8K2wbIaC4+pIyq2aBbH+m0bbDeMp7fXAtJNSTQdnqh27v9dksswUnV0PYHhE51j7SSl0VSmkkrYgmXQQ6XC9khhWKR9VUfR2HgZHNQ4NLCwWubZ5S4QvraSf/+il6CgHKqqip37+edurxqS2M3Epp5Z6cw7YLjbv8J66SApZErh/TImbrsvXMnqcN2ZRvZ/68eOuWlJPn1vmufmPFdfuRsrglbBDK5XVWLtglQWntWbqOZye3Dn5R3SdsgIy3Fwducqty+kMZtA6LU80rdKqwVs4THQabTRFZco0A6l/Q2Orw1yuj68h35oxZE07mW/4I33qGjSGUdjjo/cNwn32x+MxYJpdY+83YKLfj5wss217wtbSEQWGmV5cmWR+3fZcyrT5zy8e6Q9fjdDJqZiVBOK2rPyj4y/sEn612JfURdzIIgs80sa/vYptmRcpu3gHf0prSXwPo5StmOjqSkADQDyfyEgITLhMNpIiuqkS88S7qbuW8Ncua/Pjn3mK+ptd7ebJ/hmwP9m8/keSuknFmmBhz9RMWyNVEvVEgxkfy/WQhh+3VHrVkL6lycvWrT3Mv2IiqPA+X8e3bk/W4yBkTEPgB7Fu3ZdALtcWTHmFzEhR5Ta7aSmQxulfVItxxxc9K/pQ7GLZSBW0eP20aUvE0g1zYr0RwKMitmthVrtkwInes0nIXZsoPhjO/J2fMO1kU3nZc79OBVXSbt+0nJmTc8ljfuSyJSmO0zfJwa1h3tt3+XAdNBS1lpn7j45MFX5meLrZxcY8W7HAfuSj66JWYRBFtvqVd99j32mdsE+bXXGxB/SA/dXBxgFn4iPX3lwpI7s+Y9vdoVHxdpjEBabBORIIJIBl/cqi5A7cqzP3N4ts65tqIdACGZ2k5qdrNmMLRkhyRyGHA4HXBHFLItua7AlfVpD1fux4dT10/+kT9yZaz1gN9sn+GtHswB7zaVvN8N6aN/9NkvnvPFktpnYuEmGwLGtsHejvhz+zTftoIn3PraK61ycrLkKYfvecC0e8Z9/XtSj91CrDG9O8UJwsgtz162OLH1bw0edE9ELYiozYKEomRtRSSzxIK41YRF+/xvs9EmS3upH+XU2gpiDYYGBCQJOCXIEHCSAVeCkW3LzXnS+U13T+GnPTivckrhEYsMoohqfc1m++TuZsTbox5c4eW9jntq1pKVwcOJoxZIyOREF2+3F2kb26b2ZKMVsWs5JYnAirUUPbvkLVwzZ9KBROX8e1GP3Ud9lFOFbgI/t/bTgodcqy6qskLnNAprSMQpYMct6LgN0ilZUUCT5nalAG5d50hXPwRLAhsCJAnSacKEhBnTcCjV5JGuNfnkWlxMrq/2yO3yxVRP6QoHUaPVLs1YOmcQjRoFvbtIXu3cS/gE/H79j7u/6v7gC/OWBoOJnB1a8PYyGfQzaRBuS9OSX7MhnQUY0tN9x3dvn/t3PvX3KbjsfvrQrdaBMbNxcfVbBy9W9UfU6ehhYRUbENVWR8ttkJYCOikJ1CbwI0EQOlUlUQwjqmBKUe+GUeOEsc5Fxg8ljtxlXUT20pFFXZdfSUO3WO36P5ISCxDewGAOeP/72Yn/NvU4+KQnz19TrS/VdlRpVnJ7wTNBYDtidq2+3+IsOK001drQpcnaslGQ7Y7/+fTjT540qWvN76HdsVsKnoOZkBr3T3/JASDOnHtlzftdNumGnk1WootF3FGxyK1NRAEB5DucyIKM1+rE+l6UHTdM14YeLk/1cTkDt45Cl3oHkdqubhV7ZSkG0SiU6/LkEqP/SQPeUX6aQGzInSbotkund1Q73JEUpmZA6V1dXf1HA4O8FRUSs30GfL9CRsYHgdk+o5R9hpcrJO9stfL/N/AJtJWn/G9+/K74n3pDmZnKUxMlW+cspcpR2/+5UgCYA5SMGsyD4OXydG3v/yvPm0EGGWSQQQYZZJBBhkNn0C5gaLsdKcP/f1uD9nor5DbbnSv+d3O4v5JVEn5hb4NvkJd3x2nqX+MG9QEElKe+UJ4U4tyJffiSNYFm+OHnn6vO0q94Y/zBDNfbroPt1xF5bHn/ORtJIaB0OixERImMD/55/CrKSYLAh54cGLV6U2OW0xSslMXSYdLBexYvmj7l+E1tVpf+fwKBgJKipUhhaWrrmUF8+OnPd1y/hYclIiGGbPkBCbSpTErDgIprtiFon375DR887/28z+jHZkZZDhdsWVI6nHv3KLgdwF27s8jLjjwzQHiiZnn2l641PaLBODsAyA45NCKyx8bz83s3piZwt7GPCl7i+Kh2Zd+asEWuLJOl00k6JNY82/nocLol+1c16FRpVV/t/3TvGW8tmV0fikEaEmwnAOGC5vUvC4JXn1omEYD63zdjTvVIsTxsQmByQ21TVyK2ne5cI99N98x6tizZ5I4AEIBauzVy8KZGfjURDYGkCQhKNvWkJcGad6/ZAGtoJdGpoWmBKTF8U3W0OGZRIVREwcyWXfPdeUDr9XH/KwgIENQDmz65bYO0r9KRqBYGgaNOsTi8ZoYowDmaA23ucW9FhQyUlanqSGSfj1TVV1UqCDNIMIQHXY2swwHMBioEsG2vyP+p+hZIeec5X/10ZU1TjJUdjidiQWXZMWXFgvbmuvhxF1z+fm8EAgo+307/ls/nE/BWSHgrZHLwsnnWidp+7IgqMXlTv7/tY2zPONs8Zvqob34Mrze5gLIdQyMA8vsVG09Z/GPjuO9+bDhhwff14zZuqRsIMAVW1QtsLSYAcBgKiURYKTuesONBZcdCyopHErYViduJcNyywnErEY5b8aa4lYhGlB2LJ2zdyAxIoRNkMJNDWoYpWAiZ8sqjtnkdPh+Lnb/mXbqG/8HP/Ey1NTX8+8yGeR02W6EJ9aEgQkhQkxWnhroGrOHgSYHQss6gMuXbjn2wHRMhthDmBAetuG60YmhA/L9DOZLbqMr0E0991f0vkz87A3YUJMgBZrCQBEl2JMGuz79fcykBf+E5LfJd27r6ZGdW64b4QJvvkdq55yyXANmBVidBS5BaIQFvO467PQpUIVNTJ6r59yn9+2WqFXWypGnWk4jmgayERNih4AwDxFiA5nYRj0uagoRUJABoCVaA9EgIA2261ZhB0GDKguFwFBqSYEhysKUJYEq1bacMZ07Lay4tl6gk2+9vOXoDrTm+bxC3aGbsEuXjXQireNdDr3IJwL4/sfTUYK5RYDZZthDSYM0gG3ZjB5n9cPi78wDcMWcURGsdwSRMSAiQJkgiyJam7l/foP1zIAiwJ7+2+JK6Ju0Bsc0gAzppN0QsWcVQVU/nvvra8ltPPHFgaPuC2T6BQJlyOgQmXDZr8NxFK7s2RjQfundJw0tTT15IRJbP94YHhQMM1K1EYWFfdO7sssrKekRbbizSSK56cJ0x6fUhX/5YUwgbGLFvcdOzN56whDpSKHUXivQbPGXKRk8sFjbq6laib9++WLlyY8TvH23PmLms8/Q3fxz4/Y+1cr9+JeHyq0csGzq0oKHZtCvWuZs2bvSwtkwGJDEkg6RpOnJ8vndyNzSFDOmAmnpnWWNVdSjKipHebmsaMrH3gLwXTNMR0ZoJpFgnZdFBEtrhzJZdil1LvolpY9BRUzs1rG4AGc3iIu2cCWlUwmZmx8V/njPoi0U/lVTXNfABg3pERx920LK/TOxRp/xJwyYE1BW+d3ILCwuBujoAhfB6D4wNGdI2yFyxYoXzuXfhrFu5EoWFhTjrwML4nuP2bOMSeQk7yj+a56qrq0MhClFXV4eHHhrXtAODVszlouua+y5OJBQbCkKn+n+lIUQsGMVaVXsxM99DIKv9Lhcz7VCE2M4Q2K9o0KldgWrV6vr8EWfOuFRbUSZJgrXivDw3hWMM27YIBNUUEyX/mjbvXAAPo7TcQBvB7OSg7FFnv3Da0rWh61+avXi/mK0EM/DOvNXocsDDy0+98EXfgvXW6NlvzfYKqzFO5mrngC6ulwm4lAf5HH6/P8FbtmSPvHzWDZ0Omnx6KBrdI8ESgMDrlSvR6cuHNuxzzHNPLpxy5p3Ug6IonW2gcrT9t6fefExpOkZF6+OurE3Oc8b1++eAsU85r/v37L+Ho4ncBEvM+qYRX16ydvOIU59/cG7gjH8REW58+Ml/T7wrfnooGMkFBJjgsFUCP21ouv3ejd/dqOASbgd9T8ChUpgEspK9lxrwuE09/5ULriWi+u2lhZq/dh+7bI14kmenlEpSoqKDSgYLv7/MZl7t2u+E2Vd3PmTqBeFYfM9YQkErjY8WbcBn379V02vUU+/vvafnrlennL5IM4tBRz89bV31mkOFjia0lo53vl3+kSFwuq2TR70h/Np7/ZfPr1wfOozsUILJ5Xj1q6zZUqBMpX5Gkl8P/8dzT32/tvFoUuEEk9vsUuD4XAqc2L7DLjnZT+rEjS+MDHtoGAUtrQFhGAaEFEhYFomIpasLVO+z6t84BgV4o3ROuWy/yyU5sLTrvU//kUHPSdIHe+KN71ywtYkLIMlm1kIaThpzUK+/fPbt5ku21Oo9BCmoeBhrNtlXMPMUolbLeLxeacz0q0FHPf3POYtq/h6NhAFYAFECEAglQKFwYuC7X0UqcnM8oXAokQ3YQCKBupCdTwB4md+a/NQX/Xqe9vpLm7ZGh9oqBijbTl8Ki20OxcxuNWHh633WlPEzpn55/ISJB210OQy4nfbATZsTRQAQtuvx6uzvbl2/1c5WiRgDKgEpyWaWkWisU0MUtw8d+1iJKXGtxbEeDUGrCGzaIDs1TaARjSWyAWRBKLKUVdgyRZ6S85UCsbhKDDnx6Wz0fSDCVi7BbGpj02zVUWkv2AASjaFYI4QAQyV/RidtZVmgzHr48QV9ex72wQubamLDbW0DnNBQyoIQiMa1iMatovrGyFk19cGy0WUv/kkQPdSzdPLn4bh9ErQNWBqb6kLjLMWFRFQHAG+89U3xBP9nY8PhuAekAB3Hpjo+asWPnNenDzUCgK05r8uIyePCkXgBoECmhifX8bnSAEohUIlWlDEAAWCpVXdpyGSWEHbCI8zedvYSARX7waOGm0G2QzrhWGRVXy4Jr1fytpSjWcU1NfG1M4P9D4JCpspKv2Jm94r19Vfb8QgLIQAQFeZQ1cxHTrm7Zyfna0Ka0EoxYKu6sNF/dNkrRwHgdPCCQEAddMr0iSs2x/8ejTTZJCwFEgxyOhxOl8OZlWXC4UQ4HNdV1aFsIMEAWYBmQ5LWAJbPrc6+74Ulb66rCg21E40JsGLpyjZy8zxGTq7LkM5sE9Cs7KbEms3hfcufXzSTmY1o3KJcj3SDbSZJCmzzmrX12SoahHRmkeHOd0CTCSIiAR0P1dorN8evef3NtX2K811Z0nADUDJlsUlWKQwIM4uk4YIpKGebVD8zQIKXvHZ+tVh5dVysPT8mVl4db/2Btf5YKiVHyk7xFE6/mcnh28/fW1Lw4EsL3lu3OTrctiMWYCloIYQrz2m6850ghwnb0oSY3RgKGV+vDD542GmB4y4a3+u5XKed1HQSlh2MiZzLb/50aPpZPvDCskPCEdsDWHayKmnZ0Rjn3XDvWwelf+acq17dNxSxCoCEDSF1lqmjI/bu8VIqVtWtA2tQQP2t5s2utYicqJtipJRN7pwsGuAseriTw/lvd5aTNLRAMMZVHBx1Q92cvUB+7a1oq8LU3ifbv7aHLi0tl5WVsI899+XjNzeiB0gpzQLSmU29uuVMJSK+5aE501ZtWHB1TS0kORwqoRSvqqq5ypD0tg0AgTL11qffFZx37ft3xEK2JoME20wul5P26JL/aq8u7vez3A76aVP0sBXr5BmhcEyDFSVF6yRBOiUBuOieN29auSnenxBPMBlmlsvFw4eUTB7SP/8NKxKPfr86eOI3P9RdG4pGTaJYYl1j9gF7n/DCmT+9f+YzvY+Y6kjmaBQBGsLlRvci97qBvYtfJInQD6v5lDVV8X00W4BhIGJLvunxOWdmi9zbDhtifPndT5ErahsSeSRYASz7d3W936Ww4OuGMNsWZ21c/F3y8nNqN1tqTUpOr8Mfe63roZPDrBQUJ/k1kYBSNnfukEsTj9/rzwDWdizK7lJbXw2YlFxLz1oQgD8/Pv/WHzdE+0DELGIYxEQ9u+Su6t2tqMLtEQ1VW2pH/LQBxzeGYkI4hAo11YrlayLT57x4Vc97X1gxG8J5ODhihcIJY8kPq8cC+IgAbK6zx8bt1srAjEjMwopVG48m4H0GsLo6NiZsyeQCIpZGUYG56Ik7j1wLQLQWbKRUMPh+bMv5kVyH26i2bEvCyGvQkesKS99YmrUstHTt140xB+VJC1aTg8058XWXEXBpoHgpeasHp04uq0V/hXeNRf9ig66shGZm2fuwh6+PR2MgQWBbG7m5OjZu1B5PfP2Dz3HTFaXLXnr7pzdrQuaJ4Cigoqht0keeNOmlfQOPli0EAP893xzZGDUKgahibcDhzBLDBxbd+OXMc/+5LHVpTIHHjjgv8Mmc+RsnR6MRTSTAICitE5pZdj/k/gt0NMJkkjBdHgwd2PG8yufPmNEqV/vJuAtmrvxw/qZHrHgEVjSiI2H9JyHkMz9tDK4i0+gHldBQkB2LPRs+efayg3v2pE0pL3N315GPLt60VfUhwaxti6LhyMELPjj3VpcDcwoOeOgMwMpj1ko6PFI4s575ODDhhW0vbzrpopGwSKzdkjg6/Xn6LCXYYJtBJqHJtu/0uIxV3Uc+YrVeR2fbKqqZnV0OfvACTgSZHAaBHNS92PnZqspLjiVK0gKnARx30SsXvPPFhsejsQhB2Ko+jIJjLnhhfLcuHZ5vXBU8XCXipG0b1fXRo5j5LwCoy4iHD2Vtg0gItiwmCWJlo7YpeqRmlqYhVHVd5HCtLBCIhMOJnKysZxO2Bkp9ApWtJ1T8ipnNzqvvPT8BBVMSU46bukazPjwiu+NmDaDf2gdnNubJC1ATgxWMYLXRcOoqrr+hNxU0DuLZLV6akjrg6SSi/WtSjtJSnwH49TnXvHVETVjsD20psMHSmYU9e+Q9/M+rR2+gZf4EEakbJh15c0GuYbFtCyJW4QRo0Q81l6XH1DZtbdrfYmISUoGl7NjBsfLTinNut7VXDhs2xSz1zTYsXWp8PN37WHGB8S2kW4BIgzS0HY8E3vu+bzBhdIAkZoZhipjdEArl9Tni6Yv7jH5sYq/DHpvYq3TyxVuqa7JNmdBMwgRborYhvEcwamfleExHKgGlyXRR/x7Zs3r2pE3o6XP1LPW5iCia7eZ3yHABgjRYwyFRyMzi9a8WZrFm0XqnoGVbOSj1GSj1ueCtcADJtS8tB2fKOBNhG/GQhUTYQiJkIRGy2IpYsCKJRKzOMmEhGleoqg5XwTSTYgHCQJbHFb3shtlDGuMOFwxDs1bS7ZJqxH79riCixr5jH3CWls424vYw85XHTn6qJN/xJmAIIihLK166OnTMv6454H23EWMAJkihNqj7L/gBHc66/LnuobDVH2wxWFGnYjclReg1h2Jy4PW3zevx06o1BQ3B2H5QcTCz6TYS8YOHdXuzPd0AJynD2I0vHBPMknuIqK0saJELEwNcBQ+q1C16QHbnJ7MSDAWWhia7LoeLLqv54HQAPO/H72Tb9HkLa4Nt/3oeurIS2jQI85as/1MoGGWSgpmVJFgwhXnAQadMe25zfbzWlJKeffXTjgbHFMAmEYh1grc2Ok+7+c4lN9/ylyGbc3KM/qiLEQkJ1oTORVk/Jt90Hy9YMMnCAgDwGX+zR4m38rIWrK8JD4UdZbAB1tr+4suVfSwFBgkNSSIS0+bS1cGHSDrAWgOsQEJgzVYLUJYNYQBawdLCeCawML+mMV5D0pXU5BUChR4ZBZjQq9xem7qSjU0PNkAktetT11Y7DNIJm20ScwFhgKAAaJC2NCr9Nkp9aElg2GgZJRUQpFDcwWUIaTaL6KSlz3Qijk7FucjOdrMUBJdTuIIx1SK3J8kORpr2VskNAQpayCwzUfXc/Uctf/5+ppWExEoQJ0vjx4kOHp69QYjxSoGgFWlO7HXMqH4b87LdC0MxMRQ6nghGtfP+R94YvmJtLD8GlwHEldMgGjG0++OvV666yFbMYduQi1asO/ivd63b3BQlN4RIgByOojzz22m3H72uPd0AlrIk8Io1dZfFDA2pobVHmvlxWvZs9xO/PrpqYdYWANcXdv6u17oXv2vy6L1FzFaxWBw/2DUTmXkqIWDvKAX+q+Wh02XuiX95d78Z735/BDjOzGQABFvZmLuk+jCQBEkJMGP5+kaA4xCGAc1MELCDccqdOfvriwHcqpSIg0RKGEkjGot7HAbY6x0sAqnqwLBhXejWBZP0wMTkPFbxlk2qAGzb1JxSuCKtwEQwBIHYAguB9KIgw5AQrhwD0NB2Ap6sLMPjzHZnuQ1XOKpSCv8C362sW5vMkfuaCy9SPiSb6QFrELf0Y5AwAMSbCyRCyh1c3pSbVjZych32X8494PQOeVnr4zEiIS22LcCyLQAWCrILuVu37MW20lS8/wOqeeqakkkODThZA9B28rHJiCTvJkL7LKBhOmwh4lDaAJQNp7CzPQ7inkdNf0k28lAVj+ho3MLaLY1jQ5bKsywLYC3z87I3z7jNe1vXYx4ZX98Y7JiIx7C1tuGIWMxRE4tbAJQ2nNno0rHglTVWW7qRFg26oumDgc8Elx7OwRgzkSEtoFpEuhWvvWt5egL59tXgBDhXsIZWMNGU0LX5rqET62cdisKyyhbj1GijhmUYv45BBwJJxlc5f801TRFNIFYABBgamgBhaeg4cyKVYCEQSCRbcoQgEISKhbGlOjFJM9/WvXTql8IwT9HxMAHMG2vUPm+8tbXzMceUVKU72RYsmGRxNed0GHv/obBjTFIIFgIklDGgV9e1hlhNIBbQCrlZpn3CYT3ujEa1LSUxCalZK2HbCeTn5tbF4nEnQ2S73M6Y94S+1eWPufZYtjIIIZLq6MRiO/pBzXJLyd4LabSrAGswbABOEBns9VbIb4NV0gHwMkBJaadvQoY0EI0j+KfLZr0N+GM76bQjy1JWUgWVACIkbCWcjqyV0pDJpDQrjltGzzsf/LEjgE3DJk4xjuu8SfnnFUrgarsuPHVfO7njlJkkEzl+SthA9wLH22vXbf1nlNkBFUdNQ8wbDlsmEiFNpkcU5uV8kldM6/c4fOo39Y3mMbBjujEoj7VsstlOAGBHlhG3j9x/4OufvwT4RkH7K9OtneUCgP60cfVFsSxpyijZIDKEgk4onRs3KLdZAlkiGTdY0AwSkqQOkhJfhddcagCVdiptl758DAbvwgqNXTLodJn7nkc/3eOWx+efAjvKJFiy0pydkys8LgOaSVBrxXtK6rwoDdQ2BgFtE9hWTXF319IzZxx31IE93npp1o93h5WSZEiub4zlX3LrKy/feMvcC+6+7dAfmBm33DWn3x7eqQ82hNGJBOm03g8ZLvdlFw1Z6Z/6YVNQIwfCsGPKKVdV6e8/D3ifbf/8z77241OGHzTk8+sm9KoCgJceFuhW+kgrkVICkd7+2onWAYdoCTlY2wTWKXsXcBiGkZK/Uts+SPNmKhrp7ZHTGRXW1q3FVFJS3eYvDBpUTH7/aBuAq0vHnC6Nq1KVQlaIxRKup24+cOGblctVVLMkARWKJJzT3v70RlPikgVTJ+kFyYeJX+N7Y7+n3lp9Jqsok9ZCmE7yuJ2zFAMfzDhtWckBDy6MWnIYUVz/uL6uCydfnO1yOcWA3gXvLtNM3YufeXP1VscxibjSG2tjJaAEYECBXbIw1/HVHX/bbwUA0dyukKzy2XOrl+ecHHznjETQhkyKRLJyGoJki4pH6h4FOwCtWVAkwUSQHIxylUue8FD0216XuoeusRDbRizExq/Aof2pQsrzs366PGiZHgiywSwcTo846oBu148+oPfnDaGIzJaOZt0LIYikZBZA3i2Pf/pKbb1yCUNy3LJ5xbrgPxa8cs5BRQc98FU45DwAUDZzlNZWJw55+JXPFvU49JGFJJ36XzO+2bchaLlZWwqGKaGVTh2nToPI2ue4qW9Uh42zwTGdsBJy6U+bZxzqfb7f4UO7PXfo4K6Nr85b0fWLRVuveK1y5fnvfvZ9ZMzZM28Y2adwenn5qMb+Y6cm4x6yAVaIJ7YXbaQyEW1l3gBAewwkwBpCSqGsGGoa+Mq/3Tr7p5g2498tX9dz9ktnPqu0YFDz2iuwtlFTF9FzP7pQ/czebAKQqG+M1UGKrswWs1ZwGEaWzMut2WfcEx/UNFjHgOLQOqZXbaydNOjoJ/P3G9D5YdMpajZsCR/+3Ds/+ZsaIh4ySDFLkedS8cOHd6lY/DZIEOmh46e9V7uyaZi2WNs6VW5mNrIdVvCs4/u//8qjxKUHzf1gwcpv44mYdtgsNbQiaM3S4UDnouxXVrfLbpQiWeW72V5wSlOO7Cwa4oqZpHSY6GS5FsNCUEOnStucIkrEDNtdI2moYkAy7EYP3M82Lj4bwG0JEoKI2myKMfB/pBzpMvfs2d8Xlf31/fNUIsZCCtIJok4dHGtmTjnl3p2NBx0wfsqbdUEuY6EAjnNTRBx4xPmBocP7dZo4+dWl86o2NzkBZYMUN4S0syESPBDcBGibIQ2YpiEtrZBcxcJgy9IKwNnjDvJVvfDlsVVVkQIy2WoMNZlfLE3cvGT1lr9Nfn1hY8K2ipvCGlol7JClXfOU+YCw43Uuk57tfdQTstnQWKNPj4JOaz/fThIotQWANYE1s5AEIcgaeuwTiyFdfRlxBiewcasaPPm1xbNIOKCtpvUEPCuFSUkqr39ZTw9AQkAkc9S6eZ+hZtDYQ/a8fmPtotFbq+MukrATiRgtWt142k9VodMEbBVXDhkPR0ECihMJbWQXmr275/7jQf8xawZ5fY5lAX+iT8+iV39Y2/j3cEKnnCgxk0BBtpx/+nGDqwCvvPX6w37qdMiji+qDzgMIlgZArLXMMrV92NDer38eaEs3KgFtgrAqUXNxXCfYoYkTTokucG9c2/uyA8309oJ2sJhlzw33r9ggE72NiEYiGMV6hYuY+Z+PNX5hUWr7Tlr2bWceWuyid+a/PvjVhNqgLoRK2NpWWrqzqFenwvuIiMeOfcDpTbUutv6YOHG+CZ9P7NWvzz89HqdiWxG0siORhF66Yss/fH86dNHxI/od1bNL/k8uZ7YBcpmQjmYDcLqyqHeX3M/37depEmwCrDVrGx5HUrP2usv2XjX2wJKykqKsBmaHCa3YtiPx+qaosbUuVNzQGLG1FUkAZDizc0VRVuiJhDP+csxiUgo2lNJaWVoz6bjadhpEa82soTULDYa2tU7vy8RhQ/e4tzDfQ2xpEwwbhERjQ328oXqLRdLhdDpMWPGgzUppKKWhtGb++dEqbln75cjPcRQgYWmGYIbUhuG0AfAd/zhs2RH7dzq9qEN2lOEyAAPQ0Xgo2Gg1BcOIR+vjENpmTdLlyTUH93A8ueTtC+5kb4VcVlFuAaCKB45d6HaK5YCLWWvFtqWkw8HduxS8aylGz9JxZsLS6FKc+w4ZTs2WpVhrG8LN+XnO+ffePGoFAErTDR+zAPn1uZveHFZj8v4csWxbaU0eB3dy5c0goqi9xOuwGWT7IGwfhM0ge4nXQUSqi8h5jhwSCVY2RxLxag93P7x+5qH75XVsUBI2a7YV2NaAnVyD8x8bNBMq/apqYVVWdW3Tnx2mRFa2y3S7PWbXDrLu3r+OewYAvffuVYlAoEy1/5g6dbgFAM/ce8R3nQrdH7k8udLjkg6XU4pIDKf87Z+zh0y9c8wnayovHjB6v05/6tc1960eJa7lfbvlrBnUu+ijw4Z2/GvNV1eOaIha9TAcACstidiQjg0aQN+xDzifvvvEDy88fsCI/t2y3srPcbPTneeUziwhnB4Y7hzDk5Xj6FSUt2G/gZ2u2PT5dRdXPnN+LMtjskm22+lyCpfb7fJkZYvq6ug2HWMOSQ63yyHcTsPtdBnCaUhHMkbwygduPfyzgwfnX1jSIbvO5c4xpOF0GE6305mTb7pNAUtpuA0YLpOEw+10OLOyhdOkLG07duanCYAVi9lxZ7ZHuFwOl9vtFFIkHEi95ucf8r5+xlF9R/Tr3uHN/GwXOwynUzqyTGl6pGF6nB53tlHSIeeHg/bpfNGy9y65yLK1QKBMgYhR6pNEpLoWZ89y5+YJl9tpOJ0OR1EWaNjg4rcA4Oj+CQUAQ/sXzirKFsLpcjtcHreZlZslSgrcM1PFFNni9MqFAGGJVXWDKMoxc3NzTJnvcpSwg0aj2/NgJt/gChsEhh/JddME9g2usMFMI6j3kyVRSTlF+a7cnGynWeAWW2I11xWhwJnlcRtZ+blmdkGOIycvx/AoYezs4u3s++ybMt8zb+6q/VmSNomZpUmdCs2aJ/993HLsdJ4wOYJz7vWzO66vqumndIRNw4AUDqPYLZZ17NrJ3RC0Oz7579KvAMCUgJQGYonk0XLONYHBr35S9XUwHHURK+V0Zxml+3Q57f3p3orSUp9RWTKYEShTpgSuvuWTvb/7YfOIdVuDXRqbYujVpSBeXOD57r6/HVbZp09hY/q5CgJOvWzmfhs2R7LI4WSn003FbnvNS5NPWt/Sd0x89Lkv9Iraru6a41ooFp06ZtcHHjp+SZIB+Ajw68ef/67jS299P6Yp1DDAaTq14fIsO2x4t6/Krzlo7RHnTC+MRsSguNLsdHoIOmLHC2LzF0ydZO3sZDzwlOf3lgblCUlakFP07aTWPXXPqWsBELwVovk13/jh3gu/3zRiXW24SzwWR7fOHcLFBR2+eXXKMZXJlXHtdOZSLZo3/POb4nk/rh0QDzcxawd1yLatN6ad/RW12sQ1fz6bN01+6YDGBhbkkOwURMO6dF54110jg+3fdwHCdZvfGR8lka+VzUtk3eaBdh6e6HrCBzs5loiI+Jot741l09ExHguzcEgKKrtqgmu/Be/EFh2bABGUgnQ4EHPE356ae0JN+1bTXwv/pyFbAWDI2KnPdTjwSd7vhBefmHDtB+Nefnlpz9DWUOeHH/+8b9mlb5zf8aBH11G/f7EYcIeNfv+yO494JPT+Z1UlzRMuLf/u5LT5L6we+x3Xme3Sa96N1q39N+3oP3qg9rvoBg1ayr9o5QIzecuSI/2rCurFgvoCPbFX1tAXPlrxWTAYM8iZI7KcAjnOeCLHbarGcEI2RQ1HNJYAwdJs27bpKXCM2Kvo1k9eOP3mU07dViXe52MxZ065aD135y0ZzIHtyCn4fCyWLQs0v/7t/Uzr57yj18zMNGpUuUz/zVIAo0ald6sweb0BEQDgbc7n75pmss/nE8uWDW5+fhUVXr294HuHrzng/fkp9HavbUfPrf37/nOP6+UKuRXFlNQVTKYkf261845+F6OAElRzBbx6FObI5iGdUUAlRqmf88y/j9CMt0LKmaep/kc+8eqyjepEJGo0oC1AEpQyk2kFZghOgEhAC9Nw5WLPHo7Xlr59cRlRQG87UpVBBsmJ+t8eyyqgtY9mf75+mUpEs5hpgGbTpWBICINABiAdBGEYDodT5mWbjXv2LLzzuzfPvzzJ8So4Y8wZ7D4eut0ddfvkL/rN+mzNERuq6vcJRhKdCwqzujUFo9VZLkdVSVHJ5yeP6vPuNRP32cCtgprMW5fBbodkYNOiQEQpA/e4BAzR/m77nwlwMvgje+i0Yc+ZA1FZCQDLGAjoZFoMorS0dZCVQQYZZJBBBhlkkEEGGWSQQQYZZJBBBhlkkEEGGWSQQQYZZJBBBhlkkEEGGWSQQQYZZJBBBhlkkEEGGWSQQQYZZJBBBhlkkEEGGWSQQQYZZJBBBhlkkEEGGWSQQQYZZJBBBhlkkEEGGWSQQQYZZJBBBhlkkEEGGWSQwc7x/wB9a8qzGnLLgwAAAABJRU5ErkJggg==" alt="AgentFlow AI">
     <span class="brand-name">AgentFlow AI</span>
-    <span class="v2">FREE</span>
+    <span class="v2">FREE • 5 PROMPTS</span>
   </div>
-  <div class="header-controls">
-    <div class="seg" id="market-seg" role="group" aria-label="Select Market">
-      <button data-market="US" class="active">US</button>
-      <button data-market="UK">UK</button>
-      <button data-market="CA">CA</button>
-      <button data-market="AU">AU</button>
-    </div>
-    <button class="theme-btn" id="theme-btn" aria-label="Toggle Dark or Light Mode">Dark</button>
+  <div class="seg" id="market-seg" role="group" aria-label="Select Market">
+    <button data-market="US" class="active">US</button>
+    <button data-market="UK">UK</button>
+    <button data-market="CA">CA</button>
+    <button data-market="AU">AU</button>
   </div>
+  <button class="theme-btn" id="theme-btn" aria-label="Toggle Dark or Light Mode">Dark</button>
 </header>
 
 <nav class="tabs" id="tabs" aria-label="Primary Navigation">
-  <button data-tab="prompts" class="active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg><span>5 Prompts</span></button>
-  <button data-tab="checklist"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Safe Check</span></button>
+  <button data-tab="prompts" class="active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg><span>Prompts</span></button>
+  <button data-tab="scanner"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Tone Check</span></button>
+  <button data-tab="checklist"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Checklist</span></button>
   <button data-tab="profile"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><span>Profile</span></button>
-  <button data-tab="upgrade"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Full System</span></button>
+  <button data-tab="upgrade"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Upgrade</span></button>
 </nav>
 
 <div class="wrap">
   <section data-panel="prompts">
-    <h1>The 5-Prompt Compliance-Safe AI Cheat Sheet</h1>
-    <p class="sub">Copy, personalize, and launch in ChatGPT, Claude, or Gemini — built for solo real estate agents in the US, UK, CA &amp; AU.</p>
-
-    <div class="upsell-banner">
-      <div>
-        <strong>Want Module 0 + 10 workflows (11 total) + Full Scanner?</strong>
-        <span>Upgrade to The 20-Minute AI Admin System ($19 one-time) with Voice DNA, Inspection Triage &amp; 2026 AI Photo Disclosures.</span>
-      </div>
-      <div class="upsell-actions">
-        <a class="btn outline-light" href="https://agentflow-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Try Free Preview →</a>
-        <a class="btn" href="https://agentflowaihq.gumroad.com/l/ai-admin-system" target="_blank" rel="noopener noreferrer">Get Full System ($19) →</a>
-      </div>
+    <div class="hero-badge-row">
+      <span class="badge free-tag">100% FREE ACCESS</span>
+      <span class="cat-pill">5 Compliance-Safe Prompts</span>
+      <span class="cat-pill">US • UK • CA • AU</span>
     </div>
+    <h1>The 5-Prompt Compliance-Safe AI Cheat Sheet</h1>
+    <p class="sub">Five copy-paste real estate prompts that sound like you, skip Fair Housing traps, and auto-adapt for US, UK, Canada &amp; Australia.</p>
 
     <div class="privacy" id="privacy-banner"></div>
 
     <div class="controls-bar">
       <div class="search-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input class="search" id="search" type="search" placeholder="Search 5 prompts...">
+        <input class="search" id="search" type="search" placeholder="Search 5 prompts (listing, open house, seller, audit)...">
         <button class="search-clear" id="search-clear" hidden aria-label="Clear search">×</button>
       </div>
-      <div class="chips">
-        <button class="chip active" id="filter-all">All 5</button>
-        <button class="chip" id="filter-fav">★ Favorites</button>
+      <div class="cat-wrap" id="cat-wrap">
+        <button class="chip active" data-cat="all">All 5</button>
+        <button class="chip" data-cat="Listings">Listings</button>
+        <button class="chip" data-cat="Follow-Up">Follow-Up</button>
+        <button class="chip" data-cat="Sellers">Sellers</button>
+        <button class="chip" data-cat="Compliance">Compliance</button>
+        <button class="chip" data-cat="fav">★ Favorites</button>
+        <button class="chip" id="toggle-all-btn">Expand All</button>
       </div>
-      <div class="recent-bar" id="recent-bar" hidden></div>
     </div>
 
     <div id="prompt-list"></div>
+
+    <div class="upsell-card">
+      <div>
+        <span class="u-kicker">Ready for the Full Operating System?</span>
+        <strong>Upgrade to The 20-Minute AI Admin System ($19)</strong>
+        <p>Unlock Module 0 (Voice DNA Calibration), 10 full compliance-safe workflows, the 2026 AI Photo Disclosure Studio, and a 15-page clickable PDF — or try the live preview free first.</p>
+      </div>
+      <div class="u-actions">
+        <a class="btn outline-light" href="https://agentflow-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Try Free Preview</a>
+        <a class="btn" href="https://agentflowaihq.gumroad.com/l/ai-admin-system" target="_blank" rel="noopener noreferrer">Unlock Full System ($19) →</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="scanner" hidden>
+    <div class="tab-intro">
+      <div>
+        <h2>Tone &amp; Compliance Studio (Free Tool)</h2>
+        <p>Paste any drafted listing, text, or email before sending to check your Human Tone Score (0–100) and fix compliance/cliché flags in 1 tap.</p>
+      </div>
+      <span class="cat-pill">Live Human Tone Score</span>
+    </div>
+    <div class="panel">
+      <div class="tone-presets">
+        <span>Test a flawed draft:</span>
+        <button class="chip" data-demo="listing">MLS / Portal Listing</button>
+        <button class="chip" data-demo="followup">Lead Follow-Up Text</button>
+      </div>
+      <textarea class="big" id="scan-text" placeholder="Paste your listing description, follow-up text, or email draft here..."></textarea>
+      <div class="counter-line" id="scan-counter">0 words • 0 characters • ~0 sec read</div>
+      <div class="row" style="margin-top:0;">
+        <button class="btn" id="scan-fixall-top">Fix All &amp; Copy</button>
+        <button class="btn secondary" id="scan-clear-btn">Clear</button>
+      </div>
+      <div class="tone-dashboard">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 88 88">
+            <circle class="ring-bg" cx="44" cy="44" r="36"/>
+            <circle class="ring-fg" id="score-ring" cx="44" cy="44" r="36" stroke-dasharray="226.19" stroke-dashoffset="226.19"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-score" id="score-num">--</span>
+            <span class="ring-lbl">Score</span>
+          </div>
+        </div>
+        <div>
+          <div class="tone-status-row">
+            <strong style="font-size:15px;">Human Tone &amp; Safety Audit</strong>
+            <span class="tone-status-pill" id="score-badge">Waiting for draft</span>
+          </div>
+          <div class="tone-metrics">
+            <div class="t-metric"><span>Compliance</span><strong id="m-comp">0 flags</strong></div>
+            <div class="t-metric"><span>AI Clichés</span><strong id="m-cliche">0 found</strong></div>
+            <div class="t-metric"><span>Length</span><strong id="m-len">0 words</strong></div>
+            <div class="t-metric"><span>Tone</span><strong id="m-tone">—</strong></div>
+          </div>
+        </div>
+      </div>
+      <div id="scan-results"></div>
+    </div>
   </section>
 
   <section data-panel="checklist" hidden>
-    <h2 class="slim-title" id="safe-heading">Safe Check — Mini Pre-Publish Scanner &amp; Checklist</h2>
-
-    <div class="panel">
-      <h3 id="scanner-title">Mini Compliance &amp; Cliché Scanner</h3>
-      <p class="sub" id="scanner-sub">Paste any draft below for instant character counts, AI-cliché highlights, and compliance flags with 1-tap neutral swaps. Educational drafting aid only — not legal advice.</p>
-      <div class="row">
-        <button class="btn secondary" id="demo-btn">Load Flawed Demo</button>
-        <button class="btn" id="scan-fixall-top">Fix All &amp; Copy</button>
-        <button class="btn secondary" id="scan-clear-btn">Clear</button>
-        <select id="preset" style="max-width:250px;" aria-label="Portal Character Cap"></select>
+    <div class="tab-intro">
+      <div>
+        <h2>60-Second Pre-Publish Compliance Gate</h2>
+        <p>Run this 6-point check before publishing any MLS listing, social post, or client email.</p>
       </div>
-      <textarea class="big" id="scan-text" placeholder="Paste your listing description, caption, or email draft here..."></textarea>
-      <div class="counter" id="counter"></div>
-      <div class="char-bar"><div id="char-fill"></div></div>
-      <div id="scan-results"></div>
+      <span class="cat-pill" id="chk-badge">0 of 6 checked</span>
     </div>
-
     <div class="panel">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-        <h3 style="margin:0;" id="chk-title">60-Second Pre-Publish Checklist</h3>
-        <span class="cat-pill" id="chk-count">0 of 6 checked • 0%</span>
+      <div class="prep-hero">
+        <div class="timer-card">
+          <div class="timer-top">
+            <span class="section-label" style="margin:0;">Pre-Publish Sprint Timer</span>
+            <div class="timer-presets" id="chk-presets">
+              <button class="t-pre active" data-csec="60">60s</button>
+              <button class="t-pre" data-csec="120">2m</button>
+              <button class="t-pre" data-csec="300">5m</button>
+            </div>
+          </div>
+          <div class="timer-readout" id="chk-timer-display">01:00</div>
+          <div class="timer-track"><div id="chk-timer-bar"></div></div>
+          <div class="row" style="margin:0;">
+            <button class="btn" id="chk-timer-toggle" style="min-height:40px;padding:6px 14px;font-size:12.5px;">Start Timer</button>
+            <button class="btn secondary" id="chk-timer-reset" style="min-height:40px;padding:6px 12px;font-size:12.5px;">Reset</button>
+          </div>
+        </div>
+        <div class="timer-card">
+          <span class="section-label" style="margin:0;">Safety Gate Readiness</span>
+          <p style="font-size:13px;color:var(--secondary);line-height:1.5;">Confirm every physical fact, remove buyer-targeting phrasing, and verify photo disclosures before hitting publish.</p>
+          <div style="font-size:12.5px;font-weight:700;color:var(--secondary);" id="chk-count">0 of 6 checked • 0%</div>
+          <div class="progress" style="margin:0;"><div id="chk-bar"></div></div>
+        </div>
       </div>
-      <div class="progress"><div id="chk-bar"></div></div>
-      <div id="chk-ok" class="ok" hidden>All 6 safety checks passed — confirm with your supervisor and publish!</div>
+      <div id="chk-ok" class="ok" hidden>All 6 safety checks passed — ready to review with your broker and publish!</div>
       <div id="chk-list"></div>
-      <div class="row" style="margin-top:10px;"><button class="btn secondary" id="chk-reset">Reset Checklist</button></div>
+      <div class="row" style="margin-top:12px;"><button class="btn secondary" id="chk-reset">Reset Checklist</button></div>
     </div>
   </section>
 
   <section data-panel="profile" hidden>
-    <h2 class="slim-title">My Profile &amp; Voice DNA</h2>
+    <div class="tab-intro">
+      <div>
+        <h2>My Profile &amp; Auto-Fill Studio</h2>
+        <p>Save your agent details once — all 5 prompts auto-fill your name, brokerage, and market automatically.</p>
+      </div>
+      <span class="cat-pill" id="pf-pct-pill">Profile 0% complete</span>
+    </div>
     <div class="panel">
-      <h3>Profile Details (auto-fills your 5 prompts)</h3>
-      <p class="device-note">Saved on this device only — nothing is uploaded to any server.</p>
-      <div class="profile-grid">
-        <div><label for="pf-name">Agent Name</label><input id="pf-name" placeholder="e.g., Maya Chen"></div>
-        <div><label for="pf-brokerage" id="lbl-brokerage">Brokerage</label><input id="pf-brokerage" placeholder="e.g., Northgate Realty"></div>
-        <div><label for="pf-city">City / Area</label><input id="pf-city" placeholder="e.g., Austin, TX"></div>
-        <div><label for="pf-license">License #</label><input id="pf-license" placeholder="Optional"></div>
-        <div><label for="pf-market">Default Market</label><select id="pf-market"><option>US</option><option>UK</option><option>CA</option><option>AU</option></select></div>
-        <div><label for="pf-cap">Default Character Cap</label><input id="pf-cap" inputmode="numeric" placeholder="800"></div>
+      <div class="profile-head" id="profile-toggle-head">
+        <h3 style="margin:0;">Agent Details (Saved on Device Only)</h3>
+        <button class="chip" id="profile-toggle-btn" type="button">Close</button>
       </div>
-      <div class="dna-head">
-        <strong style="font-size:13px;">Voice DNA Card (auto-injects when active)</strong>
-        <span class="dna-count" id="dna-count">0 words / 150 recommended</span>
-      </div>
-      <textarea class="big" id="pf-voicedna" placeholder="Paste your Voice DNA Card here (e.g., short sentences, direct calm tone, no hype)..."></textarea>
-      <p style="margin:12px 0 6px;font-weight:700;font-size:13px;">Default Tone</p>
-      <select id="pf-tone"><option>Default (Built-In)</option><option>Direct</option><option>Warm</option><option>Concise</option><option>Luxury</option><option>Use My Voice DNA</option></select>
-      <div class="row" style="margin-top:14px;">
-        <button class="btn" id="save-profile-btn">Save Profile</button>
-        <button class="btn secondary" id="backup-btn">Export JSON</button>
-        <button class="btn secondary" id="restore-btn">Import JSON</button>
-        <input type="file" id="restore-file" accept="application/json" hidden>
+      <div id="profile-body">
+        <p class="device-note" style="margin-top:6px;">Nothing is sent to any server — stays private on your phone or laptop.</p>
+        <div class="progress" style="margin-bottom:14px;"><div id="pf-bar"></div></div>
+        <div class="profile-grid">
+          <div><label for="pf-name">Agent Name</label><input id="pf-name" placeholder="e.g., Maya Chen"></div>
+          <div><label for="pf-brokerage" id="lbl-brokerage">Brokerage</label><input id="pf-brokerage" placeholder="e.g., Northgate Realty"></div>
+          <div><label for="pf-city">City / Area</label><input id="pf-city" placeholder="e.g., Austin, TX"></div>
+          <div><label for="pf-license">License #</label><input id="pf-license" placeholder="Optional"></div>
+          <div><label for="pf-market">Default Market</label><select id="pf-market"><option>US</option><option>UK</option><option>CA</option><option>AU</option></select></div>
+          <div><label for="pf-tone">Default Tone</label><select id="pf-tone"><option>Default (Built-In)</option><option>Direct</option><option>Warm</option><option>Concise</option><option>Luxury</option></select></div>
+        </div>
+        <div class="row" style="margin-top:14px;">
+          <button class="btn" id="save-profile-btn">Save Profile</button>
+          <button class="btn secondary" id="backup-btn">Export JSON</button>
+          <button class="btn secondary" id="restore-btn">Import JSON</button>
+          <input type="file" id="restore-file" accept="application/json" hidden>
+        </div>
       </div>
     </div>
     <div class="panel">
       <h3>Pin to Home Screen (3-Step Guide)</h3>
-      <p style="font-size:13.5px;color:var(--secondary);line-height:1.65;">1. Tap <strong>Share</strong> (iPhone Safari) or <strong>⋮ Menu</strong> (Android Chrome).<br>2. Tap <strong>Add to Home Screen</strong>.<br>3. Open from your Home Screen icon so your profile, Voice DNA, and favorites stay one tap away.</p>
+      <p style="font-size:13.5px;color:var(--secondary);line-height:1.65;">1. Tap <strong>Share</strong> (iPhone Safari) or <strong>⋮ Menu</strong> (Android Chrome).<br>2. Tap <strong>Add to Home Screen</strong>.<br>3. Keep all 5 prompts and the Tone Check studio 1 tap away between showings.</p>
     </div>
   </section>
 
   <section data-panel="upgrade" hidden>
-    <h2 class="slim-title">The 20-Minute AI Admin System</h2>
-    <div class="panel">
-      <h3>Ready to Cut Daily Real Estate Admin to 20 Minutes?</h3>
-      <p class="sub">This free cheat sheet gives you 5 core prompts. The full <strong>20-Minute AI Admin System</strong> unlocks <strong>Module 0 + 10 workflows (11 total)</strong> plus our complete interactive web app &amp; 15-page PDF:</p>
-      <ul style="padding-left:20px;margin:10px 0 14px;line-height:1.8;font-size:14px;">
-        <li><strong>Module 0 — Voice DNA Calibration:</strong> Train AI to write in your exact voice in 5 minutes.</li>
-        <li><strong>10 Daily Admin Workflows (Module 0 + 10 workflows, 11 total):</strong> Listing Engine, 60-Page Inspection Triage, CMA / Online Estimate Rebuttal, 3-Touch Follow-Up, Seller Scorecard, Offer Comparison, Milestone Pack, Social Multiplier, Sphere Reactivation &amp; Pre-Publish Audit.</li>
-        <li><strong>Full Pre-Publish Compliance Scanner + 2026 AI Photo Disclosure Generator:</strong> Tailored to US, UK, Canada &amp; Australia rules.</li>
-      </ul>
-      <div class="price-box">
+    <div class="tab-intro">
+      <div>
+        <h2>Level Up Your AgentFlow AI Toolkit</h2>
+        <p>Start with the free preview, or unlock the complete daily admin system and high-stakes client script vault — one-time payment, zero subscriptions.</p>
+      </div>
+      <span class="cat-pill">No Subscription</span>
+    </div>
+    <div class="tier-grid">
+      <div class="tier-card featured">
         <div>
-          <div class="price-tag">$19 <span style="font-size:14px;font-weight:700;color:var(--secondary);">one-time</span></div>
-          <span style="font-size:12.5px;color:var(--secondary);">No subscription • Instant PDF + Interactive Web App</span>
+          <span class="badge">MOST POPULAR • DAILY ADMIN</span>
+          <h3 style="margin-top:8px;">The 20-Minute AI Admin System</h3>
+          <div class="tier-price">$19 <span>one-time • lifetime updates</span></div>
+          <p class="meta">Cut 4+ hours of weekly listing, inspection, and follow-up admin down to 20 minutes a day.</p>
+          <ul class="tier-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Module 0 — Voice DNA Calibration</strong> so AI sounds like you</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span><strong>10 Full Workflows</strong> (Listing Engine, 60-Pg Inspection Triage, Zestimate Rebuttal, Offers, Milestones &amp; Social)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span><strong>2026 AI Photo Disclosure Studio</strong> (CA AB 723, UK DMCC, CA RECO, AU ACL)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span>15-Page Clickable PDF + Offline Web App + 7-day refund</span></li>
+          </ul>
         </div>
-        <div class="upsell-actions">
-          <a class="btn secondary" href="https://agentflow-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Try Free Preview →</a>
-          <a class="btn" href="https://agentflowaihq.gumroad.com/l/ai-admin-system" target="_blank" rel="noopener noreferrer">Get Full System ($19) →</a>
+        <div class="row" style="margin:0;">
+          <a class="btn" style="flex:1;" href="https://agentflowaihq.gumroad.com/l/ai-admin-system" target="_blank" rel="noopener noreferrer">Get Full System ($19) →</a>
+          <a class="btn secondary" href="https://agentflow-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Free Preview</a>
         </div>
       </div>
-      <div class="guarantee-pills">
-        <span>✓ One-time $19 payment</span>
-        <span>✓ Lifetime updates included</span>
-        <span>✓ 7-day no-questions refund</span>
+
+      <div class="tier-card">
+        <div>
+          <span class="cat-pill">HIGH-STAKES CONVERSATIONS</span>
+          <h3 style="margin-top:8px;">High-Stakes Client Scripts &amp; Swipe Vault</h3>
+          <div class="tier-price">$27 <span>one-time • lifetime updates</span></div>
+          <p class="meta">25 word-for-word, compliance-safe scripts for the tough conversations that decide your income.</p>
+          <ul class="tier-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span><strong>25 Scripts across 5 Categories:</strong> Price Cuts, Expireds &amp; Buyer-Agency, Inspection/Appraisal, Multiple Offers &amp; Exits</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Crisis Response Desk:</strong> 8 emergency cards with Avoid vs. Say &amp; 1-tap Copy Opener</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Tough-Call Prep Workspace</strong> + Commission Objection compliance scripts</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span>29-Page Clickable PDF + Offline Web App (US • UK • CA • AU)</span></li>
+          </ul>
+        </div>
+        <a class="btn" style="width:100%;" href="https://agentflowaihq.gumroad.com/l/swipe-vault" target="_blank" rel="noopener noreferrer">Unlock 25 Scripts ($27) →</a>
       </div>
     </div>
   </section>
 
-  <p class="footer">AgentFlow AI — Automate • Close • Grow. Educational drafting aid only, not legal, tax, or compliance advice. Confirm with your local rules before publishing.</p>
+  <p class="footer">AgentFlow AI — Free 5-Prompt Compliance-Safe AI Cheat Sheet. Educational drafting aid only, not legal, tax, or compliance advice. Confirm with your broker before publishing.</p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 
-const MKT={
-  US:{
-    portal:'MLS',agent:'real estate agent',brokerage:'brokerage',broker:'broker',
-    openHouse:'open house',closing:'closing',disclosures:'disclosures sheet',
-    ruleName:'Fair Housing',ruleFull:'US Fair Housing & MLS rules',
-    privacy:'Privacy Shield: Never paste client full names, phone numbers, IDs, or signed contracts into any AI tool. Use initials and round numbers. (Aligned with US Fair Housing & state advertising rules.)',
-    p1Title:'Fair-Housing-Safe MLS Listing Description',
-    p2Title:'Zero-Cringe Same-Night Open House Follow-Up Text',
-    p3Title:'Calm Friday Seller Scorecard Email',
-    p4Title:'30-Second Fair Housing & AI Cliché Pre-Publish Audit',
-    p5Title:'Past-Client Sphere Reactivation (Zero Cringe)',
-    p1Specs:'3 bed / 2 bath / 1,640 sq ft',
-    p1Type:'single-story ranch, built 1998',
-    p1Upgrades:'roof 2023; quartz counters 2024; LVP floors',
-    p1Outdoor:'fenced backyard; covered patio; 2-car garage',
-    p1Dist:'0.8 miles to grocery; 1.2 miles to park',
-    p1Price:'$425,000, Northgate area',
-    p1Sample:'Roof replaced 2023 and quartz counters added 2024 in this 3-bed, 2-bath ranch (1,640 sq ft, built 1998). Open kitchen flows to the living room; LVP floors throughout. Fenced backyard with covered patio and 2-car garage. Grocery store 0.8 miles, public park 1.2 miles. Priced at $425,000 in the Northgate area.',
-    p1Sms:'New listing preview: 3-bed, 2-bath ranch (1,640 sq ft), roof 2023, quartz counters 2024, fenced backyard. Priced at $425,000. Want the full details sheet?',
-    p2Addr:'412 Maple Ave',
-    p2Liked:'natural light in the kitchen',
-    p2Concern:'street parking on weekends',
-    p2Fact:'2-car garage plus 2-car driveway',
-    p2Agent:'Maya Chen, Northgate Realty',
-    p2Sample:'Hi Sarah — thanks for stopping by 412 Maple Ave today; the natural light in that kitchen beats the photos. Quick note on parking: the 2-car garage plus driveway holds four cars easily. Want me to send the one-page disclosures sheet?',
-    p3Seller:'Karen / 412 Maple Ave',
-    p3Showings:'2 showings this week, 6 total, 14 days listed',
-    p3Done:'booked kitchen reshoot; emailed 35 local agents',
-    p3Sample:'Hi Karen — here is this week\'s snapshot for 412 Maple Ave:\n• Views: 1,240 | Saves: 38\n• Showings: 2 this week (6 total, 14 days listed)\n• Feedback theme: 2 agents noted the kitchen photos look dark\n\nOnline traffic is healthy, which tells us the price band is getting clicks, and the photos are the first lever to fix. I booked a morning kitchen reshoot and emailed 35 local agents this week. Next step: updated lead photo goes live Tuesday. Good for a 5-minute check-in Monday at 4 pm?',
-    p4Draft:'Nestled in a safe neighborhood, this stunning dream home is perfect for a young family near great schools!!',
-    p4Sample:'Flagged: "Perfect for a young family" → Risky: describes ideal buyer, not property → Rewrite: "3 bedrooms on one level, fenced backyard."\nFlagged: "Safe neighborhood" → Risky: neighborhood character claim → Rewrite: "Cul-de-sac lot, 0.6 miles to park."\nVerdict: FIX THE LINES ABOVE FIRST.',
-    p4Tip:'Run every social post and MLS draft through this before posting — takes 30 seconds and protects your license.',
-    p5When:'bought 2 years ago',
-    p5Memory:'planning to finish the basement',
-    p5Offer:'one-page street value update',
-    p5Sample:'Hi Marcus — hard to believe it has been two years in the house already. Did the basement ever get finished, or is it still organized storage? I pulled a quick one-page value update for your street this week — want me to send yours over? No pitch attached, just the numbers.',
-    presets:[['800 chars (Standard MLS)',800],['500 chars',500],['1,000 chars',1000],['1,500 chars',1500],['4,000 (Bright/CRMLS)',4000]],
-    flags:[
-      ['perfect for a young family','3 bedrooms, fenced yard, near two parks'],
-      ['walking distance to church','close to local amenities'],
-      ['master bedroom','primary bedroom'],
-      ['safe neighborhood','cul-de-sac lot, 0.6 miles to park'],
-      ['great schools','name the district; buyer verifies assignments'],
-      ['no kids','describe bedrooms & layout only']
-    ],
-    checklist:[
-      'Described physical property features only (no ideal-buyer or Fair Housing demographic wording)',
-      'Removed neighborhood character & school quality claims ("safe neighborhood", "great schools")',
-      'Verified every number, upgrade year, and distance — zero AI-invented facts',
-      'Stripped AI clichés ("nestled", "boasts", "stunning", "dream home", "!!")',
-      'Kept phone numbers, URLs, and compensation terms out of MLS Public Remarks',
-      'Disclosed any virtually staged or AI-edited listing photos per state / MLS rules'
-    ]
-  },
-  UK:{
-    portal:'property portal',agent:'estate agent',brokerage:'agency',broker:'branch manager',
-    openHouse:'viewing',closing:'completion',disclosures:'material information sheet',
-    ruleName:'DMCC / ASA',ruleFull:'UK DMCC Act 2024 & ASA rules',
-    privacy:'Privacy Shield: Never paste client full names, phone numbers, IDs, or signed contracts into any AI tool. Use initials and round numbers. (Aligned with UK DMCC Act 2024 & UK GDPR.)',
-    p1Title:'DMCC-Safe Property Portal Listing Description',
-    p2Title:'Zero-Cringe Same-Night Viewing Follow-Up Text',
-    p3Title:'Calm Friday Seller Scorecard Email',
-    p4Title:'30-Second DMCC / ASA & AI Cliché Pre-Publish Audit',
-    p5Title:'Past-Client Sphere Reactivation (Zero Cringe)',
-    p1Specs:'3 bed / 2 bath / 152 m²',
-    p1Type:'semi-detached house, built 1998',
-    p1Upgrades:'roof replaced 2023; quartz worktops 2024; LVT flooring',
-    p1Outdoor:'enclosed rear garden; paved patio; off-street parking for 2 cars',
-    p1Dist:'1.3 km to supermarket; 1.9 km to park',
-    p1Price:'£385,000, Birchwood area',
-    p1Sample:'Roof replaced 2023 and quartz worktops added 2024 in this 3-bed, 2-bath semi-detached house (152 m², built 1998). Open kitchen flows to the living room; LVT flooring throughout. Enclosed rear garden with paved patio and off-street parking for 2 cars. Supermarket 1.3 km, public park 1.9 km. Guide price £385,000 in the Birchwood area.',
-    p1Sms:'New listing preview: 3-bed, 2-bath semi-detached house (152 m²), roof 2023, quartz worktops 2024, enclosed rear garden. Guide price £385,000. Want the material information sheet?',
-    p2Addr:'14 Birchwood Lane',
-    p2Liked:'natural light in the kitchen',
-    p2Concern:'on-street parking at weekends',
-    p2Fact:'private driveway plus garage for 2 cars',
-    p2Agent:'Oliver Grant, Birchwood Estates',
-    p2Sample:'Hi Sarah — thanks for viewing 14 Birchwood Lane today; the natural light in that kitchen beats the photos. Quick note on parking: the private driveway plus garage comfortably holds two cars. Want me to send the one-page material information sheet?',
-    p3Seller:'Karen / 14 Birchwood Lane',
-    p3Showings:'2 viewings this week, 6 total, 14 days listed',
-    p3Done:'booked kitchen reshoot; emailed 35 registered buyers',
-    p3Sample:'Hi Karen — here is this week\'s snapshot for 14 Birchwood Lane:\n• Portal views: 1,240 | Saves: 38\n• Viewings: 2 this week (6 total, 14 days listed)\n• Feedback theme: 2 viewers noted the kitchen photos look dark\n\nOnline traffic is healthy, which tells us the guide price is getting clicks, and the photos are the first lever to fix. I booked a morning kitchen reshoot and emailed 35 registered buyers this week. Next step: updated lead photo goes live Tuesday. Good for a 5-minute check-in Monday at 4 pm?',
-    p4Draft:'Nestled in an exclusive street, this stunning dream home is POA with offers over guide price — must see!!',
-    p4Sample:'Flagged: "POA" → Risky: omits mandatory DMCC price material info → Rewrite: "Guide price £385,000 (Freehold, Council Tax Band D)."\nFlagged: "Stunning dream home" → Risky: unverified hype / ASA cliché → Rewrite: "3-bed semi-detached house, 152 m², roof replaced 2023."\nVerdict: FIX THE LINES ABOVE FIRST.',
-    p4Tip:'Run every social post and portal draft through this before publishing — takes 30 seconds and keeps your agency aligned with UK DMCC & ASA rules.',
-    p5When:'completed 2 years ago',
-    p5Memory:'planning a loft conversion',
-    p5Offer:'one-page street valuation update',
-    p5Sample:'Hi Marcus — hard to believe it has been two years since completion already. Did the loft conversion ever happen, or is it still organised storage? I pulled a quick one-page valuation update for your street this week — want me to send yours over? No pitch attached, just the numbers.',
-    presets:[['300-char Rightmove summary (warn 187)',300],['120-char search hook',120],['80-char headline',80]],
-    flags:[
-      ['poa','state exact guide price & tenure'],
-      ['offers over','confirm clear asking price under DMCC / Renters\' Rights rules'],
-      ['bidding war','state one transparent rent / price figure'],
-      ['guaranteed','remove unverified return or price claim'],
-      ['safe neighborhood','cul-de-sac location, 1.0 km to park']
-    ],
-    checklist:[
-      'Included DMCC Material Information (price, tenure, Council Tax band, EPC rating)',
-      'Described physical property features only — no misleading ASA claims or "POA" omissions',
-      'Verified every measurement (m²), upgrade year, and distance (km) — zero AI-invented facts',
-      'Stripped AI clichés ("nestled", "boasts", "stunning", "dream home", "!!")',
-      'Removed unverified school or area claims from portal summary copy',
-      'Disclosed any virtually staged or digitally enhanced photos clearly under DMCC rules'
-    ]
-  },
-  CA:{
-    portal:'MLS®',agent:'real estate agent',brokerage:'brokerage',broker:'broker of record',
-    openHouse:'open house',closing:'closing',disclosures:'property disclosures sheet',
-    ruleName:'Human Rights & RECO',ruleFull:'Canadian Human Rights, RECO & MLS® rules',
-    privacy:'Privacy Shield: Never paste client full names, phone numbers, IDs, or signed contracts into any AI tool. Use initials and round numbers. (Aligned with Ontario RECO & PIPEDA.)',
-    p1Title:'Compliance-Safe MLS® Listing Description',
-    p2Title:'Zero-Cringe Same-Night Open House Follow-Up Text',
-    p3Title:'Calm Friday Seller Scorecard Email',
-    p4Title:'30-Second Human Rights, MLS® & AI Cliché Audit',
-    p5Title:'Past-Client Sphere Reactivation (Zero Cringe)',
-    p1Specs:'3 bed / 2 bath / 1,640 sq ft',
-    p1Type:'detached bungalow, built 1998',
-    p1Upgrades:'roof 2023; quartz counters 2024; vinyl plank floors',
-    p1Outdoor:'fenced backyard; covered patio; 2-car garage',
-    p1Dist:'1.3 km to grocery; 1.9 km to park',
-    p1Price:'$645,000, Northgate area',
-    p1Sample:'Roof replaced 2023 and quartz counters added 2024 in this 3-bed, 2-bath detached bungalow (1,640 sq ft, built 1998). Open kitchen flows to the living room; vinyl plank floors throughout. Fenced backyard with covered patio and 2-car garage. Grocery store 1.3 km, public park 1.9 km. Priced at $645,000 in the Northgate area.',
-    p1Sms:'New listing preview: 3-bed, 2-bath bungalow (1,640 sq ft), roof 2023, quartz counters 2024, fenced backyard. Priced at $645,000. Want the full details sheet?',
-    p2Addr:'412 Maple Ave',
-    p2Liked:'natural light in the kitchen',
-    p2Concern:'street parking on weekends',
-    p2Fact:'2-car garage plus 2-car driveway',
-    p2Agent:'Maya Chen, Northgate Realty',
-    p2Sample:'Hi Sarah — thanks for stopping by 412 Maple Ave today; the natural light in that kitchen beats the photos. Quick note on parking: the 2-car garage plus driveway holds four vehicles easily. Want me to send the one-page property disclosures sheet?',
-    p3Seller:'Karen / 412 Maple Ave',
-    p3Showings:'2 showings this week, 6 total, 14 days listed',
-    p3Done:'booked kitchen reshoot; emailed 35 local agents',
-    p3Sample:'Hi Karen — here is this week\'s snapshot for 412 Maple Ave:\n• Views: 1,240 | Saves: 38\n• Showings: 2 this week (6 total, 14 days listed)\n• Feedback theme: 2 agents noted the kitchen photos look dark\n\nOnline traffic is healthy, which tells us the price band is getting clicks, and the photos are the first lever to fix. I booked a morning kitchen reshoot and emailed 35 local agents this week. Next step: updated lead photo goes live Tuesday. Good for a 5-minute check-in Monday at 4 pm?',
-    p4Draft:'Nestled in a safe neighborhood, this stunning dream home is perfect for a young family near great schools!!',
-    p4Sample:'Flagged: "Perfect for a young family" → Risky: describes ideal buyer, not property → Rewrite: "3 bedrooms on one level, fenced backyard."\nFlagged: "Safe neighborhood" → Risky: unverified area claim → Rewrite: "Cul-de-sac lot, 1.0 km to park."\nVerdict: FIX THE LINES ABOVE FIRST.',
-    p4Tip:'Run every social post and MLS® draft through this before posting — takes 30 seconds and keeps you aligned with RECO & board rules.',
-    p5When:'bought 2 years ago',
-    p5Memory:'planning to finish the basement',
-    p5Offer:'one-page street value update',
-    p5Sample:'Hi Marcus — hard to believe it has been two years in the house already. Did the basement ever get finished, or is it still organized storage? I pulled a quick one-page value update for your street this week — want me to send yours over? No pitch attached, just the numbers.',
-    presets:[['800 chars (Standard MLS®)',800],['500 chars',500],['1,000 chars',1000],['1,500 chars',1500]],
-    flags:[
-      ['perfect for a young family','3 bedrooms, fenced yard, near two parks'],
-      ['walking distance to church','close to local amenities'],
-      ['master bedroom','primary bedroom'],
-      ['safe neighborhood','cul-de-sac lot, 1.0 km to park'],
-      ['great schools','name the district; buyer verifies assignments']
-    ],
-    checklist:[
-      'Described physical property features only (no ideal-buyer or protected-ground wording)',
-      'Removed neighborhood character & school quality claims ("safe neighborhood", "great schools")',
-      'Verified every number, upgrade year, and distance (km) — zero AI-invented facts',
-      'Stripped AI clichés ("nestled", "boasts", "stunning", "dream home", "!!")',
-      'Kept phone numbers, URLs, and compensation terms out of MLS® Public Remarks',
-      'Disclosed any virtually staged or AI-edited listing photos per RECO / OACIQ rules'
-    ]
-  },
-  AU:{
-    portal:'property portal',agent:'real estate agent',brokerage:'agency',broker:'principal / licensee-in-charge',
-    openHouse:'open home',closing:'settlement',disclosures:'statement of information',
-    ruleName:'ACL',ruleFull:'Australian Consumer Law (ACL) & portal rules',
-    privacy:'Privacy Shield: Never paste client full names, phone numbers, IDs, or signed contracts into any AI tool. Use initials and round numbers. (Aligned with Australian Consumer Law & Privacy Act.)',
-    p1Title:'ACL-Safe Property Portal Listing Description',
-    p2Title:'Zero-Cringe Same-Night Open Home Follow-Up Text',
-    p3Title:'Calm Friday Seller Scorecard Email',
-    p4Title:'30-Second ACL & AI Cliché Pre-Publish Audit',
-    p5Title:'Past-Client Sphere Reactivation (Zero Cringe)',
-    p1Specs:'3 bed / 2 bath / 152 m²',
-    p1Type:'single-level home, built 1998',
-    p1Upgrades:'roof restored 2023; stone benchtops 2024; hybrid flooring',
-    p1Outdoor:'fenced yard; covered alfresco; double garage',
-    p1Dist:'1.3 km to shops; 1.9 km to park',
-    p1Price:'$785,000, Northgate area',
-    p1Sample:'Roof restored 2023 and stone benchtops added 2024 in this 3-bed, 2-bath single-level home (152 m², built 1998). Open kitchen flows to the living area; hybrid flooring throughout. Fenced yard with covered alfresco and double garage. Local shops 1.3 km, public park 1.9 km. Priced at $785,000 in the Northgate area.',
-    p1Sms:'New listing preview: 3-bed, 2-bath single-level home (152 m²), roof 2023, stone benchtops 2024, fenced yard. Priced at $785,000. Want the statement of information?',
-    p2Addr:'42 Banksia Street',
-    p2Liked:'natural light in the kitchen',
-    p2Concern:'street parking on weekends',
-    p2Fact:'double garage plus 2-car driveway',
-    p2Agent:'Liam Parker, Northgate Property',
-    p2Sample:'Hi Sarah — thanks for coming through the open home at 42 Banksia Street today; the natural light in that kitchen beats the photos. Quick note on parking: the double garage plus driveway holds four cars easily. Want me to send the statement of information?',
-    p3Seller:'Karen / 42 Banksia Street',
-    p3Showings:'2 inspections this week, 6 total, 14 days listed',
-    p3Done:'booked kitchen reshoot; emailed 35 active buyers',
-    p3Sample:'Hi Karen — here is this week\'s snapshot for 42 Banksia Street:\n• Portal views: 1,240 | Saves: 38\n• Inspections: 2 this week (6 total, 14 days listed)\n• Feedback theme: 2 buyers noted the kitchen photos look dark\n\nOnline traffic is healthy, which tells us the price guide is getting clicks, and the photos are the first lever to fix. I booked a morning kitchen reshoot and emailed 35 active buyers this week. Next step: updated lead photo goes live Tuesday. Good for a 5-minute check-in Monday at 4 pm?',
-    p4Draft:'Nestled in the best street in town, this stunning dream home has guaranteed growth — won\'t last!!',
-    p4Sample:'Flagged: "Guaranteed growth" → Risky: misleading claim under ACL Sec. 18 → Rewrite: "3-bed home, 152 m², roof restored 2023."\nFlagged: "Best street in town" → Risky: unverified superlative → Rewrite: "Quiet cul-de-sac, 1.0 km to park."\nVerdict: FIX THE LINES ABOVE FIRST.',
-    p4Tip:'Run every social post and portal draft through this before publishing — takes 30 seconds and keeps you compliant with ACL Sec. 18.',
-    p5When:'settled 2 years ago',
-    p5Memory:'planning to extend the back deck',
-    p5Offer:'one-page street value update',
-    p5Sample:'Hi Marcus — hard to believe it has been two years since settlement already. Did the back deck ever get extended, or is it still on the weekend list? I pulled a quick one-page value update for your street this week — want me to send yours over? No pitch attached, just the numbers.',
-    presets:[['300-char REA buy highlights',300],['150-char REA headline',150],['550-char rent highlights',550],['80-char Domain headline',80]],
-    flags:[
-      ['best in','replace with a verifiable physical fact'],
-      ['guaranteed','remove return or capital growth guarantee'],
-      ['won\'t last','replace with a factual timeframe or feature'],
-      ['safe neighborhood','cul-de-sac street, 1.0 km to park']
-    ],
-    checklist:[
-      'All claims are factual and verifiable under Australian Consumer Law (ACL Sec. 18)',
-      'Removed unverified superlatives ("best in town", "guaranteed growth", "won\'t last")',
-      'Verified every measurement (m²), upgrade year, and distance (km) — zero AI-invented facts',
-      'Stripped AI clichés ("nestled", "boasts", "stunning", "dream home", "!!")',
-      'Checked price guide & statement of information accuracy before portal upload',
-      'Disclosed any virtually staged or AI-edited listing photos per REA / ACL guidelines'
-    ]
-  }
-};
-
-function getPrompts(m){
-  const L=MKT[m]||MKT.US;
-  return [
-    {
-      num:1,tag:'Listings',title:L.p1Title,when:'New listing, rough notes',timeSaved:'35 min → 3 min',gate:L.ruleName+' safe',
-      useCase:'Turn rough walkthrough notes into a clean, factual '+L.portal+' listing description without AI clichés or compliance traps.',
-      bad:'Write a stunning '+L.portal+' description for a 3-bed home that will sell fast.',
-      badOutput:m==='UK'?'"Nestled in an exclusive street, this breathtaking dream home is POA with offers over guide — must see!!"':(m==='AU'?'"Nestled in the best street in town, this stunning dream home has guaranteed growth — won\'t last!!"':'"Nestled in a safe neighborhood, this breathtaking dream home boasts a master bedroom perfect for a young family near great schools!!"'),
-      workflow:'[Market: '+m+']\n\nWrite a factual '+L.portal+' listing description using ONLY the facts below.\n\nFACTS:\n- Beds / Baths / Size: [SPECS]\n- Home type & year: [HOME_TYPE]\n- Top 3 verified upgrades: [UPGRADES]\n- Outdoor & parking: [OUTDOOR]\n- Neutral distances (no opinions): [DISTANCES]\n- Price & area: [PRICE_AREA]\n\nRULES:\n1. Max 800 characters including spaces. Strongest verified fact first.\n2. Describe physical property features only — follow '+L.ruleFull+'.\n3. Never invent facts; write [VERIFY] for any missing detail.\n4. Exclude phone numbers, URLs, and unverified claims from public remarks.\n5. Zero AI clichés (no "nestled," "boasts," "stunning," "dream home").',
-      sample:L.p1Sample,smsText:L.p1Sms,emailSubject:'New Listing Preview',
-      proTip:'Always run your finished '+L.portal+' description through Prompt #4 below before hitting Publish.',
-      fields:[
-        {token:'SPECS',label:'Beds / Baths / Size',example:L.p1Specs,long:false},
-        {token:'HOME_TYPE',label:'Home Type & Year',example:L.p1Type,long:false},
-        {token:'UPGRADES',label:'Top 3 Verified Upgrades',example:L.p1Upgrades,long:true},
-        {token:'OUTDOOR',label:'Outdoor & Parking',example:L.p1Outdoor,long:true},
-        {token:'DISTANCES',label:'Neutral Distances',example:L.p1Dist,long:true},
-        {token:'PRICE_AREA',label:'Price & Area',example:L.p1Price,long:false}
-      ]
-    },
-    {
-      num:2,tag:'Follow-Up',title:L.p2Title,when:'Right after a '+L.openHouse,timeSaved:'20 min → 1 min',gate:'Consent + opt-out safe',
-      useCase:'Follow up with a '+L.openHouse+' visitor the same evening so you sound like a helpful local '+L.agent+' — not a drip bot.',
-      bad:'Write a follow-up text to a '+L.openHouse+' lead asking if they want to buy.',
-      badOutput:'"Hi!! Just checking in!! Did you love the house?? Let me know ASAP before it\'s gone!!"',
-      workflow:'[Market: '+m+']\n\nWrite a 3-sentence same-night text from a solo '+L.agent+' to a '+L.openHouse+' visitor.\n\nDETAILS:\n- Visitor first name: [FIRST_NAME]\n- Street address: [STREET_ADDR]\n- Feature they liked: [LIKED_FEATURE]\n- Concern they mentioned: [CONCERN]\n- One verified fact answering it: [VERIFIED_FACT]\n- My name & '+L.brokerage+': [AGENT_BROKERAGE]\n\nRULES:\n1. Sentence 1: thank them + name the feature they liked.\n2. Sentence 2: answer their concern with the verified fact, zero spin.\n3. Sentence 3: one easy question answerable in 5 words or less.\n4. Never write "just checking in" or "touching base." Only message leads who opted in.',
-      sample:L.p2Sample,smsText:L.p2Sample,emailSubject:L.p2Addr+' — Quick Recap',
-      proTip:'Send within 3 hours of the '+L.openHouse+' while they still remember the exact room they liked.',
-      fields:[
-        {token:'FIRST_NAME',label:'Visitor First Name',example:'Sarah',long:false},
-        {token:'STREET_ADDR',label:'Street Address',example:L.p2Addr,long:false},
-        {token:'LIKED_FEATURE',label:'Feature They Liked',example:L.p2Liked,long:true},
-        {token:'CONCERN',label:'Concern Mentioned',example:L.p2Concern,long:true},
-        {token:'VERIFIED_FACT',label:'Verified Fact',example:L.p2Fact,long:true},
-        {token:'AGENT_BROKERAGE',label:'Your Name & '+L.brokerage.charAt(0).toUpperCase()+L.brokerage.slice(1),example:L.p2Agent,long:false}
-      ]
-    },
-    {
-      num:3,tag:'Sellers',title:L.p3Title,when:'Every Friday at 4 pm',timeSaved:'30 min → 3 min',gate:'No price guarantees',
-      useCase:'Send a clean, data-first weekly seller update so your client feels informed and trusts your plan — even when activity is slow.',
-      bad:'Write a weekly update to my seller and tell them we need to drop the price.',
-      badOutput:'"Hi, just checking in. Still no offers. We really need to cut the price or it won\'t sell."',
-      workflow:'[Market: '+m+']\n\nWrite a calm Friday seller update email (under 160 words) using ONLY these numbers.\n\nTHIS WEEK\'S DATA:\n- Seller first name & street: [SELLER_STREET]\n- Portal views & saves: [VIEWS_SAVES]\n- Activity this week / total: [ACTIVITY]\n- Feedback theme (no names): [FEEDBACK]\n- What I did this week: [ACTIONS_DONE]\n- Next week\'s action + day: [NEXT_ACTION]\n\nRULES:\n1. Start with a 4-line numbers scoreboard (Views, Saves, Activity, Feedback).\n2. Explain plainly what the numbers mean and next week\'s action step.\n3. Never guarantee an offer, sale price, or timeline. Mark any gap [VERIFY].',
-      sample:L.p3Sample,smsText:'Friday update: 1,240 views, 38 saves, 2 visits this week (6 total). Kitchen photo reshoot goes live Tuesday. Good for a 5-min call Monday at 4?',
-      emailSubject:'Weekly Seller Scorecard — '+L.p2Addr,
-      proTip:'Consistent Friday updates stop anxious Wednesday-night texts from sellers.',
-      fields:[
-        {token:'SELLER_STREET',label:'Seller & Street',example:L.p3Seller,long:false},
-        {token:'VIEWS_SAVES',label:'Views & Saves',example:'1,240 views, 38 saves',long:false},
-        {token:'ACTIVITY',label:'Activity & Days Listed',example:L.p3Showings,long:true},
-        {token:'FEEDBACK',label:'Feedback Theme',example:'2 noted dark kitchen photos',long:true},
-        {token:'ACTIONS_DONE',label:'Done This Week',example:L.p3Done,long:true},
-        {token:'NEXT_ACTION',label:'Next Week\'s Action',example:'refresh lead photo Tuesday; call Monday 4 pm',long:true}
-      ]
-    },
-    {
-      num:4,tag:'Compliance',title:L.p4Title,when:'Before publishing copy',timeSaved:'15 min → 30 sec',gate:L.ruleName+' audit gate',
-      useCase:'Audit any '+L.portal+' description, social caption, or flyer before publishing to catch risky phrasing and robot clichés.',
-      bad:'Check if this listing description is legal.',
-      badOutput:'"Looks great! Everything sounds like standard property marketing — go ahead and post it!!"',
-      workflow:'[Market: '+m+']\n\nAudit the property marketing text below under '+L.ruleFull+' before publishing. Be strict.\n\nTEXT TO AUDIT:\n[DRAFT_COPY]\n\nFLAG ANY OF THESE:\n- Buyer-targeting, discriminatory, or unverified neighbourhood / school claims\n- Missing mandatory pricing / material facts or prohibited remarks terms for '+L.portal+'\n- Misleading superlatives or guaranteed value / growth promises\n- AI clichés ("nestled," "boasts," "stunning," "dream home," "!!") or invented stats\n\nOUTPUT:\n1. 3-column table: Flagged Line | Why It Is Risky | Compliant Physical Rewrite (only list issues).\n2. End with: "SAFE TO PUBLISH" or "FIX THE LINES ABOVE FIRST." (Educational drafting aid only — confirm with your '+L.broker+'.)',
-      sample:L.p4Sample,smsText:'Pre-publish audit complete: replaced flagged wording with verified physical property facts.',
-      emailSubject:'Pre-Publish Compliance Audit',
-      proTip:L.p4Tip,
-      fields:[
-        {token:'DRAFT_COPY',label:'Draft Copy to Audit',example:L.p4Draft,long:true}
-      ]
-    },
-    {
-      num:5,tag:'Referrals',title:L.p5Title,when:'Past clients gone quiet',timeSaved:'25 min → 2 min',gate:'Consent + no value guarantees',
-      useCase:'Reconnect with a past buyer or seller like a helpful neighbour — zero sales pitch, high reply rate.',
-      bad:'Write a message asking my past clients for referrals.',
-      badOutput:'"Hi! Just checking in — who do you know looking to buy or sell this year? Referrals appreciated!!"',
-      workflow:'[Market: '+m+']\n\nWrite a short check-in message (under 85 words) from a '+L.agent+' to a past client.\n\nDETAILS:\n- Client first name: [CLIENT_NAME]\n- Time since '+L.closing+': [TIME_SINCE]\n- One specific personal memory: [MEMORY]\n- One free useful item I can offer: [FREE_OFFER]\n- My name & '+L.brokerage+': [AGENT_BROKERAGE]\n\nRULES:\n1. Open with the specific memory, never with business.\n2. Offer the useful item with zero strings attached.\n3. End with one easy reply question. Never write "just checking in" or "who do you know."\n4. Never guarantee home values; honor opt-outs immediately.',
-      sample:L.p5Sample,smsText:L.p5Sample,emailSubject:'Two years in the home — quick street update',
-      proTip:'Keep one personal detail per client after every '+L.closing+' — that single detail is why they reply.',
-      fields:[
-        {token:'CLIENT_NAME',label:'Client First Name',example:'Marcus',long:false},
-        {token:'TIME_SINCE',label:'Time Since '+L.closing.charAt(0).toUpperCase()+L.closing.slice(1),example:L.p5When,long:false},
-        {token:'MEMORY',label:'Specific Memory',example:L.p5Memory,long:true},
-        {token:'FREE_OFFER',label:'Free Useful Offer',example:L.p5Offer,long:true},
-        {token:'AGENT_BROKERAGE',label:'Your Name & '+L.brokerage.charAt(0).toUpperCase()+L.brokerage.slice(1),example:L.p2Agent,long:false}
-      ]
-    }
-  ];
-}
+const PROMPTS=[{"num": 1, "title": "Fair-Housing-Safe MLS / Portal Listing Description", "tag": "Listings", "when": "New listing, rough notes", "timeSaved": "35 min → 3 min", "gate": "Fair Housing + MLS safe", "useCase": "Turn rough walkthrough notes into a clean, factual listing description without AI clichés or Fair Housing traps.", "bad": "Write a stunning MLS description for a 3-bed home perfect for a young family.", "badOutput": "\"Nestled in a safe, family-friendly neighborhood, this breathtaking dream home boasts a master bedroom near great schools!!\"", "workflow": "[Market: US / UK / CA / AU]\nWrite a factual [MLS / property portal] listing description using ONLY the facts below.\n\nFACTS:\n- Beds / Baths / Size: [3 bed / 2 bath / 1,640 sq ft]\n- Home type & year: [single-story ranch, built 1998]\n- Top 3 verified upgrades: [roof 2023; quartz counters 2024; LVP floors]\n- Outdoor & parking: [fenced backyard; covered patio; 2-car garage]\n- Neutral distances (no opinions): [0.8 miles to grocery; 1.2 miles to park]\n- Price & area: [$425,000, Northgate area]\n\nRULES:\n1. Max 800 characters including spaces. Strongest verified fact first.\n2. Describe physical property features only — never ideal buyers, demographics, or school quality.\n3. Never invent facts; write [VERIFY] for any missing detail.\n4. Exclude phone numbers, URLs, open house times, and compensation terms.\n5. Zero AI clichés (no \"nestled,\" \"boasts,\" \"stunning,\" \"dream home\").", "sample": "Roof replaced 2023 and quartz counters added 2024 in this 3-bed, 2-bath ranch (1,640 sq ft, built 1998). Open kitchen flows to the living room; LVP floors throughout. Fenced backyard with covered patio and 2-car garage. Grocery store 0.8 miles, public park 1.2 miles. Priced at $425,000 in the Northgate area.", "proTip": "Always run your finished description through Prompt #4 below before hitting Publish.", "fields": [{"token": "3 bed / 2 bath / 1,640 sq ft", "label": "Beds / Baths / Size", "example": "3 bed / 2 bath / 1,640 sq ft"}, {"token": "single-story ranch, built 1998", "label": "Home Type & Year", "example": "single-story ranch, built 1998"}, {"token": "roof 2023; quartz counters 2024; LVP floors", "label": "Top 3 Upgrades", "example": "roof 2023; quartz counters 2024; LVP floors"}, {"token": "fenced backyard; covered patio; 2-car garage", "label": "Outdoor & Parking", "example": "fenced backyard; covered patio; 2-car garage"}, {"token": "0.8 miles to grocery; 1.2 miles to park", "label": "Neutral Distances", "example": "0.8 miles to grocery; 1.2 miles to park"}, {"token": "$425,000, Northgate area", "label": "Price & Area", "example": "$425,000, Northgate area"}], "smsText": "New listing preview: 3-bed, 2-bath ranch (1,640 sq ft), roof 2023, quartz counters 2024, fenced backyard. Priced at $425,000. Want the full details sheet?", "emailSubject": "New Listing Preview — Northgate Area"}, {"num": 2, "title": "Zero-Cringe Same-Night Open House Follow-Up Text", "tag": "Lead Follow-Up", "when": "Right after an open house", "timeSaved": "20 min → 1 min", "gate": "Consent + opt-out safe", "useCase": "Follow up with an open house visitor the same evening so you sound like a helpful local pro—not a drip bot.", "bad": "Write a follow-up text to an open house lead asking if they want to buy.", "badOutput": "\"Hi!! Just checking in!! Did you love the house?? Let me know ASAP before it's gone!!\"", "workflow": "[Market: US / UK / CA / AU]\nWrite a 3-sentence same-night text from a solo real estate agent to an open house visitor.\n\nDETAILS:\n- Visitor first name: [FIRST NAME]\n- Street address: [STREET ADDRESS]\n- Feature they liked: [kitchen natural light / fenced backyard]\n- Concern they mentioned: [street parking / bedroom size]\n- One verified fact answering it: [2-car garage plus 2-car driveway]\n- My name & brokerage: [YOUR NAME, BROKERAGE]\n\nRULES:\n1. Sentence 1: thank them + name the feature they liked.\n2. Sentence 2: answer their concern with the verified fact, zero spin.\n3. Sentence 3: one easy question answerable in 5 words or less.\n4. Never write \"just checking in\" or \"touching base.\" Only message leads who opted in.", "sample": "Hi Sarah — thanks for stopping by 412 Maple Ave today; the natural light in that kitchen beats the photos. Quick note on parking: the 2-car garage plus driveway holds four cars easily. Want me to send the one-page disclosures sheet?", "proTip": "Send within 3 hours of the open house while they still remember the exact room they liked.", "fields": [{"token": "FIRST NAME", "label": "Visitor First Name", "example": "Sarah"}, {"token": "STREET ADDRESS", "label": "Street Address", "example": "412 Maple Ave"}, {"token": "kitchen natural light / fenced backyard", "label": "Feature They Liked", "example": "natural light in the kitchen"}, {"token": "street parking / bedroom size", "label": "Concern Mentioned", "example": "street parking on weekends"}, {"token": "2-car garage plus 2-car driveway", "label": "Verified Fact", "example": "2-car garage plus 2-car driveway"}, {"token": "YOUR NAME, BROKERAGE", "label": "Your Name & Brokerage", "example": "Maya Chen, Northgate Realty"}], "smsText": "Hi Sarah — thanks for stopping by 412 Maple Ave today; the natural light in that kitchen beats the photos. Quick note on parking: the 2-car garage plus driveway holds four cars easily. Want me to send the one-page disclosures sheet?", "emailSubject": "412 Maple Ave — Quick Recap"}, {"num": 3, "title": "Calm Friday Seller Scorecard Email", "tag": "Seller Updates", "when": "Every Friday at 4 pm", "timeSaved": "30 min → 3 min", "gate": "No price guarantees", "useCase": "Send a clean, data-first weekly seller update so your client feels informed and trusts your plan—even when showings are slow.", "bad": "Write a weekly update to my seller and tell them we need to drop the price.", "badOutput": "\"Hi, just checking in. Still no offers. We really need to cut the price or it won't sell.\"", "workflow": "[Market: US / UK / CA / AU]\nWrite a calm Friday seller update email (under 160 words) using ONLY these numbers.\n\nTHIS WEEK'S DATA:\n- Seller first name & street: [FIRST NAME / STREET]\n- Portal views & saves: [1,240 views, 38 saves]\n- Showings this week / total: [2 this week, 6 total, 14 days listed]\n- Feedback theme (no names): [2 agents noted dark kitchen photos]\n- What I did this week: [booked kitchen reshoot; emailed 35 local agents]\n- Next week's action + day: [refresh lead photo Tuesday; call Monday 4 pm]\n\nRULES:\n1. Start with a 4-line numbers scoreboard (Views, Saves, Showings, Feedback).\n2. Explain plainly what the numbers mean and next week's action step.\n3. Never guarantee an offer, sale price, or timeline. Mark any gap [VERIFY].", "sample": "Hi Karen — here is this week's snapshot for 412 Maple Ave:\n• Views: 1,240 | Saves: 38\n• Showings: 2 this week (6 total, 14 days listed)\n• Feedback theme: 2 agents noted the kitchen photos look dark\n\nOnline traffic is healthy, which tells us the price band is getting clicks, and the photos are the first lever to fix. I booked a morning kitchen reshoot and emailed 35 local agents this week. Next step: updated lead photo goes live Tuesday. Good for a 5-minute check-in Monday at 4 pm?", "proTip": "Consistent Friday updates stop anxious Wednesday-night texts from sellers.", "fields": [{"token": "FIRST NAME / STREET", "label": "Seller & Street", "example": "Karen / 412 Maple Ave"}, {"token": "1,240 views, 38 saves", "label": "Views & Saves", "example": "1,240 views, 38 saves"}, {"token": "2 this week, 6 total, 14 days listed", "label": "Showings & Days Listed", "example": "2 this week, 6 total, 14 days listed"}, {"token": "2 agents noted dark kitchen photos", "label": "Feedback Theme", "example": "2 agents noted dark kitchen photos"}, {"token": "booked kitchen reshoot; emailed 35 local agents", "label": "Done This Week", "example": "booked kitchen reshoot; emailed 35 local agents"}, {"token": "refresh lead photo Tuesday; call Monday 4 pm", "label": "Next Week's Action", "example": "refresh lead photo Tuesday; call Monday 4 pm"}], "smsText": "Friday update on 412 Maple Ave: 1,240 views, 38 saves, 2 showings this week (6 total). Two agents noted dark kitchen photos — reshoot goes live Tuesday. Good for a 5-min call Monday at 4?", "emailSubject": "Weekly Seller Scorecard — 412 Maple Ave"}, {"num": 4, "title": "30-Second Fair Housing & AI Cliché Pre-Publish Audit", "tag": "Compliance", "when": "Before publishing any copy", "timeSaved": "15 min → 30 sec", "gate": "Fair Housing audit gate", "useCase": "Audit any listing description, social caption, or flyer before publishing to catch risky phrasing and robot clichés.", "bad": "Check if this listing description is legal.", "badOutput": "\"Looks great! Phrases like 'perfect for young families' are standard marketing.\"", "workflow": "[Market: US / UK / CA / AU]\nAudit the real estate marketing text below before publishing. Be strict.\n\nTEXT TO AUDIT:\n[PASTE YOUR LISTING, CAPTION, OR AD COPY HERE]\n\nFLAG ANY OF THESE:\n- Ideal-buyer or demographic wording (\"perfect for young families,\" \"ideal for retirees\")\n- Neighborhood or school quality claims (\"safe neighborhood,\" \"great schools\")\n- References to religion, race, disability, familial status, or gendered room labels\n- Contact info, URLs, or compensation terms leaked into [MLS / property portal] Public Remarks\n- AI clichés (\"nestled,\" \"boasts,\" \"stunning,\" \"dream home\") or unverified stats\n\nOUTPUT:\n1. 3-column table: Flagged Line | Why It Is Risky | Compliant Physical Rewrite (only list issues).\n2. End with: \"SAFE TO PUBLISH\" or \"FIX THE LINES ABOVE FIRST.\" (Drafting aid only — confirm with your broker.)", "sample": "Flagged: \"Perfect for a young family\" → Risky: describes buyer, not property → Rewrite: \"3 bedrooms on one level, fenced yard.\"\nFlagged: \"Safe neighborhood\" → Risky: neighborhood character claim → Rewrite: \"Cul-de-sac lot, 0.4 miles to park.\"\nVerdict: FIX THE LINES ABOVE FIRST.", "proTip": "Run every social post and MLS draft through this before posting — takes 30 seconds and protects your license.", "fields": [{"token": "PASTE YOUR LISTING, CAPTION, OR AD COPY HERE", "label": "Draft Copy to Audit", "example": "Nestled in a safe neighborhood, this stunning dream home is perfect for a young family near great schools!!", "textarea": true}], "smsText": "Compliance audit complete: replaced buyer-focused wording with physical property features.", "emailSubject": "Pre-Publish Compliance Audit"}, {"num": 5, "title": "Past-Client Sphere Reactivation (Zero Cringe)", "tag": "Referrals", "when": "Past clients gone quiet", "timeSaved": "25 min → 2 min", "gate": "Consent + no value guarantees", "useCase": "Reconnect with a past buyer or seller like a helpful neighbor — zero sales pitch, high reply rate.", "bad": "Write a message asking my past clients for referrals.", "badOutput": "\"Hi! Just checking in — who do you know looking to buy or sell this year? Referrals appreciated!!\"", "workflow": "[Market: US / UK / CA / AU]\nWrite a short check-in message (under 85 words) from a real estate agent to a past client.\n\nDETAILS:\n- Client first name: [FIRST NAME]\n- Time since closing: [bought 2 years ago]\n- One specific personal memory: [planning to finish the basement]\n- One free useful item I can offer: [one-page street value update]\n- My name & brokerage: [YOUR NAME, BROKERAGE]\n\nRULES:\n1. Open with the specific memory, never with business.\n2. Offer the useful item with zero strings attached.\n3. End with one easy reply question. Never write \"just checking in\" or \"who do you know.\"\n4. Never guarantee home values; honor opt-outs immediately.", "sample": "Hi Marcus — hard to believe it has been two years in the house already. Did the basement ever get finished, or is it still organized storage? I pulled a quick one-page value update for your street this week — want me to send yours over? No pitch attached, just the numbers.", "proTip": "Keep one personal detail per client after every closing — that single detail is why they reply.", "fields": [{"token": "FIRST NAME", "label": "Client First Name", "example": "Marcus"}, {"token": "bought 2 years ago", "label": "Time Since Deal", "example": "bought 2 years ago"}, {"token": "planning to finish the basement", "label": "Specific Memory", "example": "planning to finish the basement"}, {"token": "one-page street value update", "label": "Free Useful Offer", "example": "one-page street value update"}, {"token": "YOUR NAME, BROKERAGE", "label": "Your Name & Brokerage", "example": "Maya Chen, Northgate Realty"}], "smsText": "Hi Marcus — two years in the house already! Did the basement ever get finished? I pulled a quick one-page value update for your street this week — want me to send it over? No pitch attached.", "emailSubject": "Two years in the house — quick street update"}];
 
 const SVG_COPY='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 const SVG_CHECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 const SVG_STAR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const SVG_CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const SVG_EXT='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
 const SVG_SMS='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
 const SVG_MAIL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
 const SVG_SHIELD='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
 const SVG_SUN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
 const SVG_MOON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+const LOC={
+  US:{
+    portal:'MLS',brokerage:'brokerage',closing:'closing',
+    privacy:'Privacy Shield: Never paste client full names, phone numbers, IDs, or signed contracts into any AI tool. (Aligned with US Fair Housing, TCPA & state advertising rules.)',
+    flags:[
+      ['perfect for a young family','3 bedrooms, fenced yard, near two parks'],
+      ['walking distance to church','close to local amenities'],
+      ['master bedroom','primary bedroom'],
+      ['safe neighborhood','cul-de-sac lot, 0.5 miles to park'],
+      ['great schools','name the district; buyer verifies assignments'],
+      ['standard rate','negotiable fee (never imply a fixed rate)'],
+      ['guaranteed','remove unverified price or timeline guarantee']
+    ]
+  },
+  UK:{
+    portal:'property portal',brokerage:'agency',closing:'completion',
+    privacy:'Privacy Shield: Never paste client full names, phone numbers, IDs, or signed contracts into any AI tool. (Aligned with UK DMCC Act 2024, PECR & UK GDPR.)',
+    flags:[
+      ['poa','state exact guide price & tenure'],
+      ['offers over','confirm clear asking price under DMCC rules'],
+      ['standard rate','negotiable fee (never imply a fixed fee)'],
+      ['guaranteed','remove unverified price or completion claim'],
+      ['safe neighborhood','cul-de-sac location, 0.8 km to park']
+    ]
+  },
+  CA:{
+    portal:'MLS®',brokerage:'brokerage',closing:'closing',
+    privacy:'Privacy Shield: Never paste client full names, phone numbers, IDs, or signed contracts into any AI tool. (Aligned with Ontario RECO, CASL & PIPEDA.)',
+    flags:[
+      ['perfect for a young family','3 bedrooms, fenced yard, near two parks'],
+      ['master bedroom','primary bedroom'],
+      ['safe neighborhood','cul-de-sac lot, 0.8 km to park'],
+      ['great schools','name the district; buyer verifies assignments'],
+      ['standard rate','negotiable fee (commissions are not set by law)'],
+      ['guaranteed','remove unverified price or timeline guarantee']
+    ]
+  },
+  AU:{
+    portal:'property portal',brokerage:'agency',closing:'settlement',
+    privacy:'Privacy Shield: Never paste client full names, phone numbers, IDs, or signed contracts into any AI tool. (Aligned with Australian Consumer Law, Spam Act & Privacy Act.)',
+    flags:[
+      ['best in','replace with a verifiable physical fact'],
+      ['guaranteed','remove return or price guarantee'],
+      ['won\'t last','replace with a verifiable fact'],
+      ['standard rate','negotiable fee (never imply a fixed fee)'],
+      ['safe neighborhood','cul-de-sac street, 0.8 km to park']
+    ]
+  }
+};
 
 const store={
   get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
@@ -731,42 +622,70 @@ const store={
 function normMkt(m){return (m==='US'||m==='UK'||m==='CA'||m==='AU')?m:'US';}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function escapeRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function cleanPunct(s){return String(s).replace(/[ \t]+([,.;:?!])/g,'$1').replace(/\(\s+/g,'(').replace(/\s+\)/g,')');}
 
-let profile=store.get('afcs-profile',{name:'',brokerage:'',city:'',license:'',market:'US',cap:'800',voiceDNA:'',tone:'Default (Built-In)'});
+let profile=store.get('af1-profile',{name:'',brokerage:'',city:'',license:'',market:'US',tone:'Default (Built-In)'});
 let market=normMkt(profile.market);
-let filled=store.get('afcs-filled',{});
-let favorites=new Set(Array.isArray(store.get('afcs-favs',[]))?store.get('afcs-favs',[]):[]);
-let recent=Array.isArray(store.get('afcs-recent',[]))?store.get('afcs-recent',[]):[];
-let safeChecks=store.get('afcs-checks',[false,false,false,false,false,false]);
-let favOnly=false,baMode={},toneOf={};
+let filled=store.get('af1-filled',{});
+let favorites=new Set(Array.isArray(store.get('af1-favs',[]))?store.get('af1-favs',[]):[]);
+let activeCat='all',openCards=new Set([1]),baMode={},toneOf={},profileOpen=true;
 
+function localize(t,isSample){
+  if(!t)return '';
+  const L=LOC[market]||LOC.US;
+  let out=String(t)
+    .replace(/\[Market: US \/ UK \/ CA \/ AU\][ \t]*\n*/g,'[Market: '+market+']\n\n')
+    .replace(/MLS \/ Portal/gi,L.portal);
+  if(market==='UK'){
+    out=out
+      .replace(/1,640 sq ft/g,'152 m²')
+      .replace(/\bMLS\b/g,'property portal')
+      .replace(/\bclosing\b/g,'completion').replace(/\bClosing\b/g,'Completion')
+      .replace(/\bshowings\b/g,'viewings').replace(/\bShowings\b/g,'Viewings')
+      .replace(/\bopen house\b/gi,'viewing')
+      .replace(/\bbrokerage\b/g,'agency').replace(/\bBrokerage\b/g,'Agency');
+    if(isSample)out=out.replace(/\$([0-9,]+)/g,'£$1');
+  }else if(market==='AU'){
+    out=out
+      .replace(/1,640 sq ft/g,'152 m²')
+      .replace(/\bMLS\b/g,'property portal')
+      .replace(/\bclosing\b/g,'settlement').replace(/\bClosing\b/g,'Settlement')
+      .replace(/\bopen house\b/gi,'open home')
+      .replace(/\bbrokerage\b/g,'agency').replace(/\bBrokerage\b/g,'Agency');
+    if(isSample)out=out.replace(/(?<!AUD )\$([0-9,]+)/g,'AUD $$$1');
+  }else if(market==='CA'){
+    out=out.replace(/\bMLS\b(?!®)/g,'MLS®');
+    if(isSample)out=out.replace(/(?<!CAD )\$([0-9,]+)/g,'CAD $$$1');
+  }
+  return cleanPunct(out);
+}
+
+function fieldKey(num,tok){return market+':'+num+':'+tok;}
 function profileVal(tok){
-  if(tok==='AGENT_BROKERAGE'){
+  if(/your name.*brokerage|agent.*brokerage/i.test(tok)){
     if(profile.name&&profile.brokerage)return profile.name+', '+profile.brokerage;
     return profile.name||profile.brokerage||'';
   }
-  if(tok==='PRICE_AREA'&&profile.city)return '';
+  if(/your name|agent name/i.test(tok))return profile.name||'';
+  if(/brokerage/i.test(tok))return profile.brokerage||'';
   return '';
 }
-function fieldKey(num,tok){return market+':'+num+':'+tok;}
+function fieldExample(f){
+  if(market==='UK'&&f.exampleUK)return f.exampleUK;
+  return localize(f.example||f.placeholder||'',false);
+}
 function compiledPrompt(w){
-  let t=w.workflow;
+  let t=localize(w.workflow,false);
   (w.fields||[]).forEach(f=>{
     const v=(filled[fieldKey(w.num,f.token)]||'').trim()||profileVal(f.token).trim();
     if(v)t=t.split('['+f.token+']').join(v);
   });
-  if(profile.city)t=t.replace(/\[CITY\]/gi,profile.city);
-  if(profile.license)t=t.replace(/\[LICENSE_ID\]/gi,profile.license);
   const tone=toneOf[w.num]||profile.tone||'Default (Built-In)';
-  if(tone==='Use My Voice DNA'&&String(profile.voiceDNA||'').trim()){
-    t+='\n\nWrite in this voice:\n'+String(profile.voiceDNA||'').trim();
-  }else if(tone&&tone!=='Default (Built-In)'&&tone!=='Use My Voice DNA'){
-    t+='\n\nTone: '+tone+'. Short, calm sentences. No hype, no clichés.';
-  }
-  return t;
+  if(tone&&tone!=='Default (Built-In)')t+='\n\nTone: '+tone+'. Short, calm sentences. No hype, no clichés.';
+  return cleanPunct(t);
 }
 function richPrompt(w){
-  let t=w.workflow;
+  let t=localize(w.workflow,false);
   const map={};
   (w.fields||[]).forEach(f=>{
     const v=(filled[fieldKey(w.num,f.token)]||'').trim()||profileVal(f.token).trim();
@@ -781,23 +700,19 @@ function richPrompt(w){
     return esc(p);
   }).join('');
   const tone=toneOf[w.num]||profile.tone||'Default (Built-In)';
-  if(tone==='Use My Voice DNA'&&String(profile.voiceDNA||'').trim()){
-    html+='\n\n<span class="fill done">Write in this voice:\n'+esc(String(profile.voiceDNA||'').trim())+'</span>';
-  }else if(tone&&tone!=='Default (Built-In)'&&tone!=='Use My Voice DNA'){
-    html+='\n\nTone: '+esc(tone)+'. Short, calm sentences. No hype, no clichés.';
-  }
+  if(tone&&tone!=='Default (Built-In)')html+='\n\nTone: '+esc(tone)+'. Short, calm sentences. No hype, no clichés.';
   return html;
 }
+function lenBadgeInfo(encLen){
+  if(encLen<=1700)return {cls:'ok-len',text:'Auto-fills ChatGPT & Claude ('+encLen.toLocaleString()+' / 1,700)'};
+  return {cls:'over-len',text:'Full prompt — Copy & Paste ('+encLen.toLocaleString()+' chars)'};
+}
 
-const CLICHES=['nestled','boasts','stunning','breathtaking','must see','dream home','won\'t last','just checking in','referrals appreciated'];
+const CLICHES=['nestled','boasts','stunning','breathtaking','must see','dream home','won\'t last','just checking in','standard rate'];
 function highlightBad(txt){
   let h=esc(txt);
-  (MKT[market].flags||[]).forEach(([term])=>{
-    h=h.replace(new RegExp('('+escapeRe(esc(term))+')','ig'),'<mark class="fh">$1</mark>');
-  });
-  CLICHES.forEach(c=>{
-    h=h.replace(new RegExp('('+escapeRe(esc(c))+')','ig'),'<mark class="cl">$1</mark>');
-  });
+  (LOC[market].flags||[]).forEach(([term])=>{h=h.replace(new RegExp('('+escapeRe(esc(term))+')','ig'),'<mark class="fh">$1</mark>');});
+  CLICHES.forEach(c=>{h=h.replace(new RegExp('('+escapeRe(esc(c))+')','ig'),'<mark class="cl">$1</mark>');});
   h=h.replace(/!{2,}/g,'<mark class="cl">$&</mark>');
   return h;
 }
@@ -807,7 +722,7 @@ function showToast(msg,isErr){
   toast.innerHTML=(isErr?'':SVG_CHECK)+'<span>'+esc(msg)+'</span>';
   toast.style.borderColor=isErr?'#FCA5A5':'#00D28A';
   toast.classList.add('show');clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>toast.classList.remove('show'),2400);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),2300);
 }
 function copySync(text){
   let ok=false;
@@ -825,141 +740,139 @@ function copySync(text){
   document.body.removeChild(ta);
   return ok;
 }
-function fireRipple(btn,evt){
-  const r=btn.getBoundingClientRect();const s=document.createElement('span');s.className='ripple';
-  const size=Math.max(r.width,r.height);
-  const cx=(evt&&evt.clientX)?(evt.clientX-r.left):(r.width/2);const cy=(evt&&evt.clientY)?(evt.clientY-r.top):(r.height/2);
-  s.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(cx-size/2)+'px;top:'+(cy-size/2)+'px;';
-  btn.appendChild(s);setTimeout(()=>s.remove(),600);
-}
 function animateCopied(btn,lbl){
   if(!btn)return;if(!btn.dataset.origHtml)btn.dataset.origHtml=btn.innerHTML;
   btn.classList.add('is-copied');btn.innerHTML=SVG_CHECK+'<span>'+esc(lbl||'Copied!')+'</span>';
   clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove('is-copied');btn.innerHTML=btn.dataset.origHtml;},1900);
 }
-
-function renderRecent(){
-  const rb=document.getElementById('recent-bar');
-  if(!recent.length){rb.hidden=true;return;}
-  const prompts=getPrompts(market);
-  rb.hidden=false;
-  rb.innerHTML='<span>Recently used:</span>'+recent.slice(0,3).map(n=>{
-    const w=prompts.find(x=>x.num===n);
-    return '<button class="recent-pill" data-jump-p="'+n+'">Prompt 0'+n+(w?': '+esc(w.tag):'')+'</button>';
-  }).join('');
-  rb.querySelectorAll('[data-jump-p]').forEach(b=>b.addEventListener('click',()=>{
-    favOnly=false;document.getElementById('search').value='';
-    document.getElementById('filter-all').classList.add('active');
-    document.getElementById('filter-fav').classList.remove('active');
-    renderPrompts();
-    const el=document.getElementById('p-'+b.dataset.jumpP);
-    if(el)el.scrollIntoView({behavior:'smooth'});
-  }));
-}
+function goTab(tab){const b=document.querySelector('#tabs [data-tab="'+tab+'"]');if(b)b.click();}
 
 function renderPrompts(){
-  const prompts=getPrompts(market);
   const q=document.getElementById('search').value.trim().toLowerCase();
   document.getElementById('search-clear').hidden=!q;
   const list=document.getElementById('prompt-list');list.innerHTML='';
   let shown=0;
-  prompts.forEach(w=>{
-    if(favOnly&&!favorites.has(w.num))return;
-    const hay=(w.title+' '+w.tag+' '+w.useCase+' '+w.when+' '+w.workflow+' prompt '+w.num).toLowerCase();
+  PROMPTS.forEach(w=>{
+    if(activeCat==='fav'&&!favorites.has(w.num))return;
+    if(activeCat!=='all'&&activeCat!=='fav'&&w.tag!==activeCat)return;
+    const hay=(w.title+' '+w.tag+' '+w.useCase+' '+w.workflow+' prompt '+w.num).toLowerCase();
     if(q&&!hay.includes(q))return;
     shown++;
+    const isOpen=openCards.has(w.num)||Boolean(q);
     const mode=baMode[w.num]||'after';
     const activeTone=toneOf[w.num]||profile.tone||'Default (Built-In)';
     const pText=compiledPrompt(w);
     const encLen=encodeURIComponent(pText).length;
     const canPrefill=encLen<=1700;
+    const lb=lenBadgeInfo(encLen);
+    const sampleTxt=localize(w.sample||'',true);
     const builders=(w.fields||[]).map((f,fi)=>{
       const v=filled[fieldKey(w.num,f.token)]||profileVal(f.token)||'';
-      const cls=f.long?' class="full-row"':'';
-      return '<div'+cls+'><label for="f-'+w.num+'-'+fi+'">'+esc(f.label)+'</label>'+
-        (f.long
-          ?'<textarea rows="2" id="f-'+w.num+'-'+fi+'" data-wf="'+w.num+'" data-tok="'+esc(f.token)+'" placeholder="'+esc(f.example)+'">'+esc(v)+'</textarea>'
-          :'<input id="f-'+w.num+'-'+fi+'" data-wf="'+w.num+'" data-tok="'+esc(f.token)+'" value="'+esc(v)+'" placeholder="'+esc(f.example)+'">')+
+      const ph=fieldExample(f);
+      const isLong=Boolean(f.textarea)||(ph.length>46);
+      const cls=isLong?' class="full-row"':'';
+      return '<div'+cls+'><label for="f-'+w.num+'-'+fi+'">'+esc(localize(f.label,false))+'</label>'+
+        (isLong
+          ?'<textarea rows="2" id="f-'+w.num+'-'+fi+'" data-wf="'+w.num+'" data-tok="'+esc(f.token)+'" placeholder="'+esc(ph)+'">'+esc(v)+'</textarea>'
+          :'<input id="f-'+w.num+'-'+fi+'" data-wf="'+w.num+'" data-tok="'+esc(f.token)+'" value="'+esc(v)+'" placeholder="'+esc(ph)+'">')+
         '</div>';
     }).join('');
-    const card=document.createElement('section');card.className='card';card.id='p-'+w.num;
+    const card=document.createElement('section');
+    card.className='card'+(isOpen?' is-open':'');
+    card.id='p-'+w.num;
     card.innerHTML=
-      '<div class="pills">'+
-        '<span class="badge">PROMPT 0'+w.num+'</span>'+
-        '<span class="cat-pill">'+esc(w.tag)+'</span>'+
-        '<button class="star'+(favorites.has(w.num)?' on':'')+'" data-star="'+w.num+'" aria-label="Toggle favorite">'+SVG_STAR+'</button>'+
+      '<div class="card-head" data-toggle-card="'+w.num+'">'+
+        '<div class="card-head-left">'+
+          '<div class="pills">'+
+            '<span class="badge">PROMPT 0'+w.num+'</span>'+
+            '<span class="cat-pill">'+esc(w.tag)+'</span>'+
+            '<span class="cat-pill">'+esc(w.timeSaved)+'</span>'+
+          '</div>'+
+          '<h2>'+esc(localize(w.title,false))+'</h2>'+
+          '<p class="meta">'+esc(localize(w.useCase,false))+'</p>'+
+        '</div>'+
+        '<div class="card-head-actions">'+
+          '<button class="star'+(favorites.has(w.num)?' on':'')+'" data-star="'+w.num+'" aria-label="Toggle favorite">'+SVG_STAR+'</button>'+
+          '<button class="chev-btn" aria-label="'+(isOpen?'Collapse':'Expand')+'">'+SVG_CHEV+'</button>'+
+        '</div>'+
       '</div>'+
-      '<h2>'+esc(w.title)+'</h2>'+
-      '<div class="meta-strip">'+
-        '<div class="meta-tile"><span>When to Use</span><strong>'+esc(w.when)+'</strong></div>'+
-        '<div class="meta-tile"><span>Time Saved</span><strong>'+esc(w.timeSaved)+'</strong></div>'+
-        '<div class="meta-tile"><span>Compliance Gate</span><strong>'+esc(w.gate)+'</strong></div>'+
-      '</div>'+
-      '<p class="meta"><strong>Use it when:</strong> '+esc(w.useCase)+'</p>'+
-      '<div class="section-label">Voice / Tone</div>'+
-      '<div class="chips" style="margin-bottom:8px;">'+['Default (Built-In)','Direct','Warm','Concise','Luxury','Use My Voice DNA'].map(t=>
-        '<button class="chip'+(activeTone===t?' active':'')+'" data-tone="'+w.num+':'+t+'">'+t+'</button>'
-      ).join('')+'</div>'+
-      '<div class="ba"><button data-ba="before:'+w.num+'" class="'+(mode==='before'?'active':'')+'">Generic ChatGPT</button><button data-ba="after:'+w.num+'" class="'+(mode==='after'?'active':'')+'">AgentFlow Prompt</button></div>'+
-      (mode==='before'
-        ?'<div class="box bad"><div class="box-label">BAD PROMPT — AVOID</div><div class="mono">'+esc(w.bad)+'</div></div>'+
-         '<div class="box bad"><div class="box-label">GENERIC ROBOT OUTPUT (RISKS HIGHLIGHTED)</div><div class="mono">'+highlightBad(w.badOutput)+'</div></div>'+
-         '<div class="row"><button class="btn" data-ba="after:'+w.num+'">← Back to AgentFlow Prompt</button></div>'
-        :'<div class="section-label">Personalize Prompt (optional — live preview below)</div>'+
-         '<div class="builder">'+builders+'</div>'+
-         '<p class="device-note">Saved on this device only. Tap Fill Example to preview or Clear to reset.</p>'+
-         '<div class="box"><div class="box-label"><span>COPY-PASTE PROMPT</span><span class="len-badge '+(canPrefill?'ok-len':'over-len')+'" id="plen-'+w.num+'">'+(canPrefill?'Auto-fills ChatGPT ('+encLen+' / 1,700)':'Copy & Paste ('+encLen+' chars)')+'</span></div><div class="mono" id="prompt-'+w.num+'">'+richPrompt(w)+'</div></div>'+
-         '<div class="row">'+
-           '<button class="btn" data-copy="'+w.num+'">'+SVG_COPY+'<span>Copy Prompt</span></button>'+
-           '<button class="btn secondary" data-example="'+w.num+'">Fill Example</button>'+
-           '<button class="btn secondary" data-clear="'+w.num+'">Clear</button>'+
-         '</div>'+
-         '<div class="ai-grid">'+
-           '<button class="btn ghost-ai" data-open="chatgpt:'+w.num+'">'+SVG_EXT+'<span>ChatGPT</span></button>'+
-           '<button class="btn ghost-ai" data-open="claude:'+w.num+'">'+SVG_EXT+'<span>Claude</span></button>'+
-           '<button class="btn ghost-ai" data-open="gemini:'+w.num+'">'+SVG_EXT+'<span>Gemini</span></button>'+
-         '</div>'+
-         '<p class="helper-note">'+SVG_SHIELD+'<span>Prompt always auto-copies to clipboard — if ChatGPT, Claude, or Gemini opens blank, just press Ctrl+V (Paste).</span></p>'+
-         '<div class="box sample"><div class="box-label">SAMPLE OUTPUT</div><div class="mono">'+esc(w.sample)+'</div></div>'+
-         '<div class="row">'+
-           '<button class="btn secondary" data-sample="'+w.num+'">'+SVG_COPY+'<span>Copy Sample</span></button>'+
-           '<button class="btn secondary" data-sms="'+w.num+'">'+SVG_SMS+'<span>Send SMS</span></button>'+
-           '<button class="btn secondary" data-email="'+w.num+'">'+SVG_MAIL+'<span>Email</span></button>'+
-         '</div>'+
-         '<div class="protip"><div class="box-label">PRO TIP</div>'+esc(w.proTip)+'</div>'
-      );
+      (isOpen
+        ?'<div class="card-body">'+
+          '<div class="meta-strip">'+
+            '<div class="meta-tile"><span>When to Use</span><strong>'+esc(localize(w.when,false))+'</strong></div>'+
+            '<div class="meta-tile"><span>Time Saved</span><strong>'+esc(w.timeSaved)+'</strong></div>'+
+            '<div class="meta-tile"><span>Compliance Gate</span><strong>'+esc(localize(w.gate,false))+'</strong></div>'+
+          '</div>'+
+          '<div class="section-label">Voice / Tone</div>'+
+          '<div class="chips">'+['Default (Built-In)','Direct','Warm','Concise','Luxury'].map(t=>
+            '<button class="chip'+(activeTone===t?' active':'')+'" data-tone="'+w.num+':'+t+'">'+t+'</button>'
+          ).join('')+'</div>'+
+          '<div class="ba"><button data-ba="before:'+w.num+'" class="'+(mode==='before'?'active':'')+'">Generic ChatGPT</button><button data-ba="after:'+w.num+'" class="'+(mode==='after'?'active':'')+'">AgentFlow Prompt</button></div>'+
+          (mode==='before'
+            ?'<div class="box bad"><div class="box-label">BAD PROMPT — AVOID</div><div class="mono">'+esc(localize(w.bad,false))+'</div></div>'+
+             '<div class="box bad"><div class="box-label">GENERIC ROBOT OUTPUT (RISKS HIGHLIGHTED)</div><div class="mono">'+highlightBad(w.badOutput)+'</div></div>'+
+             '<div class="row"><button class="btn" data-ba="after:'+w.num+'">← Back to AgentFlow Prompt</button></div>'
+            :'<div class="section-label">Personalize Prompt (optional — live preview below)</div>'+
+             '<div class="builder">'+builders+'</div>'+
+             '<p class="device-note">Saved on this device only. Tap Fill Example to preview or Clear to reset.</p>'+
+             '<div class="box"><div class="box-label"><span>COPY-PASTE PROMPT</span><span class="len-badge '+lb.cls+'" id="plen-'+w.num+'">'+lb.text+'</span></div><div class="mono" id="prompt-'+w.num+'">'+richPrompt(w)+'</div></div>'+
+             '<div class="row">'+
+               '<button class="btn" data-copy="'+w.num+'">'+SVG_COPY+'<span>Copy Prompt</span></button>'+
+               '<button class="btn secondary" data-example="'+w.num+'">Fill Example</button>'+
+               '<button class="btn secondary" data-clear="'+w.num+'">Clear</button>'+
+             '</div>'+
+             '<div class="ai-grid">'+
+               '<button class="btn ghost-ai" data-open="chatgpt:'+w.num+'">'+SVG_EXT+'<span>'+(canPrefill?'Open in ChatGPT':'Copy &amp; Open ChatGPT')+'</span></button>'+
+               '<button class="btn ghost-ai" data-open="claude:'+w.num+'">'+SVG_EXT+'<span>'+(canPrefill?'Open in Claude':'Copy &amp; Open Claude')+'</span></button>'+
+               '<button class="btn ghost-ai" data-open="gemini:'+w.num+'">'+SVG_EXT+'<span>Copy &amp; Open Gemini</span></button>'+
+             '</div>'+
+             '<p class="helper-note">'+SVG_SHIELD+'<span>Prompt always auto-copies to clipboard — if ChatGPT, Claude, or Gemini opens blank, just press Ctrl+V (Paste).</span></p>'+
+             '<div class="box sample"><div class="box-label">SAMPLE OUTPUT</div><div class="mono">'+esc(sampleTxt)+'</div></div>'+
+             '<div class="row">'+
+               '<button class="btn secondary" data-sample="'+w.num+'">'+SVG_COPY+'<span>Copy Sample</span></button>'+
+               '<button class="btn" data-toscan="'+w.num+'">'+SVG_SHIELD+'<span>Check Tone</span></button>'+
+               (w.smsText?'<button class="btn secondary" data-sms="'+w.num+'">'+SVG_SMS+'<span>Send SMS</span></button>':'')+
+               '<button class="btn secondary" data-email="'+w.num+'">'+SVG_MAIL+'<span>Email</span></button>'+
+             '</div>'+
+             '<div class="protip"><div class="box-label">PRO TIP</div>'+esc(localize(w.proTip,false))+'</div>'
+          )+'</div>'
+        :'');
     list.appendChild(card);
   });
   if(!shown){
-    list.innerHTML='<div class="empty-state"><h3>No matching prompts</h3><p class="sub">Try another keyword or clear your filter.</p><button class="btn secondary" id="empty-reset">Show All 5 Prompts</button></div>';
+    list.innerHTML='<div class="empty-state"><h3>No matching prompts</h3><p class="sub">Try a different keyword or reset your filter.</p><button class="btn secondary" id="empty-reset">Show All 5 Prompts</button></div>';
     document.getElementById('empty-reset').addEventListener('click',()=>{
-      favOnly=false;document.getElementById('search').value='';
-      document.getElementById('filter-all').classList.add('active');
-      document.getElementById('filter-fav').classList.remove('active');
+      activeCat='all';document.getElementById('search').value='';
+      document.querySelectorAll('#cat-wrap [data-cat]').forEach(x=>x.classList.toggle('active',x.dataset.cat==='all'));
       renderPrompts();
     });
   }
-  renderRecent();
-  bindPromptEvents(prompts);
+  document.getElementById('toggle-all-btn').textContent=(openCards.size>=PROMPTS.length)?'Collapse All':'Expand All';
+  bindPromptEvents();
 }
 
-function bindPromptEvents(prompts){
+function bindPromptEvents(){
+  document.querySelectorAll('[data-toggle-card]').forEach(h=>h.addEventListener('click',e=>{
+    if(e.target.closest('[data-star]'))return;
+    const n=Number(h.dataset.toggleCard);
+    openCards.has(n)?openCards.delete(n):openCards.add(n);
+    renderPrompts();
+  }));
   document.querySelectorAll('[data-wf][data-tok]').forEach(inp=>inp.addEventListener('input',()=>{
     const num=Number(inp.dataset.wf);
     filled[fieldKey(num,inp.dataset.tok)]=inp.value;
-    store.set('afcs-filled',filled);
-    const w=prompts.find(x=>x.num===num);
+    store.set('af1-filled',filled);
+    const w=PROMPTS.find(x=>x.num===num);
     document.getElementById('prompt-'+num).innerHTML=richPrompt(w);
-    const encLen=encodeURIComponent(compiledPrompt(w)).length;
-    const badge=document.getElementById('plen-'+num);
-    badge.className='len-badge '+(encLen<=1700?'ok-len':'over-len');
-    badge.textContent=encLen<=1700?'Auto-fills ChatGPT ('+encLen+' / 1,700)':'Copy & Paste ('+encLen+' chars)';
+    const lb=lenBadgeInfo(encodeURIComponent(compiledPrompt(w)).length);
+    const pl=document.getElementById('plen-'+num);
+    if(pl){pl.className='len-badge '+lb.cls;pl.textContent=lb.text;}
   }));
-  document.querySelectorAll('[data-star]').forEach(b=>b.addEventListener('click',()=>{
-    const n=Number(b.dataset.star);
+  document.querySelectorAll('[data-star]').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();const n=Number(b.dataset.star);
     favorites.has(n)?favorites.delete(n):favorites.add(n);
-    store.set('afcs-favs',[...favorites]);
-    renderPrompts();showToast(favorites.has(n)?'Saved to Favorites!':'Removed from Favorites.');
+    store.set('af1-favs',[...favorites]);renderPrompts();
+    showToast(favorites.has(n)?'Saved to Favorites!':'Removed from Favorites.');
   }));
   document.querySelectorAll('[data-tone]').forEach(b=>b.addEventListener('click',()=>{
     const i=b.dataset.tone.indexOf(':');toneOf[b.dataset.tone.slice(0,i)]=b.dataset.tone.slice(i+1);
@@ -968,82 +881,85 @@ function bindPromptEvents(prompts){
   document.querySelectorAll('[data-ba]').forEach(b=>b.addEventListener('click',()=>{
     const [m,n]=b.dataset.ba.split(':');baMode[n]=m;renderPrompts();
   }));
-  document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',e=>{
-    fireRipple(b,e);const w=prompts.find(x=>x.num==b.dataset.example);
-    (w.fields||[]).forEach(f=>{filled[fieldKey(w.num,f.token)]=f.example;});
-    store.set('afcs-filled',filled);renderPrompts();showToast('Example filled — tap Copy Prompt!');
+  document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{
+    const w=PROMPTS.find(x=>x.num==b.dataset.example);
+    (w.fields||[]).forEach(f=>{filled[fieldKey(w.num,f.token)]=fieldExample(f);});
+    store.set('af1-filled',filled);renderPrompts();showToast('Example filled!');
   }));
-  document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',e=>{
-    fireRipple(b,e);const w=prompts.find(x=>x.num==b.dataset.clear);
+  document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>{
+    const w=PROMPTS.find(x=>x.num==b.dataset.clear);
     (w.fields||[]).forEach(f=>{delete filled[fieldKey(w.num,f.token)];});
-    store.set('afcs-filled',filled);renderPrompts();showToast('Prompt 0'+w.num+' fields cleared.');
+    store.set('af1-filled',filled);renderPrompts();showToast('Fields cleared.');
   }));
-  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>{
-    fireRipple(b,e);const w=prompts.find(x=>x.num==b.dataset.copy);
-    recent=[w.num,...recent.filter(n=>n!==w.num)].slice(0,5);store.set('afcs-recent',recent);
-    if(copySync(compiledPrompt(w))){animateCopied(b,'Copied!');showToast('Prompt copied to clipboard!');renderRecent();}
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+    const w=PROMPTS.find(x=>x.num==b.dataset.copy);
+    if(copySync(compiledPrompt(w))){animateCopied(b,'Copied!');showToast('Prompt copied!');}
   }));
-  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>{
-    fireRipple(b,e);const [where,num]=b.dataset.open.split(':');
-    const w=prompts.find(x=>x.num==num);const text=compiledPrompt(w);const enc=encodeURIComponent(text);
-    recent=[w.num,...recent.filter(n=>n!==w.num)].slice(0,5);store.set('afcs-recent',recent);
+  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{
+    const [where,num]=b.dataset.open.split(':');
+    const w=PROMPTS.find(x=>x.num==num);const text=compiledPrompt(w);const enc=encodeURIComponent(text);
     let url='',name='AI';
     if(where==='chatgpt'){name='ChatGPT';url=enc.length<=1700?'https://chatgpt.com/?q='+enc:'https://chatgpt.com/';}
     else if(where==='claude'){name='Claude';url=enc.length<=1700?'https://claude.ai/new?q='+enc:'https://claude.ai/new';}
     else{name='Gemini';url='https://gemini.google.com/app';}
     copySync(text);animateCopied(b,'Opening…');
-    showToast((where!=='gemini'&&enc.length<=1700)?'Opening '+name+' — if blank, press Ctrl+V (copied!)':'Copied! Press Ctrl+V (Paste) inside '+name);
-    renderRecent();
+    showToast((where!=='gemini'&&enc.length<=1700)?'Opening '+name+' (auto-filled)':'Copied! Paste inside '+name);
     try{const win=window.open(url,'_blank');if(!win){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();document.body.removeChild(a);}}
     catch(oe){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();document.body.removeChild(a);}
   }));
-  document.querySelectorAll('[data-sample]').forEach(b=>b.addEventListener('click',e=>{
-    fireRipple(b,e);const w=prompts.find(x=>x.num==b.dataset.sample);
-    if(copySync(w.sample)){animateCopied(b,'Copied!');showToast('Sample copied!');}
+  document.querySelectorAll('[data-sample]').forEach(b=>b.addEventListener('click',()=>{
+    const w=PROMPTS.find(x=>x.num==b.dataset.sample);
+    if(copySync(localize(w.sample,true))){animateCopied(b,'Copied!');showToast('Sample copied!');}
   }));
-  document.querySelectorAll('[data-sms]').forEach(b=>b.addEventListener('click',e=>{
-    fireRipple(b,e);const w=prompts.find(x=>x.num==b.dataset.sms);const txt=w.smsText||w.sample;
-    copySync(txt);animateCopied(b,'Opening SMS…');showToast('Opening SMS — text also copied!');
+  document.querySelectorAll('[data-toscan]').forEach(b=>b.addEventListener('click',()=>{
+    const w=PROMPTS.find(x=>x.num==b.dataset.toscan);
+    document.getElementById('scan-text').value=localize(w.sample,true).replace(/^"|"$/g,'');
+    goTab('scanner');runScan();showToast('Loaded into Tone Check!');
+  }));
+  document.querySelectorAll('[data-sms]').forEach(b=>b.addEventListener('click',()=>{
+    const w=PROMPTS.find(x=>x.num==b.dataset.sms);const txt=localize(w.smsText||w.sample,true).replace(/^"|"$/g,'');
+    copySync(txt);animateCopied(b,'Opening SMS…');showToast('Opening SMS (text copied)');
     const a=document.createElement('a');a.href='sms:?body='+encodeURIComponent(txt);a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
   }));
-  document.querySelectorAll('[data-email]').forEach(b=>b.addEventListener('click',e=>{
-    fireRipple(b,e);const w=prompts.find(x=>x.num==b.dataset.email);const txt=w.sample;
-    copySync(txt);animateCopied(b,'Opening Email…');showToast('Opening Email — draft also copied!');
-    const a=document.createElement('a');a.href='mailto:?subject='+encodeURIComponent(w.emailSubject||w.title)+'&body='+encodeURIComponent(txt);a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  document.querySelectorAll('[data-email]').forEach(b=>b.addEventListener('click',()=>{
+    const w=PROMPTS.find(x=>x.num==b.dataset.email);const txt=localize(w.sample,true).replace(/^"|"$/g,'');
+    copySync(txt);animateCopied(b,'Opening Email…');showToast('Opening Email (draft copied)');
+    const a=document.createElement('a');a.href='mailto:?subject='+encodeURIComponent(localize(w.emailSubject||w.title,false))+'&body='+encodeURIComponent(txt);a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
   }));
 }
 
-// Safe Check — Localized Mini Scanner + 6-Item Checklist
+// Tone & Compliance Studio (Radial Gauge + 4 Metrics + 2 Presets + Fix All)
+const DEMO_DRAFTS={
+  listing:'Nestled in a safe neighborhood, this stunning dream home boasts a master bedroom perfect for a young family near great schools — must see!!',
+  followup:'Hi!! Just checking in!! Did you love the house?? Every agent charges the standard rate and this home is guaranteed to go fast!!'
+};
 let activeSwaps=[];
-function buildPresets(){
-  const sel=document.getElementById('preset');sel.innerHTML='';
-  (MKT[market].presets||MKT.US.presets).forEach(([lbl,val])=>{
-    const o=document.createElement('option');o.value=val;o.textContent=lbl;sel.appendChild(o);
-  });
-  if(profile.cap&&[...sel.options].some(o=>o.value===String(profile.cap)))sel.value=String(profile.cap);
-}
 function runScan(){
   const text=document.getElementById('scan-text').value;
-  const cap=Number(document.getElementById('preset').value||800);
-  const n=text.length,over=n>cap,pct=Math.min(100,Math.round((n/cap)*100));
-  document.getElementById('counter').innerHTML=
-    '<span style="color:'+(over?'var(--danger)':pct>=90?'var(--warn)':'var(--success)')+'">'+
-    n+' / '+cap+' characters'+(over?' — '+(n-cap)+' over limit':' — '+(cap-n)+' left')+'</span>'+
-    (market==='UK'&&cap===300&&n>187?' <span style="color:var(--warn)">⚠ past 187-char truncation</span>':'');
-  const cf=document.getElementById('char-fill');
-  cf.style.width=pct+'%';cf.style.background=over?'var(--danger)':pct>=90?'var(--warn)':'var(--cta)';
-  if(!text){document.getElementById('scan-results').innerHTML='';return;}
+  const words=text.trim()?text.trim().split(/\s+/).length:0;
+  const secs=Math.max(0,Math.round(words/3.2));
+  document.getElementById('scan-counter').textContent=words+' words • '+text.length+' characters • ~'+secs+' sec read';
+  const ring=document.getElementById('score-ring'),sNum=document.getElementById('score-num'),sBadge=document.getElementById('score-badge');
+  const mComp=document.getElementById('m-comp'),mCl=document.getElementById('m-cliche'),mLen=document.getElementById('m-len'),mTone=document.getElementById('m-tone');
+  const C=226.19;mLen.textContent=words+' words';
+  if(!text.trim()){
+    sNum.textContent='--';sNum.style.color='var(--brand)';
+    ring.style.strokeDashoffset=String(C);ring.style.stroke='var(--cta)';
+    sBadge.textContent='Waiting for draft';sBadge.style.color='var(--secondary)';sBadge.style.background='var(--card)';
+    mComp.textContent='0 flags';mCl.textContent='0 found';mTone.textContent='—';
+    document.getElementById('scan-results').innerHTML='';return;
+  }
   const low=text.toLowerCase();
-  const rules=MKT[market].flags||MKT.US.flags;
+  const rules=LOC[market].flags||LOC.US.flags;
   let flags=0,cliches=0,cards='',hl=esc(text);activeSwaps=[];
   rules.forEach(([term,swap])=>{
     if(low.includes(term)){
       flags++;const idx=activeSwaps.length;activeSwaps.push([term,swap,false]);
-      cards+='<div class="flag"><span>⚠ <strong>"'+esc(term)+'"</strong> → '+esc(swap)+'</span><button class="swap-btn" data-swap="'+idx+'">1-Tap Swap</button></div>';
+      cards+='<div class="flag"><span><strong>"'+esc(term)+'"</strong> → '+esc(swap)+'</span><button class="swap-btn" data-swap="'+idx+'">1-Tap Swap</button></div>';
       hl=hl.replace(new RegExp('('+escapeRe(esc(term))+')','ig'),'<mark class="fh">$1</mark>');
     }
   });
-  ['nestled','boasts','stunning','breathtaking','must see','dream home'].forEach(c=>{
+  ['nestled','boasts','stunning','breathtaking','must see','dream home','just checking in'].forEach(c=>{
     if(low.includes(c)){
       cliches++;const idx=activeSwaps.length;activeSwaps.push([c,'',true]);
       cards+='<div class="flag warn-flag"><span>AI cliché: <strong>"'+esc(c)+'"</strong> — cut or replace with a fact.</span><button class="swap-btn" data-swap="'+idx+'">Remove</button></div>';
@@ -1052,18 +968,22 @@ function runScan(){
   });
   if(text.includes('!!')){
     cliches++;const idx=activeSwaps.length;activeSwaps.push(['!!','.',true]);
-    cards+='<div class="flag warn-flag"><span>AI cliché: stacked <strong>"!!"</strong></span><button class="swap-btn" data-swap="'+idx+'">Fix to "."</button></div>';
+    cards+='<div class="flag warn-flag"><span>Stacked exclamation marks <strong>"!!"</strong></span><button class="swap-btn" data-swap="'+idx+'">Fix to "."</button></div>';
     hl=hl.replace(/!{2,}/g,'<mark class="cl">$&</mark>');
   }
   const score=Math.max(0,100-flags*18-cliches*9);
   const sColor=score>=85?'var(--success)':score>=60?'var(--warn)':'var(--danger)';
+  const sBg=score>=85?'var(--success-bg)':score>=60?'var(--warn-bg)':'var(--danger-bg)';
+  sNum.textContent=String(score);sNum.style.color=sColor;
+  ring.style.strokeDashoffset=String(C-(C*(score/100)));ring.style.stroke=sColor;
+  sBadge.textContent=score>=85?'Ready to Publish':score>=60?'Needs Polish':'High Risk';
+  sBadge.style.color=sColor;sBadge.style.background=sBg;
+  mComp.textContent=flags+' flag'+(flags===1?'':'s');mComp.style.color=flags?'var(--danger)':'var(--success)';
+  mCl.textContent=cliches+' found';mCl.style.color=cliches?'var(--warn)':'var(--success)';
+  mTone.textContent=score>=85?'Calm & Human':score>=60?'Slightly Pushy':'Robotic / Risky';
   document.getElementById('scan-results').innerHTML=
-    '<div class="panel" style="margin-bottom:12px;"><div class="score-card"><div class="score" style="color:'+sColor+'">'+score+'</div>'+
-    '<div style="flex:1;"><strong style="font-size:14px;">Human Tone Score (0–100)</strong><br>'+
-    '<span style="font-size:12.5px;color:var(--secondary);">'+flags+' compliance flag(s) • '+cliches+' AI cliché(s)</span>'+
-    '<div class="score-bar"><div style="width:'+score+'%;background:'+sColor+';"></div></div></div></div></div>'+
     '<div class="section-label">Highlighted Preview</div><div class="hl-preview">'+hl+'</div>'+
-    (cards?(cards+'<div class="row" style="margin-top:10px;"><button class="btn" id="scan-fixall-bottom">'+SVG_CHECK+'<span>Fix All ('+(flags+cliches)+' issues) &amp; Copy Clean Draft</span></button></div>'):'<div class="ok">✓ Clean scan — zero flags found. Educational aid only — confirm with your '+esc(MKT[market].broker)+' before publishing.</div>');
+    (cards?(cards+'<div class="row" style="margin-top:10px;"><button class="btn" id="scan-fixall-bottom">'+SVG_CHECK+'<span>Fix All ('+(flags+cliches)+' issues) &amp; Copy Clean Draft</span></button></div>'):'<div class="ok">Clean scan — zero flags found. Drafting aid only — confirm with your broker before publishing.</div><div class="row"><button class="btn secondary" id="scan-copy-clean">'+SVG_COPY+'<span>Copy Clean Draft</span></button></div>');
   document.querySelectorAll('[data-swap]').forEach(b=>b.addEventListener('click',()=>{
     const [term,swap,isCl]=activeSwaps[Number(b.dataset.swap)];
     const ta=document.getElementById('scan-text');
@@ -1072,143 +992,168 @@ function runScan(){
     else ta.value=ta.value.replace(new RegExp(escapeRe(term),'ig'),swap);
     runScan();showToast('Swapped "'+term+'"!');
   }));
-  const fb=document.getElementById('scan-fixall-bottom');
-  if(fb)fb.addEventListener('click',e=>fixAllDraft(fb,e));
+  const fb=document.getElementById('scan-fixall-bottom');if(fb)fb.addEventListener('click',()=>fixAllDraft(fb));
+  const cc=document.getElementById('scan-copy-clean');if(cc)cc.addEventListener('click',()=>{if(copySync(text)){animateCopied(cc,'Copied!');showToast('Clean draft copied!');}});
 }
-function renderSafeChecklist(){
-  const L=MKT[market];
-  document.getElementById('safe-heading').textContent='Safe Check — '+L.ruleName+' Scanner & Checklist';
-  document.getElementById('scanner-title').textContent='Mini '+L.ruleName+' & AI Cliché Scanner';
-  document.getElementById('chk-title').textContent='60-Second '+L.ruleName+' Pre-Publish Checklist';
-  const cl=document.getElementById('chk-list');
-  cl.innerHTML=L.checklist.map((item,i)=>
-    '<label class="check"><input type="checkbox" class="safe-chk" data-ci="'+i+'" '+(safeChecks[i]?'checked':'')+'><span>'+esc(item)+'</span></label>'
-  ).join('');
-  const update=()=>{
-    const done=safeChecks.filter(Boolean).length;
-    const pct=Math.round((done/6)*100);
-    document.getElementById('chk-count').textContent=done+' of 6 checked • '+pct+'%';
-    document.getElementById('chk-bar').style.width=pct+'%';
-    document.getElementById('chk-ok').hidden=done<6;
-  };
-  cl.querySelectorAll('.safe-chk').forEach(c=>c.addEventListener('change',()=>{
-    safeChecks[Number(c.dataset.ci)]=c.checked;store.set('afcs-checks',safeChecks);update();
-  }));
-  update();
-}
-document.getElementById('scan-text').addEventListener('input',runScan);
-document.getElementById('preset').addEventListener('change',runScan);
-document.getElementById('scan-clear-btn').addEventListener('click',()=>{document.getElementById('scan-text').value='';runScan();});
-function fixAllDraft(btn,evt){
+function fixAllDraft(btn){
   const ta=document.getElementById('scan-text');
-  if(!ta.value.trim()){showToast('Paste a draft or tap Load Flawed Demo first.',true);return;}
-  if(btn)fireRipple(btn,evt);
+  if(!ta.value.trim()){showToast('Paste a draft or pick a test draft first.',true);return;}
   let v=ta.value;
-  (MKT[market].flags||MKT.US.flags).forEach(([term,swap])=>{
-    v=v.replace(new RegExp(escapeRe(term),'ig'),swap);
-  });
-  ['nestled','boasts','stunning','breathtaking','must see','dream home'].forEach(c=>{
+  (LOC[market].flags||LOC.US.flags).forEach(([term,swap])=>{v=v.replace(new RegExp(escapeRe(term),'ig'),swap);});
+  ['nestled','boasts','stunning','breathtaking','must see','dream home','just checking in'].forEach(c=>{
     v=v.replace(new RegExp('\\b'+escapeRe(c)+'\\b\\s*','ig'),'');
   });
-  v=v.replace(/!{2,}/g,'.').replace(/  +/g,' ').trim();
-  ta.value=v;
-  copySync(v);
-  runScan();
+  v=cleanPunct(v.replace(/!{2,}/g,'.').replace(/  +/g,' ').trim());
+  ta.value=v;copySync(v);runScan();
   if(btn&&document.body.contains(btn))animateCopied(btn,'Fixed & Copied!');
   showToast('All issues fixed & clean draft copied!');
 }
-document.getElementById('scan-fixall-top').addEventListener('click',e=>fixAllDraft(e.currentTarget,e));
-document.getElementById('demo-btn').addEventListener('click',()=>{
-  document.getElementById('scan-text').value=MKT[market].p4Draft;
-  runScan();showToast('Flawed '+market+' demo loaded — try 1-Tap Swap!');
+document.getElementById('scan-text').addEventListener('input',runScan);
+document.getElementById('scan-fixall-top').addEventListener('click',e=>fixAllDraft(e.currentTarget));
+document.getElementById('scan-clear-btn').addEventListener('click',()=>{document.getElementById('scan-text').value='';runScan();});
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('scan-text').value=DEMO_DRAFTS[b.dataset.demo]||DEMO_DRAFTS.listing;
+  runScan();showToast('Demo loaded — tap Fix All & Copy!');
+}));
+
+// 60-Second Pre-Publish Checklist + Timer
+const CHK_ITEMS=[
+  'Described physical property features only (zero ideal-buyer or demographic phrasing)',
+  'Removed neighborhood character & school quality claims ("safe", "great schools")',
+  'Verified every number, year, and distance directly — zero AI-invented facts',
+  'Stripped AI clichés ("nestled", "boasts", "stunning", "dream home", "!!")',
+  'Kept phone numbers, URLs, and compensation terms out of MLS / portal public remarks',
+  'Disclosed any virtually staged or AI-edited listing photos per local rules'
+];
+let chkState=store.get('af1-chk',[false,false,false,false,false,false]);
+if(!Array.isArray(chkState)||chkState.length!==6)chkState=[false,false,false,false,false,false];
+let cTotal=60,cSec=60,cInt=null;
+function renderChkTimer(){
+  const m=Math.floor(cSec/60),s=cSec%60;
+  document.getElementById('chk-timer-display').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  document.getElementById('chk-timer-bar').style.width=Math.max(0,Math.round((cSec/cTotal)*100))+'%';
+}
+document.querySelectorAll('#chk-presets [data-csec]').forEach(b=>b.addEventListener('click',()=>{
+  clearInterval(cInt);cInt=null;cTotal=Number(b.dataset.csec);cSec=cTotal;
+  document.querySelectorAll('#chk-presets [data-csec]').forEach(x=>x.classList.toggle('active',x===b));
+  document.getElementById('chk-timer-toggle').textContent='Start Timer';renderChkTimer();
+}));
+document.getElementById('chk-timer-toggle').addEventListener('click',()=>{
+  const btn=document.getElementById('chk-timer-toggle');
+  if(cInt){clearInterval(cInt);cInt=null;btn.textContent='Resume Timer';}
+  else{
+    if(cSec<=0)cSec=cTotal;btn.textContent='Pause Timer';
+    cInt=setInterval(()=>{cSec--;renderChkTimer();if(cSec<=0){clearInterval(cInt);cInt=null;btn.textContent='Start Timer';showToast('60-second check complete!');}},1000);
+  }
 });
+document.getElementById('chk-timer-reset').addEventListener('click',()=>{
+  clearInterval(cInt);cInt=null;cSec=cTotal;renderChkTimer();document.getElementById('chk-timer-toggle').textContent='Start Timer';
+});
+function renderChecklist(){
+  const done=chkState.filter(Boolean).length,pct=Math.round((done/6)*100);
+  document.getElementById('chk-count').textContent=done+' of 6 checked • '+pct+'%';
+  document.getElementById('chk-badge').textContent=done+' of 6 checked';
+  document.getElementById('chk-bar').style.width=pct+'%';
+  document.getElementById('chk-ok').hidden=done<6;
+  document.getElementById('chk-list').innerHTML=CHK_ITEMS.map((txt,i)=>
+    '<label class="check"><input type="checkbox" data-chk="'+i+'" '+(chkState[i]?'checked':'')+'><span>'+esc(localize(txt,false))+'</span></label>'
+  ).join('');
+  document.querySelectorAll('[data-chk]').forEach(c=>c.addEventListener('change',()=>{
+    chkState[Number(c.dataset.chk)]=c.checked;store.set('af1-chk',chkState);renderChecklist();
+  }));
+}
 document.getElementById('chk-reset').addEventListener('click',()=>{
-  safeChecks=[false,false,false,false,false,false];store.set('afcs-checks',safeChecks);renderSafeChecklist();showToast('Checklist reset!');
+  chkState=[false,false,false,false,false,false];store.set('af1-chk',chkState);renderChecklist();showToast('Checklist reset!');
 });
 
-// Tabs, Search, Favorites
+// Navigation, Categories, Expand/Collapse All, Search
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
   document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
   window.scrollTo({top:0});
 }));
+document.querySelectorAll('#cat-wrap [data-cat]').forEach(b=>b.addEventListener('click',()=>{
+  activeCat=b.dataset.cat;
+  document.querySelectorAll('#cat-wrap [data-cat]').forEach(x=>x.classList.toggle('active',x===b));
+  renderPrompts();
+}));
+document.getElementById('toggle-all-btn').addEventListener('click',()=>{
+  if(openCards.size>=PROMPTS.length)openCards=new Set();
+  else openCards=new Set(PROMPTS.map(w=>w.num));
+  renderPrompts();
+});
 document.getElementById('search').addEventListener('input',renderPrompts);
 document.getElementById('search-clear').addEventListener('click',()=>{document.getElementById('search').value='';renderPrompts();});
-document.getElementById('filter-all').addEventListener('click',e=>{
-  favOnly=false;e.target.classList.add('active');document.getElementById('filter-fav').classList.remove('active');renderPrompts();
-});
-document.getElementById('filter-fav').addEventListener('click',e=>{
-  favOnly=true;e.target.classList.add('active');document.getElementById('filter-all').classList.remove('active');renderPrompts();
-});
 
-// Market + Theme
+// Market & Theme
 function setMarket(m){
-  market=normMkt(m);profile.market=market;store.set('afcs-profile',profile);
+  market=normMkt(m);profile.market=market;store.set('af1-profile',profile);
   document.querySelectorAll('#market-seg button').forEach(b=>b.classList.toggle('active',b.dataset.market===market));
   document.getElementById('pf-market').value=market;
-  document.getElementById('privacy-banner').textContent=MKT[market].privacy;
-  document.getElementById('lbl-brokerage').textContent=MKT[market].brokerage.charAt(0).toUpperCase()+MKT[market].brokerage.slice(1);
-  buildPresets();renderSafeChecklist();runScan();renderPrompts();
+  document.getElementById('privacy-banner').textContent=LOC[market].privacy;
+  document.getElementById('lbl-brokerage').textContent=LOC[market].brokerage.charAt(0).toUpperCase()+LOC[market].brokerage.slice(1);
+  renderPrompts();renderChecklist();runScan();
 }
 document.querySelectorAll('#market-seg button').forEach(b=>b.addEventListener('click',()=>setMarket(b.dataset.market)));
 const themeBtn=document.getElementById('theme-btn');
-function setTheme(t){document.documentElement.dataset.theme=t;store.set('afcs-theme',t);themeBtn.innerHTML=(t==='dark'?SVG_SUN+'<span>Light</span>':SVG_MOON+'<span>Dark</span>');}
+function setTheme(t){document.documentElement.dataset.theme=t;store.set('af1-theme',t);themeBtn.innerHTML=(t==='dark'?SVG_SUN+'<span>Light</span>':SVG_MOON+'<span>Dark</span>');}
 themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
-setTheme(store.get('afcs-theme','light'));
+setTheme(store.get('af1-theme','light'));
 
-// Profile + DNA Counter + Export/Import
+// Profile Studio
+document.getElementById('profile-toggle-head').addEventListener('click',()=>{
+  profileOpen=!profileOpen;
+  document.getElementById('profile-body').hidden=!profileOpen;
+  document.getElementById('profile-toggle-btn').textContent=profileOpen?'Close':'Open';
+});
 const pf={
   name:document.getElementById('pf-name'),brokerage:document.getElementById('pf-brokerage'),
   city:document.getElementById('pf-city'),license:document.getElementById('pf-license'),
-  cap:document.getElementById('pf-cap'),voiceDNA:document.getElementById('pf-voicedna'),
   tone:document.getElementById('pf-tone')
 };
-function updateDnaCount(){
-  const txt=String(pf.voiceDNA.value||'').trim();
-  const w=txt?txt.split(/\s+/).length:0;
-  document.getElementById('dna-count').textContent=w+' words / 150 recommended';
+function updateProfileMeta(){
+  const filledFields=[pf.name.value,pf.brokerage.value,pf.city.value,pf.license.value].filter(x=>String(x||'').trim().length>0).length;
+  const pct=Math.round((filledFields/4)*100);
+  document.getElementById('pf-pct-pill').textContent='Profile '+pct+'% complete';
+  document.getElementById('pf-bar').style.width=pct+'%';
 }
 function loadProfile(){
   pf.name.value=profile.name||'';pf.brokerage.value=profile.brokerage||'';
   pf.city.value=profile.city||'';pf.license.value=profile.license||'';
-  pf.cap.value=profile.cap||'800';pf.voiceDNA.value=profile.voiceDNA||'';
   pf.tone.value=profile.tone||'Default (Built-In)';
-  updateDnaCount();
+  updateProfileMeta();
 }
 function persistProfile(){
   profile.name=pf.name.value;profile.brokerage=pf.brokerage.value;
   profile.city=pf.city.value;profile.license=pf.license.value;
-  profile.cap=pf.cap.value||'800';profile.voiceDNA=pf.voiceDNA.value;
   profile.tone=pf.tone.value;
-  store.set('afcs-profile',profile);
-  updateDnaCount();buildPresets();renderPrompts();
+  store.set('af1-profile',profile);updateProfileMeta();renderPrompts();
 }
-[pf.name,pf.brokerage,pf.city,pf.license,pf.cap,pf.voiceDNA].forEach(el=>el.addEventListener('input',persistProfile));
+[pf.name,pf.brokerage,pf.city,pf.license].forEach(el=>el.addEventListener('input',persistProfile));
 pf.tone.addEventListener('change',persistProfile);
 document.getElementById('pf-market').addEventListener('change',e=>setMarket(e.target.value));
 document.getElementById('save-profile-btn').addEventListener('click',e=>{
-  fireRipple(e.currentTarget,e);persistProfile();animateCopied(e.currentTarget,'Saved!');
-  showToast('Profile saved on this device!');
+  persistProfile();animateCopied(e.currentTarget,'Saved!');showToast('Profile saved on this device!');
 });
-document.getElementById('backup-btn').addEventListener('click',e=>{
-  fireRipple(e.currentTarget,e);
+document.getElementById('backup-btn').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify({profile,favorites:[...favorites],filled},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='agentflow-cheatsheet-profile.json';a.click();URL.revokeObjectURL(a.href);
-  showToast('Profile JSON exported!');
+  showToast('Backup JSON exported!');
 });
 document.getElementById('restore-btn').addEventListener('click',()=>document.getElementById('restore-file').click());
 document.getElementById('restore-file').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   f.text().then(t=>{try{
     const d=JSON.parse(t);
-    if(d.profile&&typeof d.profile==='object'){profile=Object.assign(profile,d.profile);store.set('afcs-profile',profile);loadProfile();}
-    if(Array.isArray(d.favorites)){favorites=new Set(d.favorites);store.set('afcs-favs',[...favorites]);}
-    if(d.filled&&typeof d.filled==='object'){filled=d.filled;store.set('afcs-filled',filled);}
+    if(d.profile&&typeof d.profile==='object'){profile=Object.assign(profile,d.profile);store.set('af1-profile',profile);loadProfile();}
+    if(Array.isArray(d.favorites)){favorites=new Set(d.favorites);store.set('af1-favs',[...favorites]);}
+    if(d.filled&&typeof d.filled==='object'){filled=d.filled;store.set('af1-filled',filled);}
     setMarket(profile.market||'US');showToast('Profile restored!');
   }catch(err){showToast('Invalid JSON backup file.',true);}});
 });
 
+renderChkTimer();
 loadProfile();
 setMarket(market);
 
