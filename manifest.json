@@ -1,0 +1,35 @@
+{
+  "name": "AgentFlow AI \u2014 5-Prompt Cheat Sheet",
+  "short_name": "AgentFlow AI",
+  "description": "Free 5-Prompt Compliance-Safe Real Estate AI Cheat Sheet & Pre-Publish Scanner (US, UK, CA, AU).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E3A8A",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
