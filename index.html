@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The 5-Prompt Compliance-Safe AI Cheat Sheet — AgentFlow AI">
 <meta property="og:description" content="Copy, personalize, and launch 5 compliance-safe real estate AI prompts + live Fair Housing, DMCC, RECO & ACL pre-publish scanner. Free — no login needed.">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="The 5-Prompt Compliance-Safe AI Cheat Sheet — AgentFlow AI">
 <meta name="twitter:description" content="5 compliance-safe AI prompts + live tone & compliance scanner for solo real estate agents (US, UK, CA, AU).">
 <meta name="theme-color" id="meta-theme-color" content="#F8FAFC">
@@ -16,11 +16,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AgentFlow Cheat Sheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A8A'/%3E%3Cpath d='M32 12 L50 50 L41 50 L32 28 L23 50 L14 50 Z' fill='%23FFFFFF'/%3E%3Cpath d='M14 44 Q32 56 50 40 L50 47 Q32 62 14 51 Z' fill='%2300D28A'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A8A'/%3E%3Cpath d='M32 12 L50 50 L41 50 L32 28 L23 50 L14 50 Z' fill='%23FFFFFF'/%3E%3Cpath d='M14 44 Q32 56 50 40 L50 47 Q32 62 14 51 Z' fill='%2300D28A'/%3E%3C/svg%3E">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
-<title>The 5-Prompt Compliance-Safe AI Cheat Sheet — AgentFlow AI</title>
+<title>The 5-Prompt Compliance-Safe AI Cheat Sheet v1.2 — AgentFlow AI</title>
 <style>
 :root{
   --canvas:#F8FAFC;--card:#FFFFFF;--elev:#F1F5F9;--text:#0F172A;--secondary:#475569;
@@ -146,9 +148,22 @@ html[data-theme="dark"] .chip.active{color:#0B0F17;}
 .pills{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;}
 .badge{background:var(--cta);color:var(--cta-text);font-weight:800;font-size:10.5px;letter-spacing:1.1px;padding:4px 10px;border-radius:999px;}
 .cat-pill{background:var(--elev);color:var(--brand);font-weight:700;font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--hairline);}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;cursor:pointer;}
+.card-head-left{flex:1;min-width:0;}
+.card-head-left h2{margin-bottom:5px;}
+.card-head-left .meta{margin-bottom:0;}
+.card-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.chev-btn{
+  background:var(--elev);border:1px solid var(--hairline);color:var(--brand);
+  border-radius:999px;min-width:42px;min-height:42px;display:inline-flex;
+  align-items:center;justify-content:center;flex-shrink:0;transition:background .18s,border-color .18s;
+}
+.chev-btn svg{width:18px;height:18px;transition:transform .22s ease;}
+.card.is-open .chev-btn svg{transform:rotate(180deg);}
+.card-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline);}
 .star{
-  margin-left:auto;background:var(--elev);border:1px solid var(--hairline);border-radius:999px;
-  color:var(--muted);min-width:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--elev);border:1px solid var(--hairline);border-radius:999px;
+  color:var(--muted);min-width:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
 }
 .star.on{color:#D97706;background:#FFFBEB;border-color:#F59E0B;}
 html[data-theme="dark"] .star.on{color:#FCD34D;background:#291D0A;border-color:#F59E0B;}
@@ -251,7 +266,7 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
 .toast.show{opacity:1;transform:translate(-50%,0) scale(1);}
 .footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:18px;padding:0 8px 8px;}
 
-@media(hover:hover){.btn:hover,.chip:hover,.recent-pill:hover{filter:brightness(1.05);}}
+@media(hover:hover){.btn:hover,.chip:hover,.recent-pill:hover,.chev-btn:hover{filter:brightness(1.05);}.card-head:hover .chev-btn{border-color:var(--brand);}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 @media(max-width:640px){
   .builder,.profile-grid{grid-template-columns:1fr;}
@@ -267,6 +282,100 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
   .header-controls{width:100%;justify-content:space-between;}
   .seg{flex:1;width:auto;max-width:220px;}
 }
+
+/* PWA Install & Offline Save UI */
+.hdr-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.icon-btn{
+  background:var(--card);border:1px solid var(--input-border);color:var(--brand);
+  border-radius:999px;min-width:40px;min-height:40px;padding:0 11px;
+  font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  flex-shrink:0;white-space:nowrap;
+}
+.icon-btn svg{width:15px;height:15px;flex-shrink:0;}
+.icon-btn.ready{background:var(--cta);color:var(--cta-text);border-color:var(--cta);}
+.icon-btn.is-done{color:var(--success);border-color:var(--success);background:var(--success-bg);}
+.install-bar{
+  background:var(--card);border:1.5px solid rgba(0,210,138,.55);border-radius:14px;
+  padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+}
+.install-bar-info{display:flex;align-items:center;gap:10px;flex:1;min-width:210px;}
+.install-bar-info svg{width:34px;height:34px;border-radius:9px;flex-shrink:0;}
+.install-bar-info strong{display:block;font-size:13.5px;color:var(--text);line-height:1.25;}
+.install-bar-info span{display:block;font-size:12px;color:var(--secondary);line-height:1.35;}
+.install-bar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.install-bar-actions .btn{min-height:38px;padding:7px 12px;font-size:12.5px;}
+.ib-close{
+  background:transparent;border:0;color:var(--muted);min-width:32px;min-height:34px;
+  font-size:19px;line-height:1;border-radius:999px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+}
+.install-status{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+  padding:5px 10px;border-radius:999px;background:var(--elev);color:var(--brand);margin-bottom:10px;
+}
+.install-status.ok-st{background:var(--success-bg);color:var(--success);}
+.install-status.warn-st{background:var(--warn-bg);color:var(--warn);}
+.pin-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+.pin-step{background:var(--elev);border:1px solid var(--hairline);border-radius:12px;padding:12px;}
+.pin-num{display:inline-flex;width:24px;height:24px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-bottom:6px;}
+html[data-theme="dark"] .pin-num{color:#0B0F17;}
+.pin-step strong{display:block;font-size:13px;margin-bottom:3px;}
+.pin-step p{font-size:12px;color:var(--secondary);line-height:1.45;}
+
+/* Install Modal */
+.af-modal-bg{
+  position:fixed;inset:0;z-index:120;background:rgba(11,15,23,.68);backdrop-filter:blur(4px);
+  display:flex;align-items:flex-end;justify-content:center;padding:12px;
+}
+@media(min-width:640px){.af-modal-bg{align-items:center;}}
+.af-modal{
+  background:var(--card);color:var(--text);border:1px solid var(--hairline);border-radius:18px;
+  width:100%;max-width:460px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);
+  max-height:90vh;overflow-y:auto;
+}
+.af-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.af-modal-head-l{display:flex;align-items:center;gap:10px;}
+.af-modal-head-l svg{width:38px;height:38px;border-radius:10px;flex-shrink:0;}
+.af-modal-head h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;color:var(--brand);margin:0;line-height:1.2;}
+.af-modal-head span{font-size:12px;color:var(--secondary);display:block;}
+.af-mclose{
+  background:var(--elev);border:1px solid var(--hairline);color:var(--text);
+  border-radius:999px;min-width:38px;min-height:38px;font-size:20px;line-height:1;
+}
+.af-warn-box{
+  background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);
+  border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:12px;line-height:1.45;
+}
+.af-ok-box{
+  background:var(--success-bg);color:var(--success);border-left:4px solid var(--success);
+  border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700;margin-bottom:12px;line-height:1.45;
+}
+.af-step-list{display:grid;gap:8px;margin:10px 0 14px;}
+.af-step{
+  display:flex;align-items:flex-start;gap:10px;background:var(--elev);
+  border:1px solid var(--hairline);border-radius:11px;padding:10px 12px;font-size:13px;line-height:1.4;
+}
+.af-step-n{
+  width:24px;height:24px;border-radius:999px;background:var(--brand);color:#fff;
+  font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+html[data-theme="dark"] .af-step-n{color:#0B0F17;}
+.af-modal-divider{border:0;border-top:1px solid var(--hairline);margin:14px 0 12px;}
+.af-modal-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45;}
+
+@media(max-width:640px){
+  .pin-steps{grid-template-columns:1fr;}
+  .install-bar-actions{width:100%;}
+  .install-bar-actions .btn{flex:1;}
+}
+@media(max-width:480px){
+  .hdr-right{gap:5px;}
+  .icon-btn{padding:0;width:38px;min-width:38px;min-height:38px;}
+  .icon-btn span{display:none;}
+  .seg{max-width:196px;}
+  .theme-btn{padding:0 10px;min-height:38px;font-size:12px;}
+}
+
 </style>
 </head>
 <body>
@@ -277,7 +386,7 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
   <div class="brandrow">
     <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1E3A8A"/><path d="M32 12 L50 50 L41 50 L32 28 L23 50 L14 50 Z" fill="#FFFFFF"/><path d="M14 44 Q32 56 50 40 L50 47 Q32 62 14 51 Z" fill="#00D28A"/></svg>
     <span class="brand-name">AgentFlow AI</span>
-    <span class="v2">FREE</span>
+    <span class="v2">FREE • v1.2</span>
   </div>
   <div class="header-controls">
     <div class="seg" id="market-seg" role="group" aria-label="Select Market">
@@ -286,7 +395,10 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
       <button data-market="CA">CA</button>
       <button data-market="AU">AU</button>
     </div>
-    <button class="theme-btn" id="theme-btn" aria-label="Toggle Dark or Light Mode">Dark</button>
+    <div class="hdr-right">
+      <button type="button" class="icon-btn" id="hdr-install-btn" aria-label="Install or Download App" title="Install or Save App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>App</span></button>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle Dark or Light Mode">Dark</button>
+    </div>
   </div>
 </header>
 
@@ -302,6 +414,21 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
     <h1>The 5-Prompt Compliance-Safe AI Cheat Sheet</h1>
     <p class="sub">Copy, personalize, and launch in ChatGPT, Claude, or Gemini — built for solo real estate agents in the US, UK, CA &amp; AU.</p>
 
+    <div class="install-bar" id="install-bar" hidden>
+      <div class="install-bar-info">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1E3A8A"/><path d="M32 12 L50 50 L41 50 L32 28 L23 50 L14 50 Z" fill="#FFFFFF"/><path d="M14 44 Q32 56 50 40 L50 47 Q32 62 14 51 Z" fill="#00D28A"/></svg>
+        <div>
+          <strong id="ib-title">Add Cheat Sheet to Your Home Screen</strong>
+          <span id="ib-desc">Open offline in 1 tap from your phone or desktop — zero login needed.</span>
+        </div>
+      </div>
+      <div class="install-bar-actions">
+        <button type="button" class="btn" id="ib-install-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span id="ib-install-lbl">Install App</span></button>
+        <button type="button" class="btn secondary" id="ib-download-btn">Save HTML</button>
+        <button type="button" class="ib-close" id="ib-dismiss-btn" aria-label="Hide install banner">×</button>
+      </div>
+    </div>
+
     <div class="privacy" id="privacy-banner"></div>
 
     <div class="controls-bar">
@@ -313,6 +440,7 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
       <div class="chips">
         <button class="chip active" id="filter-all">All 5</button>
         <button class="chip" id="filter-fav">★ Favorites</button>
+        <button class="chip" id="toggle-all-btn" type="button">Expand All</button>
       </div>
       <div class="recent-bar" id="recent-bar" hidden></div>
     </div>
@@ -390,8 +518,18 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
       </div>
     </div>
     <div class="panel">
-      <h3>Pin to Home Screen (3-Step Guide)</h3>
-      <p style="font-size:13.5px;color:var(--secondary);line-height:1.65;">1. Tap <strong>Share</strong> (iPhone Safari) or <strong>⋮ Menu</strong> (Android Chrome).<br>2. Tap <strong>Add to Home Screen</strong>.<br>3. Open from your Home Screen icon so your profile, Voice DNA, and favorites stay one tap away.</p>
+      <h3>Install App &amp; Save Offline Copy</h3>
+      <div class="install-status" id="pf-install-status">Checking browser install support…</div>
+      <p class="sub" style="margin-bottom:12px;">Add this cheat sheet to your Home Screen for 1-tap full-screen access, or download a backup HTML file for offline storage.</p>
+      <div class="row" style="margin-top:0;">
+        <button type="button" class="btn" id="pf-install-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span>Add to Home Screen</span></button>
+        <button type="button" class="btn secondary" id="pf-download-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download Offline HTML</span></button>
+      </div>
+      <div class="pin-steps">
+        <div class="pin-step"><span class="pin-num">1</span><strong>Android Chrome</strong><p>Tap <strong>Install App</strong> above (or ⋮ Menu → Install app) to add the Home Screen icon.</p></div>
+        <div class="pin-step"><span class="pin-num">2</span><strong>iPhone Safari</strong><p>Apple requires tapping <strong>Share ↗ → Add to Home Screen → Add</strong>.</p></div>
+        <div class="pin-step"><span class="pin-num">3</span><strong>Offline HTML File</strong><p>On Android, open downloaded .html files in <strong>Google Chrome</strong> (HTML Viewer blocks buttons).</p></div>
+      </div>
     </div>
   </section>
 
@@ -424,6 +562,30 @@ label.check input{width:20px;height:20px;min-height:20px;flex-shrink:0;}
   </section>
 
   <p class="footer">AgentFlow AI — Automate • Close • Grow. Educational drafting aid only, not legal, tax, or compliance advice. Confirm with your local rules before publishing.</p>
+</div>
+<div class="af-modal-bg" id="install-modal" hidden role="dialog" aria-modal="true" aria-labelledby="im-title">
+  <div class="af-modal">
+    <div class="af-modal-head">
+      <div class="af-modal-head-l">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1E3A8A"/><path d="M32 12 L50 50 L41 50 L32 28 L23 50 L14 50 Z" fill="#FFFFFF"/><path d="M14 44 Q32 56 50 40 L50 47 Q32 62 14 51 Z" fill="#00D28A"/></svg>
+        <div>
+          <h3 id="im-title">Install AgentFlow Cheat Sheet</h3>
+          <span>1-tap access from your Home Screen</span>
+        </div>
+      </div>
+      <button type="button" class="af-mclose" id="im-close-btn" aria-label="Close">×</button>
+    </div>
+    <div id="im-body"></div>
+    <hr class="af-modal-divider">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+      <div style="flex:1;min-width:170px;">
+        <strong style="font-size:13px;display:block;">Save Offline Backup (.html)</strong>
+        <span style="font-size:11.5px;color:var(--secondary);display:block;">Downloads to your Files / Downloads folder.</span>
+      </div>
+      <button type="button" class="btn secondary" id="im-download-btn" style="min-height:40px;padding:8px 13px;font-size:12.5px;">Download HTML</button>
+    </div>
+    <p class="af-modal-note">Note: A downloaded <code>.html</code> file goes to your Downloads folder, not your Home Screen. On Android, open it with <strong>Google Chrome</strong> (the built-in HTML Viewer disables buttons).</p>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -767,6 +929,7 @@ function getPrompts(m){
 
 const SVG_COPY='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 const SVG_CHECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const SVG_CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const SVG_STAR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 const SVG_EXT='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
 const SVG_SMS='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
@@ -811,7 +974,7 @@ let favorites=new Set(Array.isArray(store.get('afcs-favs',[]))?store.get('afcs-f
 let recent=Array.isArray(store.get('afcs-recent',[]))?store.get('afcs-recent',[]):[];
 let checksByMarket=store.get('afcs-checks-v2',{});
 if(!checksByMarket||typeof checksByMarket!=='object'||Array.isArray(checksByMarket))checksByMarket={};
-let favOnly=false,baMode={},toneOf={};
+let favOnly=false,openCards=new Set([1]),baMode={},toneOf={};
 
 function getMarketChecks(){
   const arr=checksByMarket[market];
@@ -961,13 +1124,35 @@ function renderRecent(){
     favOnly=false;document.getElementById('search').value='';
     document.getElementById('filter-all').classList.add('active');
     document.getElementById('filter-fav').classList.remove('active');
+    const targetNum=Number(b.dataset.jumpP);
+    openCards.add(targetNum);
     applyPromptFilter();
-    const el=document.getElementById('p-'+b.dataset.jumpP);
+    setCardOpenState(targetNum,true);
+    const el=document.getElementById('p-'+targetNum);
     if(el)el.scrollIntoView({behavior:'smooth'});
   }));
 }
 
 let currentPrompts=[];
+function setCardOpenState(num,isOpen){
+  const card=document.getElementById('p-'+num);
+  if(!card)return;
+  const body=card.querySelector('.card-body');
+  const chev=card.querySelector('.chev-btn');
+  card.classList.toggle('is-open',isOpen);
+  if(body)body.hidden=!isOpen;
+  if(chev){
+    chev.setAttribute('aria-expanded',isOpen?'true':'false');
+    chev.setAttribute('aria-label',(isOpen?'Collapse':'Expand')+' Prompt 0'+num);
+  }
+  updateToggleAllLabel();
+}
+function updateToggleAllLabel(){
+  const btn=document.getElementById('toggle-all-btn');
+  if(!btn)return;
+  const total=currentPrompts.length||5;
+  btn.textContent=(openCards.size>=total)?'Collapse All':'Expand All';
+}
 function applyPromptFilter(){
   const q=document.getElementById('search').value.trim().toLowerCase();
   document.getElementById('search-clear').hidden=!q;
@@ -978,7 +1163,10 @@ function applyPromptFilter(){
     const hay=(w.title+' '+w.tag+' '+w.useCase+' '+w.when+' '+w.workflow+' prompt '+w.num).toLowerCase();
     const match=(!favOnly||favorites.has(w.num))&&(!q||hay.includes(q));
     card.hidden=!match;
-    if(match)shown++;
+    if(match){
+      shown++;
+      setCardOpenState(w.num,Boolean(q)||openCards.has(w.num));
+    }
   });
   let emptyEl=document.getElementById('prompt-empty');
   if(!shown){
@@ -997,6 +1185,7 @@ function applyPromptFilter(){
   }else if(emptyEl){
     emptyEl.hidden=true;
   }
+  updateToggleAllLabel();
 }
 
 function renderPrompts(){
@@ -1017,20 +1206,29 @@ function renderPrompts(){
           :'<input id="f-'+w.num+'-'+fi+'" data-wf="'+w.num+'" data-tok="'+esc(f.token)+'" value="'+esc(v)+'" placeholder="'+esc(f.example)+'">')+
         '</div>';
     }).join('');
-    const card=document.createElement('section');card.className='card';card.id='p-'+w.num;
+    const isOpen=openCards.has(w.num);
+    const card=document.createElement('section');card.className='card'+(isOpen?' is-open':'');card.id='p-'+w.num;
     card.innerHTML=
-      '<div class="pills">'+
-        '<span class="badge">PROMPT 0'+w.num+'</span>'+
-        '<span class="cat-pill">'+esc(w.tag)+'</span>'+
-        '<button class="star'+(favorites.has(w.num)?' on':'')+'" data-star="'+w.num+'" aria-label="Toggle favorite">'+SVG_STAR+'</button>'+
+      '<div class="card-head" data-toggle-card="'+w.num+'">'+
+        '<div class="card-head-left">'+
+          '<div class="pills">'+
+            '<span class="badge">PROMPT 0'+w.num+'</span>'+
+            '<span class="cat-pill">'+esc(w.tag)+'</span>'+
+          '</div>'+
+          '<h2>'+esc(w.title)+'</h2>'+
+          '<p class="meta">'+esc(w.useCase)+'</p>'+
+        '</div>'+
+        '<div class="card-head-actions">'+
+          '<button type="button" class="star'+(favorites.has(w.num)?' on':'')+'" data-star="'+w.num+'" aria-label="Toggle favorite">'+SVG_STAR+'</button>'+
+          '<button type="button" class="chev-btn" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="p-body-'+w.num+'" aria-label="'+(isOpen?'Collapse':'Expand')+' Prompt 0'+w.num+'">'+SVG_CHEV+'</button>'+
+        '</div>'+
       '</div>'+
-      '<h2>'+esc(w.title)+'</h2>'+
+      '<div class="card-body" id="p-body-'+w.num+'"'+(isOpen?'':' hidden')+'>'+
       '<div class="meta-strip">'+
         '<div class="meta-tile"><span>When to Use</span><strong>'+esc(w.when)+'</strong></div>'+
         '<div class="meta-tile"><span>Time Saved</span><strong>'+esc(w.timeSaved)+'</strong></div>'+
         '<div class="meta-tile"><span>Compliance Gate</span><strong>'+esc(w.gate)+'</strong></div>'+
       '</div>'+
-      '<p class="meta"><strong>Use it when:</strong> '+esc(w.useCase)+'</p>'+
       (w.allowTone!==false
         ?'<div class="section-label">Voice / Tone</div><div class="chips" style="margin-bottom:8px;">'+['Default (Built-In)','Direct','Warm','Concise','Luxury','Use My Voice DNA'].map(t=>
           '<button class="chip'+(activeTone===t?' active':'')+'" data-tone="'+w.num+':'+t+'">'+t+'</button>'
@@ -1064,7 +1262,7 @@ function renderPrompts(){
            '<button class="btn secondary" data-email="'+w.num+'">'+SVG_MAIL+'<span>Email</span></button>'+
          '</div>'+
          '<div class="protip"><div class="box-label">PRO TIP</div>'+esc(w.proTip)+'</div>'
-      );
+      )+'</div>';
     list.appendChild(card);
   });
   renderRecent();
@@ -1084,7 +1282,15 @@ function bindPromptEvents(prompts){
     badge.className='len-badge '+(encLen<=1700?'ok-len':'over-len');
     badge.textContent=encLen<=1700?'Auto-fills ChatGPT ('+encLen+' / 1,700)':'Copy & Paste ('+encLen+' chars)';
   }));
-  document.querySelectorAll('[data-star]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-toggle-card]').forEach(h=>h.addEventListener('click',e=>{
+    if(e.target.closest('[data-star]'))return;
+    const n=Number(h.dataset.toggleCard);
+    const next=!openCards.has(n);
+    if(next)openCards.add(n); else openCards.delete(n);
+    setCardOpenState(n,next);
+  }));
+  document.querySelectorAll('[data-star]').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();
     const n=Number(b.dataset.star);
     favorites.has(n)?favorites.delete(n):favorites.add(n);
     store.set('afcs-favs',[...favorites]);
@@ -1093,20 +1299,20 @@ function bindPromptEvents(prompts){
     showToast(favorites.has(n)?'Saved to Favorites!':'Removed from Favorites.');
   }));
   document.querySelectorAll('[data-tone]').forEach(b=>b.addEventListener('click',()=>{
-    const i=b.dataset.tone.indexOf(':');toneOf[b.dataset.tone.slice(0,i)]=b.dataset.tone.slice(i+1);
+    const i=b.dataset.tone.indexOf(':');const wn=Number(b.dataset.tone.slice(0,i));toneOf[wn]=b.dataset.tone.slice(i+1);openCards.add(wn);
     renderPrompts();showToast('Tone set: '+b.dataset.tone.slice(i+1));
   }));
   document.querySelectorAll('[data-ba]').forEach(b=>b.addEventListener('click',()=>{
-    const [m,n]=b.dataset.ba.split(':');baMode[n]=m;renderPrompts();
+    const [m,n]=b.dataset.ba.split(':');baMode[n]=m;openCards.add(Number(n));renderPrompts();
   }));
   document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',e=>{
     fireRipple(b,e);const w=prompts.find(x=>x.num==b.dataset.example);
-    (w.fields||[]).forEach(f=>{filled[fieldKey(w.num,f.token)]=f.example;});
+    (w.fields||[]).forEach(f=>{filled[fieldKey(w.num,f.token)]=f.example;});openCards.add(w.num);
     store.set('afcs-filled',filled);renderPrompts();showToast('Example filled — tap Copy Prompt!');
   }));
   document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',e=>{
     fireRipple(b,e);const w=prompts.find(x=>x.num==b.dataset.clear);
-    (w.fields||[]).forEach(f=>{delete filled[fieldKey(w.num,f.token)];});
+    (w.fields||[]).forEach(f=>{delete filled[fieldKey(w.num,f.token)];});openCards.add(w.num);
     store.set('afcs-filled',filled);renderPrompts();showToast('Prompt 0'+w.num+' fields cleared.');
   }));
   document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async e=>{
@@ -1329,6 +1535,12 @@ document.getElementById('filter-all').addEventListener('click',e=>{
 document.getElementById('filter-fav').addEventListener('click',e=>{
   favOnly=true;e.target.classList.add('active');document.getElementById('filter-all').classList.remove('active');applyPromptFilter();
 });
+document.getElementById('toggle-all-btn').addEventListener('click',()=>{
+  if(openCards.size>=currentPrompts.length)openCards=new Set();
+  else openCards=new Set(currentPrompts.map(w=>w.num));
+  currentPrompts.forEach(w=>setCardOpenState(w.num,openCards.has(w.num)));
+  updateToggleAllLabel();
+});
 
 /* Market + Theme */
 function setMarket(m){
@@ -1421,6 +1633,228 @@ document.getElementById('restore-file').addEventListener('change',e=>{
 
 loadProfile();
 setMarket(market);
+
+/* ====== PWA Home Screen Install + Offline HTML Download ====== */
+const PWA_FILENAME='AgentFlow-AI-5-Prompt-Cheat-Sheet-v1.2.html';
+let deferredPrompt=null;
+
+function detectEnv(){
+  const ua=navigator.userAgent||'';
+  const isIOS=(/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+  const isAndroid=/Android/i.test(ua);
+  const isStandalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  const isInApp=/FBAN|FBAV|Instagram|TikTok|BytedanceWebview|Musical\.ly|Snapchat|Line\/|Twitter|LinkedInApp|MicroMessenger|; wv\)/i.test(ua);
+  const isFile=window.location.protocol==='file:';
+  const isSecure=(window.location.protocol==='https:'||window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1');
+  return {isIOS,isAndroid,isStandalone,isInApp,isFile,isSecure};
+}
+
+function updateInstallUI(){
+  const env=detectEnv();
+  const bar=document.getElementById('install-bar');
+  const hdr=document.getElementById('hdr-install-btn');
+  const ibLbl=document.getElementById('ib-install-lbl');
+  const ibDesc=document.getElementById('ib-desc');
+  const pfSt=document.getElementById('pf-install-status');
+  const pfBtn=document.getElementById('pf-install-btn');
+  const dismissed=store.get('afcs-install-dismissed',false);
+
+  if(env.isStandalone){
+    if(bar)bar.hidden=true;
+    if(hdr){hdr.classList.remove('ready');hdr.classList.add('is-done');hdr.title='App Installed';}
+    if(pfSt){pfSt.className='install-status ok-st';pfSt.textContent='✓ Installed on your Home Screen';}
+    if(pfBtn){pfBtn.innerHTML=SVG_CHECK+'<span>Already Installed</span>';}
+    return;
+  }
+
+  if(bar)bar.hidden=Boolean(dismissed);
+  if(deferredPrompt){
+    if(hdr){hdr.classList.add('ready');hdr.classList.remove('is-done');}
+    if(ibLbl)ibLbl.textContent='Install App (1 Tap)';
+    if(ibDesc)ibDesc.textContent='Add the AgentFlow icon straight to your Home Screen — works offline.';
+    if(pfSt){pfSt.className='install-status ok-st';pfSt.textContent='✓ Ready for 1-tap Home Screen install';}
+  }else if(env.isInApp){
+    if(ibLbl)ibLbl.textContent='Open to Install';
+    if(ibDesc)ibDesc.textContent='Open in Chrome or Safari first to copy smoothly & add this icon to your Home Screen.';
+    if(pfSt){pfSt.className='install-status warn-st';pfSt.textContent='⚠ In-app browser detected — open in Chrome/Safari';}
+  }else if(env.isIOS){
+    if(ibLbl)ibLbl.textContent='Add to Home Screen';
+    if(ibDesc)ibDesc.textContent='Tap to see the 2-second iPhone Safari Share → Add to Home Screen step.';
+    if(pfSt){pfSt.className='install-status';pfSt.textContent='iPhone Safari: use Share → Add to Home Screen';}
+  }else if(env.isFile){
+    if(ibLbl)ibLbl.textContent='How to Add Icon';
+    if(ibDesc)ibDesc.textContent='Opened as a local file — use Chrome or the hosted web link to install icon.';
+    if(pfSt){pfSt.className='install-status warn-st';pfSt.textContent='Local file mode (Home Screen icon needs HTTPS web link)';}
+  }else{
+    if(ibLbl)ibLbl.textContent='Install App';
+    if(ibDesc)ibDesc.textContent='Add to your Home Screen or save an offline backup HTML copy.';
+    if(pfSt){pfSt.className='install-status';pfSt.textContent='Install via browser menu or save offline HTML copy';}
+  }
+}
+
+function renderInstallModalBody(){
+  const env=detectEnv();
+  const body=document.getElementById('im-body');
+  if(!body)return;
+  if(env.isStandalone){
+    body.innerHTML='<div class="af-ok-box">✓ AgentFlow AI Cheat Sheet is already installed on your Home Screen and ready for 1-tap launch.</div>';
+    return;
+  }
+  let html='';
+  if(env.isInApp){
+    html+='<div class="af-warn-box">You are inside an in-app browser (like Instagram, Facebook, TikTok, or Gumroad). In-app browsers block Home Screen installation — tap the <strong>⋯ menu</strong> and choose <strong>Open in Chrome</strong> or <strong>Open in Safari</strong> first.</div>';
+  }
+  if(deferredPrompt){
+    html+='<p style="font-size:13.5px;color:var(--secondary);margin-bottom:12px;">Your browser supports direct 1-tap installation. Tap below to add the AgentFlow AI icon straight to your Home Screen.</p>'+
+      '<button type="button" class="btn" id="im-native-install-btn" style="width:100%;">'+SVG_CHECK+'<span>Install Cheat Sheet Now</span></button>';
+  }else if(env.isIOS){
+    html+='<p style="font-size:13px;color:var(--secondary);">Apple does not allow automatic install popups on iPhone/iPad. Add it in 3 quick taps:</p>'+
+      '<div class="af-step-list">'+
+        '<div class="af-step"><span class="af-step-n">1</span><div>Tap the <strong>Share</strong> icon (square with arrow pointing up) at the bottom of Safari.</div></div>'+
+        '<div class="af-step"><span class="af-step-n">2</span><div>Scroll down and tap <strong>Add to Home Screen</strong>.</div></div>'+
+        '<div class="af-step"><span class="af-step-n">3</span><div>Tap <strong>Add</strong> in the top-right corner — the AgentFlow AI icon appears right on your Home Screen.</div></div>'+
+      '</div>';
+  }else if(env.isFile){
+    html+='<div class="af-warn-box">You opened this as a local file (<code>file://</code>). Mobile browsers only allow installing a Home Screen app icon from an HTTPS web link (like Vercel).</div>'+
+      '<div class="af-step-list">'+
+        '<div class="af-step"><span class="af-step-n">1</span><div>Keep this file in your phone\'s <strong>Files / Downloads</strong> folder and open it with <strong>Google Chrome</strong> (not HTML Viewer).</div></div>'+
+        '<div class="af-step"><span class="af-step-n">2</span><div>To get a 1-tap Home Screen icon, open the official hosted <strong>HTTPS web link</strong>.</div></div>'+
+      '</div>';
+  }else{
+    html+='<p style="font-size:13px;color:var(--secondary);">Install directly from your browser menu in 2 taps:</p>'+
+      '<div class="af-step-list">'+
+        '<div class="af-step"><span class="af-step-n">1</span><div>Tap your browser\'s <strong>⋮ Menu</strong> (Chrome / Edge) at the top-right corner.</div></div>'+
+        '<div class="af-step"><span class="af-step-n">2</span><div>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong> (on Desktop, click the install icon in the address bar).</div></div>'+
+      '</div>';
+  }
+  body.innerHTML=html;
+  const nb=document.getElementById('im-native-install-btn');
+  if(nb)nb.addEventListener('click',triggerInstallFlow);
+}
+
+function openInstallModal(){
+  renderInstallModalBody();
+  document.getElementById('install-modal').hidden=false;
+}
+function closeInstallModal(){
+  document.getElementById('install-modal').hidden=true;
+}
+
+async function triggerInstallFlow(){
+  const env=detectEnv();
+  if(env.isStandalone){
+    showToast('Already installed on your Home Screen!');
+    return;
+  }
+  if(deferredPrompt){
+    try{
+      deferredPrompt.prompt();
+      const choice=await deferredPrompt.userChoice;
+      deferredPrompt=null;
+      updateInstallUI();
+      closeInstallModal();
+      if(choice&&choice.outcome==='accepted'){
+        showToast('Cheat Sheet installed! Check your Home Screen.');
+      }else{
+        showToast('Install canceled — tap App anytime to install.',true);
+      }
+      return;
+    }catch(e){
+      deferredPrompt=null;
+      updateInstallUI();
+    }
+  }
+  openInstallModal();
+}
+
+function triggerFileDownload(contentStr,filename){
+  const blob=new Blob([contentStr],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;a.rel='noopener';a.style.display='none';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+function stripRelativePwaRefs(htmlStr){
+  return htmlStr
+    .replace(/<link[^>]+rel=["']manifest["'][^>]*>\s*/gi,'')
+    .replace(/<link[^>]+href=["']\.\/icon-192\.png["'][^>]*>\s*/gi,'')
+    .replace(/<link[^>]+href=["']\.\/apple-touch-icon\.png["'][^>]*>\s*/gi,'');
+}
+
+async function downloadOfflineCopy(btn){
+  const env=detectEnv();
+  if(env.isSecure||window.location.protocol==='http:'){
+    try{
+      const res=await fetch(window.location.href,{cache:'no-store'});
+      if(res.ok){
+        const raw=await res.text();
+        if(/<!doctype html|<html/i.test(raw.slice(0,200))){
+          triggerFileDownload(stripRelativePwaRefs(raw),PWA_FILENAME);
+          if(btn)animateCopied(btn,'Saved!');
+          showToast('Offline HTML saved to Downloads!');
+          return;
+        }
+      }
+    }catch(e){}
+  }
+  try{
+    const clone=document.documentElement.cloneNode(true);
+    ['prompt-list','scan-results','chk-list','recent-bar','im-body'].forEach(id=>{
+      const el=clone.querySelector('#'+id);if(el)el.innerHTML='';
+    });
+    const m=clone.querySelector('#install-modal');if(m)m.hidden=true;
+    const t=clone.querySelector('#toast');if(t){t.className='toast';t.innerHTML='';}
+    const cw=clone.querySelector('#copy-warning');if(cw)cw.hidden=true;
+    const outHtml='<!DOCTYPE html>\n'+stripRelativePwaRefs(clone.outerHTML);
+    triggerFileDownload(outHtml,PWA_FILENAME);
+    if(btn)animateCopied(btn,'Saved!');
+    showToast('Offline HTML copy downloaded (open in Chrome).');
+  }catch(err){
+    showToast('Download blocked in this viewer — open in Chrome/Safari.',true);
+  }
+}
+
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  updateInstallUI();
+});
+window.addEventListener('appinstalled',()=>{
+  deferredPrompt=null;
+  store.set('afcs-install-dismissed',true);
+  updateInstallUI();
+  closeInstallModal();
+  showToast('Cheat Sheet installed on your Home Screen!');
+});
+
+document.getElementById('hdr-install-btn').addEventListener('click',triggerInstallFlow);
+document.getElementById('ib-install-btn').addEventListener('click',triggerInstallFlow);
+document.getElementById('pf-install-btn').addEventListener('click',triggerInstallFlow);
+document.getElementById('ib-download-btn').addEventListener('click',e=>downloadOfflineCopy(e.currentTarget));
+document.getElementById('pf-download-btn').addEventListener('click',e=>downloadOfflineCopy(e.currentTarget));
+document.getElementById('im-download-btn').addEventListener('click',e=>downloadOfflineCopy(e.currentTarget));
+document.getElementById('ib-dismiss-btn').addEventListener('click',()=>{
+  store.set('afcs-install-dismissed',true);
+  document.getElementById('install-bar').hidden=true;
+});
+document.getElementById('im-close-btn').addEventListener('click',closeInstallModal);
+document.getElementById('install-modal').addEventListener('click',e=>{
+  if(e.target===e.currentTarget)closeInstallModal();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!document.getElementById('install-modal').hidden)closeInstallModal();
+});
+
+// Register Service Worker safely (only on HTTPS or localhost — never throws on file://)
+if('serviceWorker' in navigator && (window.location.protocol==='https:'||window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1')){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+updateInstallUI();
+
 </script>
 </body>
 </html>
